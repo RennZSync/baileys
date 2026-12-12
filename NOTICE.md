@@ -1,0 +1,11 @@
+# @rennzsync/baileys Notices
+
+@rennzsync/baileys is maintained by RennZSync. It is based on Baileys by Rajeh Taher / WhiskeySockets (MIT) and includes code adapted from other MIT-licensed Baileys distributions.
+
+All third-party notices are kept in this one file and in `LICENSE`. The MIT copyright and permission notice in `LICENSE` applies to the whole package, including adapted code.
+
+- `lib/Voip/`: port of `baileys-voip` by WhiskeySockets (MIT). The calling engine is `whatsapp-rust` compiled to WebAssembly, bundled unmodified.
+- `lib/Features/`, `lib/Utils/newsletter-status.js`, `lib/Utils/modern-messages.js`, `lib/Utils/username/`, `lib/Signal/username-mapping.js`: adapted from elaina-baileys (MIT).
+- `lib/MessageBuilder/` keeps its original author notice in its source file.
+
+Original code written for this package (for example `lib/Features/voip-audio.js` and `lib/Utils/event-stream.js`) is under the same MIT terms.

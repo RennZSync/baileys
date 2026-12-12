@@ -1,0 +1,102 @@
+<div align="center">
+
+# @rennzsync/baileys
+
+WhatsApp Multi-Device library for bots. Based on Baileys 7 (rc14), tuned for low RAM and multimedia.
+
+[Bahasa Indonesia](README.id.md)
+
+</div>
+
+## Install
+
+```bash
+npm i @rennzsync/baileys@latest
+```
+
+Requires Node.js 20 or newer. Versions ending in `-rz` are prereleases, so pin the exact version if you need one.
+
+Optional packages, install only what you use:
+
+| Package | Used for |
+|---|---|
+| `audio-decode` | voice note waveform |
+| `sharp` / `jimp` | image resize and thumbnails |
+| `fluent-ffmpeg` | video and audio conversion |
+| `link-preview-js` | link previews |
+| `node-datachannel` | calls (VoIP) |
+
+## Quick start
+
+```js
+import makeWASocket, { useMultiFileAuthState } from '@rennzsync/baileys'
+
+const { state, saveCreds } = await useMultiFileAuthState('auth_info')
+const sock = makeWASocket({ auth: state, printQRInTerminal: true })
+
+sock.ev.on('creds.update', saveCreds)
+sock.ev.on('messages.upsert', async ({ messages }) => {
+  const msg = messages[0]
+  if (!msg.message || msg.key.fromMe) return
+  await sock.sendMessage(msg.key.remoteJid, { text: 'pong' }, { quoted: msg })
+})
+```
+
+## Features
+
+- Username and LID mapping: `getLIDForUsername`, `getUsernameForLID`, `setUsername`, `removeUsername`, PIN
+- Buttons and polls: `interactiveButtons`, `flowReply`, `pollResult`, poll options `hideVoter`, `canAddOption`, quiz
+- `getInteractiveResponse()` reads replies from buttons, lists and native flow
+- Channel status: `sendNewsletterStatus`, `getNewsletterStatuses`, `revokeNewsletterStatus`
+- Calls: `@rennzsync/baileys/voip` (private and call-link calls) and audio helpers in `@rennzsync/baileys/voip-audio`
+- Auth state for MongoDB, MySQL, PostgreSQL, Redis and a single file
+- Helpers: `findUserId`, `newsletterId`, `newsletterSubscribed`, `sendHD`, `captureEventStream`
+- Media processing with lazy-loaded ffmpeg, sharp and audio-decode
+
+## Examples
+
+```js
+// Buttons
+await sock.sendMessage(jid, {
+  text: 'Choose one',
+  interactiveButtons: [
+    { name: 'quick_reply', buttonParamsJson: { display_text: 'Yes', id: 'yes' } }
+  ]
+})
+
+// Read a button reply
+import { getInteractiveResponse } from '@rennzsync/baileys'
+const reply = getInteractiveResponse(msg.message)   // { id, text, ... }
+
+// Username
+const lid = await sock.getLIDForUsername('@name')
+
+// Channel status
+await sock.sendNewsletterStatus(newsletterJid, { text: 'Hello' })
+```
+
+Call audio (you download or scrape the audio yourself):
+
+```js
+import { createCallManager } from '@rennzsync/baileys/voip'
+import { bufferToPcmAudioSource, playAudioOnCall, waitForCallActive } from '@rennzsync/baileys/voip-audio'
+
+const calls = createCallManager(sock)
+const call = await calls.place(jid)
+await waitForCallActive(call, 45000)
+playAudioOnCall(call, await bufferToPcmAudioSource(buffer, 'audio/mpeg', 'Title'))
+```
+
+Needs `ffmpeg`. Group calls can fail with error 427 on some accounts; `placeGroupCall(jid, { linkFallback: true })` falls back to a call link.
+
+## Notes
+
+- WAProto is generated elsewhere. Do not run `npm run build:proto`, it would overwrite it with an older version.
+- Defaults are RAM friendly: `syncFullHistory: false` and `enableRecentMessageCache: false`.
+- Experimental message types (rich menu, A2UI, image poll) may not render on every client.
+
+## Credits and license
+
+Maintained by [RennZSync](https://github.com/RennZSync). Based on [WhiskeySockets/Baileys](https://github.com/WhiskeySockets/Baileys), with parts adapted from other MIT-licensed Baileys distributions. See `NOTICE.md`.
+
+MIT. The package depends on `libsignal` (GPL-3.0) at runtime, so check what that means before redistributing.
