@@ -1,5 +1,21 @@
 # Changelog — @rennzsync/baileys
 
+## 10.10.5-rz11 — 20 Des 2026
+
+Perbaikan group voice call yang gagal dengan
+`call service response failed: missing group-call integer attribute`
+(tes nyata callplaygc). API publik tidak breaking.
+
+- `placeGroupCall(groupJid)` tidak lagi memakai `engine.groupCallById`
+  (offer hanya dengan group jid) yang ditolak server pada sebagian akun.
+  Sekarang peserta grup diambil dari `groupMetadata` dan diring eksplisit
+  via `engine.groupCall(members, groupJid)` — pola yang sama dengan
+  @zapo-js/voip (offer ke `<call-id>@call` + `<group_info>` berisi peserta).
+  Jalur lama tersedia lewat opsi `byId: true`.
+- `linkFallback` sekarang juga menangkap error
+  `missing group-call integer attribute`, bukan hanya 427.
+- Opsi `linkFallback`/`byId` kini terdokumentasi di `manager.d.ts`.
+
 ## 10.10.5-rz10 — 19 Des 2026
 
 Perbaikan ketahanan VoIP: panggilan yang kadang nyambung kadang enggak /

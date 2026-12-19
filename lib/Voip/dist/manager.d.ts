@@ -11,6 +11,10 @@ export interface CallMediaOptions {
     fps?: number;
 }
 export interface GroupCallOptions extends CallMediaOptions {
+    /** Fallback ke call link bila server menolak group call (427 / missing group-call integer attribute). */
+    linkFallback?: boolean;
+    /** Pakai jalur lama groupCallById (offer hanya group jid). Default false: peserta grup diring eksplisit. */
+    byId?: boolean;
     /**
      * With an array of targets: bind the call to this WhatsApp group (`...@g.us`), ringing only
      * `targets`. To ring every member, pass the group jid itself as the target instead.

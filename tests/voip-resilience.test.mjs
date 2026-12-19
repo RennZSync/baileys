@@ -156,3 +156,34 @@ test('openRelay survives throwing cleanup/onClose', async () => {
   await assert.rejects(promise, /Timed out opening the relay channel/)
   assert.equal(closed, true)
 })
+
+test('placeGroupCall(groupJid) rings members explicitly, not groupCallById (rz11)', async () => {
+  const sock = fakeSock()
+  sock.user = { id: '6281:5@s.whatsapp.net' }
+  sock.groupMetadata = async () => ({
+    participants: [
+      { id: '6281@s.whatsapp.net' },
+      { id: '6282@s.whatsapp.net' },
+      { id: '6283@s.whatsapp.net' },
+      { id: '6282@s.whatsapp.net' }
+    ]
+  })
+  let groupArgs = null
+  let byIdCalled = false
+  const engine = {
+    groupCall: async (members, group, video) => { groupArgs = { members, group, video }; return fakeWasmCall() },
+    groupCallById: async () => { byIdCalled = true; throw new Error('missing group-call integer attribute') },
+    ingest: async () => ({ ack: 'baileys', notices: [], controls: [] }),
+    disconnect() {}
+  }
+  const manager = new CallManager(sock, {}, () => engine)
+  const call = await manager.placeGroupCall('120363@g.us', { video: false })
+  assert.ok(call)
+  assert.equal(byIdCalled, false)
+  assert.deepEqual(groupArgs, {
+    members: ['6282@s.whatsapp.net', '6283@s.whatsapp.net'],
+    group: '120363@g.us',
+    video: false
+  })
+  await manager.destroy()
+})

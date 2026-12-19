@@ -89,7 +89,7 @@ await waitForCallActive(call, 45000)
 playAudioOnCall(call, await bufferToPcmAudioSource(buffer, 'audio/mpeg', 'Title'))
 ```
 
-Needs `ffmpeg`. Group calls can fail with error 427 on some accounts; `placeGroupCall(jid, { linkFallback: true })` falls back to a call link.
+Needs `ffmpeg`. Group calls ring group members explicitly (zapo-style offer); on accounts where the server still rejects them (427 / missing group-call integer attribute), `placeGroupCall(jid, { linkFallback: true })` falls back to a call link.
 
 ## Notes
 
