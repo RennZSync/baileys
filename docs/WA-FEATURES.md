@@ -16,7 +16,7 @@ Status jujur: ✅ ada, 🟡 sebagian/eksperimental, ❌ belum ada.
 | Status (teks/media, mention, Add Yours, stiker status) | ✅ | `lib/Utils/modern-messages.js`, `lib/Features/status-stickers.js` |
 | Katalog & bisnis | 🟡 | `lib/Socket/business.js` (product_catalog), `lib/Utils/business*.js`, business-graphql |
 | Payments | 🟡 | `lib/Features/payments.js`, `makePaymentInviteMessage`; bukan payment gateway penuh |
-| VoIP / panggilan | 🟡 | `lib/Voip/` + `lib/Features/voip-audio.js`; eksperimental, lihat lib/Voip/README.md |
+| VoIP / panggilan | 🟡 | `lib/Voip/` + `lib/Features/voip-audio.js`; eksperimental, lihat lib/Voip/README.md; rz10: timeout/retry/cleanup ketahanan koneksi (opsi `engineTimeoutMs/setupTimeoutMs/ingestTimeoutMs/ackTimeoutMs/queryTimeoutMs` di `createCallManager`) |
 | Stiker (termasuk audio sticker) | ✅ | `lib/AudioSticker/`, konversi media di Utils |
 | Meta AI / AI hub | 🟡 | envelope botForwardedMessage + rich primitive; bukan akses resmi Meta AI |
 | Companion / multi-device | ✅ | pairing QR & pairing code, `lib/Utils/companion-reg-client-utils.js` |

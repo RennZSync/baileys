@@ -1,5 +1,54 @@
 # Changelog — @rennzsync/baileys
 
+## 10.10.5-rz10 — 19 Des 2026
+
+Perbaikan ketahanan VoIP: panggilan yang kadang nyambung kadang enggak /
+sering error. API publik VoIP tidak berubah (hanya opsi timeout baru yang
+opsional di `createCallManager`).
+
+### Akar masalah yang ditemukan & diperbaiki
+- **Ack call hilang = setup menggantung selamanya** (`baileys-host.js`
+  `watchAck` tanpa timeout) → timeout 30 dtk (`ackTimeoutMs`) dengan pesan
+  jelas.
+- **Satu stanza macet memblokir semua call berikutnya** (queue ingest serial
+  di `manager.js` tanpa batas; host callback USync/groupMetadata/
+  assertSessions/sendNode juga tanpa timeout) → timeout per stanza 20 dtk
+  (`ingestTimeoutMs`, hasil telat dibuang, ack generik), timeout query host
+  20 dtk (`queryTimeoutMs`) + retry 1x backoff untuk USync & groupMetadata.
+- **Engine WASM gagal load sekali = manager rusak permanen** (`ready`
+  rejected selamanya) → load timeout 30 dtk (`engineTimeoutMs`), engine
+  dibangun ulang pada pemakaian berikutnya (cooldown 5 dtk anti-storm).
+- **Setup call menggantung tanpa batas** (`place`/`accept`/`reject`) →
+  timeout 45 dtk (`setupTimeoutMs`); call yatim yang selesai setelah timeout
+  otomatis di-terminate supaya lawan tidak berdering tanpa jejak.
+- **`createCallManager` dua kali di socket yang sama** membuat manager
+  pertama kelaparan stanza diam-diam → sekarang mengembalikan manager yang
+  sudah ada (dengan log warn); `destroy()` idempoten & melepas registrasi.
+- **`hangup()` bisa nyangkut**: `terminate()` yang throw/menggantung membuat
+  call tidak pernah `Ended` dan promise rejected yang sama diputar ulang →
+  timeout 10 dtk, call selalu berakhir lokal.
+- **Pump event/audio/video tanpa catch** → rejection bisa jadi unhandled dan
+  menjatuhkan proses bot → sekarang ditangkap, di-emit sebagai `error`, call
+  diakhiri sebagai media error. Sink PCM/video juga di-guard dari throw.
+- **Koneksi socket putus** meninggalkan `accepting` dan call zombie →
+  dibersihkan; call dipaksa berakhir lokal bila engine tidak mengakhirinya
+  dalam 5 dtk.
+- **Relay**: `onLocalDescription` ganda dari node-datachannel membuat
+  `setRemoteDescription` kedua throw dan membunuh relay sehat → di-guard
+  sekali jalan. State ICE/PC `disconnected` sebelumnya diabaikan (media
+  stall sampai engine menyerah) → grace 8 dtk untuk pulih, lalu fail jelas.
+  Cleanup/onClose relay yang throw tidak lagi bocor ke callback timer.
+- **FFmpeg di `voip-audio.js`** bisa menggantung selamanya → timeout 60 dtk
+  + SIGKILL, stderr dibatasi.
+
+### Tes
+- Baru `tests/voip-resilience.test.mjs` (8 test mock: timeout/retry, manager
+  ganda, orphan terminate, rebuild engine, hangup idempoten, pump error,
+  watchAck timeout, relay cleanup). `npm test`: 12/12 lolos.
+- Import `lib/index.js` (731 export), subpath VoIP, dan `voip-audio`: lolos.
+- Belum bisa diverifikasi tanpa akun WA asli: panggilan nyata 1:1/grup,
+  perilaku relay terhadap server WA, dan pemulihan ICE di jaringan nyata.
+
 ## 10.10.5-rz09 — 19 Des 2026
 
 Audit error + fitur WhatsApp non-GenAI, disesuaikan dengan APK WhatsApp

@@ -76,6 +76,16 @@ export interface CallManagerOptions {
      * `npm i node-datachannel`); in a browser pass `createBrowserDatachannelDialer()`.
      */
     dialRelay?: RelayDialer;
+    /** Max wait for the WASM engine to start. Default 30_000. */
+    engineTimeoutMs?: number;
+    /** Max wait for offer/accept/reject setup. Default 45_000. */
+    setupTimeoutMs?: number;
+    /** Max wait per incoming call stanza before acking generically. Default 20_000. */
+    ingestTimeoutMs?: number;
+    /** Max wait for a call stanza ack from the server. Default 30_000. */
+    ackTimeoutMs?: number;
+    /** Max wait per host query (USync, group metadata, sessions). Default 20_000. */
+    queryTimeoutMs?: number;
 }
 /**
  * Calls on one Baileys socket.
