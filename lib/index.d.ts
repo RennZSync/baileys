@@ -1,0 +1,12 @@
+// Tipe permukaan publik @rennzsync/baileys (rz09).
+// Deklarasi rinci MessageBuilder ada di lib/MessageBuilder/*.d.ts;
+// sisanya longgar (any) mengikuti pola fork ini, supaya field "types"
+// di package.json tidak menunjuk file yang hilang.
+export * from './MessageBuilder/index.js';
+export * from './MessageBuilder/extras.js';
+export * from './MessageBuilder/metaai.js';
+export * from './MessageBuilder/apk-typenames.js';
+export * from './Utils/wa-features.js';
+export declare function makeWASocket(config?: any): any;
+declare const _default: typeof makeWASocket;
+export default _default;

@@ -1,0 +1,35 @@
+# Fitur WhatsApp modern untuk bot — status di @rennzsync/baileys
+
+Berdasarkan isi paket ini (rz09) dan inspeksi APK WhatsApp 2.27.1.71.
+Status jujur: ✅ ada, 🟡 sebagian/eksperimental, ❌ belum ada.
+
+| Fitur | Status | Di mana / catatan |
+|---|---|---|
+| AI Rich Response (GenAI primitive) | ✅ | `lib/MessageBuilder/`, `lib/Utils/rich-*.js`; registry typename APK di `lib/MessageBuilder/apk-typenames.js` |
+| Rich HTML inline (HtmlCard) | 🟡 | `GenAIHtmlCardPrimitive` + `html_content` (APK); render belum terverifikasi di semua klien |
+| Username & LID | ✅ | `lib/Utils/username/` (index + notification), pemetaan LID di Signal/Socket |
+| Newsletter / Channel | ✅ | `lib/Socket/newsletter.js`, status channel di `lib/Utils/newsletter-status.js` |
+| Komunitas | ✅ | `lib/Socket/communities.js` |
+| Grup (admin, invite, metadata) | ✅ | `lib/Socket/groups.js` |
+| Event & undangan event | 🟡 | `makeEventInviteMessage` di `lib/Utils/modern-messages.js` |
+| Poll (buat, tambah opsi, hasil) | ✅ | poll message bawaan + `makePollAddOptionMessage`, `makePollResultMessage` |
+| Status (teks/media, mention, Add Yours, stiker status) | ✅ | `lib/Utils/modern-messages.js`, `lib/Features/status-stickers.js` |
+| Katalog & bisnis | 🟡 | `lib/Socket/business.js` (product_catalog), `lib/Utils/business*.js`, business-graphql |
+| Payments | 🟡 | `lib/Features/payments.js`, `makePaymentInviteMessage`; bukan payment gateway penuh |
+| VoIP / panggilan | 🟡 | `lib/Voip/` + `lib/Features/voip-audio.js`; eksperimental, lihat lib/Voip/README.md |
+| Stiker (termasuk audio sticker) | ✅ | `lib/AudioSticker/`, konversi media di Utils |
+| Meta AI / AI hub | 🟡 | envelope botForwardedMessage + rich primitive; bukan akses resmi Meta AI |
+| Companion / multi-device | ✅ | pairing QR & pairing code, `lib/Utils/companion-reg-client-utils.js` |
+| Privacy (token, pengaturan) | 🟡 | privacy token di `lib/Socket/chats.js`, `lib/Utils/tc-token-utils.js` |
+| Native flow / tombol interaktif | ✅ | `lib/Features/native-flow.js`, `interactive.js` |
+| Pesan terjadwal | 🟡 | `lib/Features/scheduled.js` |
+| Link preview kaya | ✅ | `lib/Features/link-preview-metadata.js`, `lib/Utils/link-preview.js` |
+| Auth state (file/SQLite/Mongo/MySQL/Postgres/Redis) | ✅ | `lib/Utils/use-*-auth-state.js`, `lib/Features/auth/` |
+| Username publik penuh (klaim/ganti dari bot) | 🟡 | validasi username + helper LID di `lib/Utils/wa-features.js`; klaim/ganti username ke server belum diekspos |
+| Broadcast channel analytics lengkap | ❌ | belum ada |
+| WhatsApp Business API resmi (Cloud API) | ❌ | library ini jalur multi-device tidak resmi |
+
+Catatan: fitur 🟡/❌ mengikuti perubahan protokol WhatsApp; verifikasi di
+klien target sebelum dipakai produksi.
+
+rz09: builder non-GenAI (poll/quiz, event, lokasi, kontak, reaksi, pin, edit/hapus, album, katalog, status teks, privacy, invite) ada di `lib/Utils/wa-features.js` — builder-only, belum terverifikasi server WA asli.
