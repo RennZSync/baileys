@@ -11,7 +11,9 @@ export interface CallMediaOptions {
     fps?: number;
 }
 export interface GroupCallOptions extends CallMediaOptions {
-    /** Fallback ke call link bila server menolak group call (427 / missing group-call integer attribute). */
+    /** Fallback otomatis ke call link bila server menolak group call (427 / missing group-call integer attribute). Default true; set false untuk opt-out. */
+    /** Max peserta yang diring dari grup. Default 31 (cap group call WA 32 termasuk bot). */
+    maxRing?: number;
     linkFallback?: boolean;
     /** Pakai jalur lama groupCallById (offer hanya group jid). Default false: peserta grup diring eksplisit. */
     byId?: boolean;
@@ -90,6 +92,10 @@ export interface CallManagerOptions {
     ackTimeoutMs?: number;
     /** Max wait per host query (USync, group metadata, sessions). Default 20_000. */
     queryTimeoutMs?: number;
+    /** Log redacted call stanzas (sendNode/watchAck) + version. Env BAILEYS_VOIP_DEBUG=1 also enables. */
+    debug?: boolean;
+    /** Grace to wait for a richer call-service node after a bare <ack>. Default 2_000. */
+    bareAckGraceMs?: number;
 }
 /**
  * Calls on one Baileys socket.

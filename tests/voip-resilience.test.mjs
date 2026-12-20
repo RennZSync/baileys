@@ -187,3 +187,43 @@ test('placeGroupCall(groupJid) rings members explicitly, not groupCallById (rz11
   })
   await manager.destroy()
 })
+
+test('watchAck: bare ack held for richer call-service node (rz12)', async () => {
+  const sock = fakeSock()
+  const host = createVoipHost(sock, async () => { throw new Error('no relay') }, { bareAckGraceMs: 50 })
+  const { promise } = host.watchAck('req1')
+  sock.ws.emit('TAG:req1', { tag: 'ack', attrs: { id: 'req1', class: 'call' } })
+  sock.ws.emit('TAG:req1', { tag: 'iq', attrs: { id: 'req1', type: 'result' }, content: [{ tag: 'group-call', attrs: { 'transaction-id': '1' } }] })
+  const bytes = await promise
+  assert.ok(Buffer.from(bytes).includes('group-call'))
+})
+
+test('watchAck: bare ack settles after grace when nothing richer arrives (rz12)', async () => {
+  const sock = fakeSock()
+  const host = createVoipHost(sock, async () => { throw new Error('no relay') }, { bareAckGraceMs: 20 })
+  const { promise } = host.watchAck('req2')
+  sock.ws.emit('TAG:req2', { tag: 'ack', attrs: { id: 'req2', class: 'call' } })
+  const bytes = await promise
+  assert.ok(bytes.length > 0)
+})
+
+test('placeGroupCall auto-falls back to call link on missing group-call attr (rz12)', async () => {
+  const sock = fakeSock()
+  sock.user = { id: '6281:5@s.whatsapp.net' }
+  const sent = []
+  sock.sendMessage = async (jid, msg) => { sent.push({ jid, msg }) }
+  const engine = {
+    groupCall: async () => { throw new Error('call service response failed: missing group-call integer attribute') },
+    createCallLink: async () => ({ url: 'https://call.whatsapp.com/audio/TOKEN', token: 'TOKEN' }),
+    callLink: async () => fakeWasmCall(),
+    ingest: async () => ({ ack: 'baileys', notices: [], controls: [] }),
+    disconnect() {}
+  }
+  const manager = new CallManager(sock, {}, () => engine)
+  const call = await manager.placeGroupCall('120363@g.us', { video: false })
+  assert.ok(call)
+  assert.equal(call.link, 'https://call.whatsapp.com/audio/TOKEN')
+  assert.equal(sent[0].jid, '120363@g.us')
+  assert.match(sent[0].msg.text, /call\.whatsapp\.com/)
+  await manager.destroy()
+})

@@ -1,5 +1,29 @@
 # Changelog — @rennzsync/baileys
 
+## 10.10.5-rz12 — 20 Des 2026
+
+Group voice call masih gagal `missing group-call integer attribute` di tes
+nyata walau rz11 sudah jalur peserta eksplisit. Diagnosis + perbaikan:
+
+- **watchAck bare-ack grace**: ack generik Baileys (`<ack>` tanpa anak) untuk
+  stanza call bisa tiba sebelum respons call service (`iq`/`receipt` berisi
+  relay/atribut group) dengan id yang sama. Dulu node pertama langsung
+  diteruskan ke engine WASM, yang lalu memparse node tanpa atribut group-call.
+  Sekarang bare ack ditahan `bareAckGraceMs` (default 2 dtk) menunggu node
+  yang lebih kaya; settle dengan bare ack hanya bila tidak ada yang lain.
+- **Fallback call link otomatis**: `placeGroupCall(groupJid)` yang ditolak
+  server (427 / missing group-call integer attribute) otomatis fallback ke
+  call link (bot join + link dikirim ke grup) tanpa opsi manual.
+  Opt-out: `linkFallback: false`.
+- **Filter peserta**: dedupe per akun, buang hosted/device-99/non-user,
+  cap ring `maxRing` default 31 (cap group call WA 32 termasuk bot).
+- **Instrumentasi debug**: opsi `debug: true` di createCallManager atau env
+  `BAILEYS_VOIP_DEBUG=1` mencatat versi library + ringkasan stanza
+  sendNode/watchAck (tag+attrs, kunci/token diredaksi). createCallManager
+  selalu log versi `@rennzsync/baileys 10.10.5-rz12` untuk verifikasi deploy.
+- Tes mock baru: bare-ack grace (2), fallback otomatis call link. 16/16 lolos.
+- Belum terverifikasi: panggilan grup nyata di akun pengguna.
+
 ## 10.10.5-rz11 — 20 Des 2026
 
 Perbaikan group voice call yang gagal dengan
