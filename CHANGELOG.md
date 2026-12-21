@@ -2,6 +2,15 @@
 
 ## 10.10.5-rz20 — 21 Des 2026
 
+Timbunan rz20 proto gabungan 1118 (versi tetap, GitHub saja): WAProto
+disinkronkan ulang dari zapo (MIT, WA 2.3000.1055156383) + whatsmeow
+proto (MPL-2.0) + wppconnect wa-proto (Apache-2.0, WA 2.3000.1060071175)
++ rekonstruksi 11 tipe/field elaina dari generated. Tipe unik
+836 -> 1040 (1109 interface), 124 field Message utuh, field tambahan
+elaina dipertahankan kecuali alias nomor sama (mis.
+lastLicenseCheckTimestampMs = musicSongStartTimeInMs). Tes 108/108.
+npm tetap rz19.
+
 Timbunan rz20 rich bypass + audit unik (versi tetap, GitHub saja):
 tes WA asli membuktikan direct shape lama terkirim tapi tidak tampil di
 grup, wrapper tampil tapi bisa kena placeholder Download, A2UI

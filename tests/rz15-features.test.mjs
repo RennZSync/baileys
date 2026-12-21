@@ -24,7 +24,7 @@ test('upi qr + embedded music + call log encode/decode', () => {
     assert.equal(upi.upiQrImageMessage.isPaymentRequest, true);
     const music = roundtrip(proto.EmbeddedMusic, makeEmbeddedMusic({ songId: 's1', title: 'Elaina Song', author: 'RexxHayanasi', lastLicenseCheckTimestampMs: 123 }));
     assert.equal(music.title, 'Elaina Song');
-    assert.equal(Number(music.lastLicenseCheckTimestampMs), 123);
+    assert.equal(Number(music.musicSongStartTimeInMs), 123);
     const log = roundtrip(proto.Message.CallLogMessage, makeCallLogContent({ outcome: 'missed', durationSecs: 0, participants: ['6281@s.whatsapp.net'] }).callLogMessage);
     assert.equal(log.callOutcome, 1);
     assert.equal(log.participants[0].jid, '6281@s.whatsapp.net');
