@@ -100,6 +100,19 @@ export declare class Carousel extends BaseBuilder {
   send(jid: string, options?: Record<string, any>): Promise<any>;
 }
 
+export interface AIRichBuildOptions extends Record<string, any> {
+  direct?: boolean;
+  /** 'minimal' = shape direct ringkas (botResponseId=response_id, tanpa device/sources/context kosong). Default 'current'. */
+  directShape?: 'current' | 'minimal';
+  /** Encoding unifiedResponse.data. Default 'base64'; 'raw' untuk tes wrapper/direct JSON mentah. */
+  unifiedEncoding?: 'base64' | 'raw';
+  bypassDownload?: boolean;
+  /** Opt-in: direct juga dikirim ulang sebagai edit protocol type 14 top-level. */
+  directBypassEdit?: boolean;
+  botJid?: string;
+  messageSharing?: boolean;
+}
+
 export declare class AIRich extends BaseBuilder {
   constructor(client: any, options?: { dynamic?: boolean; unsupportedTypeAlert?: boolean });
   static readonly DEFAULT_BOT_JID: string;
@@ -178,9 +191,9 @@ export declare class AIRich extends BaseBuilder {
   addWidget(data: any, options?: AIRichItemOptions & { layout?: string }): this;
   addFooterAction(data: any, options?: AIRichItemOptions & { layout?: string }): this;
   addSuggest(suggestion: string | string[], options?: AIRichItemOptions & { scroll?: boolean; layout?: string }): this;
-  build(jid: string, options?: Record<string, any>): Promise<any>;
+  build(jid: string, options?: AIRichBuildOptions): Promise<any>;
   buildEdit(targetJid: string, targetId: string, options?: Record<string, any>): Promise<any>;
-  send(jid: string, options?: Record<string, any>): Promise<any>;
+  send(jid: string, options?: AIRichBuildOptions): Promise<any>;
   sendEdit(jid?: string, id?: string, options?: Record<string, any>): Promise<any>;
   readonly sections: any[];
   readonly items: any[];

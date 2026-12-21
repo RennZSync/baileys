@@ -30,3 +30,48 @@ Label: **Terkonfirmasi** (proto generated/APK/WABetaInfo) · **Derived** (baca k
 - Terkonfirmasi: rich unified gzipData belum didecode; sound sticker emojis/premium/EXIF 0x5741 belum.
 - P0 diperbaiki: MEX username query_id undefined kini error eksplisit 501; username key 6 karakter diterima (legacy 4 tetap).
 - P1: newsletterMarkViewed, findUserId fallback USync, rich group description builder, decode gzipData/header.bloksWidget.
+
+
+## Rich bypass Download + fitur unik (21 Des 2026)
+
+### Terkonfirmasi tes WA asli pengguna
+- Direct shape lama (`richResponseMessage` top-level, unified base64,
+  `richResponseSourcesMetadata:{}`, deviceListMetadata, contextInfo
+  kosong, `botResponseId != response_id`) terkirim ke grup tetapi tidak
+  tampil.
+- Wrapper `botForwardedMessage` bisa tampil; jalur lama inilah yang
+  dapat memicu placeholder Download/auto-download.
+- A2UI `bloksWidget im_a2ui` ditolak versi WA pengguna sebagai tidak
+  didukung.
+
+### Opsi baru opt-in, default tidak berubah
+```js
+await rich.send(m.chat, { direct: true, directShape: 'minimal' })
+await rich.send(m.chat, { direct: true, directShape: 'minimal', directBypassEdit: true })
+await rich.send(m.chat, { botJid: '0@bot', messageSharing: false })
+await rich.send(m.chat, { unifiedEncoding: 'raw' })
+```
+`minimal` mengikuti shape direct fork chaeulso yang diklaim render
+instan: satu UUID untuk `response_id`/`botResponseId`, tanpa
+deviceListMetadata, sources metadata, dan contextInfo kosong.
+`directBypassEdit` menerapkan edit type 14 top-level yang sebelumnya
+hanya untuk wrapper. `raw` menguji unified JSON mentah vs base64.
+Semua belum terverifikasi render WA asli; jangan jadikan default
+sebelum tes satu-satu pengguna.
+
+### Inventaris unik: sudah ada vs gap
+- Sudah ada builder/jalur kirim, belum tentu render WA asli: Status
+  Questions (`questionMessage`, answer/reply/response, quoted),
+  Status Add Yours, status sticker interaction, scheduled call
+  creation/edit, commentMessage, poll result snapshot/add option,
+  order/invoice/payment/HSM builder, request/share phone number,
+  limit sharing, placeholder.
+- Gap nyata: sticker pack upload + builder (`stickerPackMessage`
+  proto lengkap, baru mediatype stanza dikenal), encComment builder,
+  `messageHistoryNotice`, username MEX query ID/path asli (guard 501
+  dan key 6 karakter sudah ada), SyncAction baru
+  (usernameChatStartMode/privateProcessing/maiba/interactive CTA/
+  stickerAction/chatLock) dan ContextInfo CTWA sebagai parser saja.
+- Jangan forge: botTask/botInvoke, bcall masterKey, atribusi iklan,
+  query Mex/SyncAction tanpa capture. Permukaan server/UI: grup 1.500,
+  sticker reactions pesan biasa (proto belum terpetakan), Travel eSIM.

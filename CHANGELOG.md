@@ -2,6 +2,21 @@
 
 ## 10.10.5-rz20 — 21 Des 2026
 
+Timbunan rz20 rich bypass + audit unik (versi tetap, GitHub saja):
+tes WA asli membuktikan direct shape lama terkirim tapi tidak tampil di
+grup, wrapper tampil tapi bisa kena placeholder Download, A2UI
+im_a2ui tidak didukung WA pengguna. AIRich kini punya opsi opt-in
+directShape:'minimal' (botResponseId=response_id, tanpa
+deviceListMetadata/richResponseSourcesMetadata/contextInfo kosong),
+directBypassEdit:true (edit protocol type 14 top-level untuk direct),
+dan unifiedEncoding:'raw'|'base64'. Default tidak berubah; render WA
+asli varian baru belum terverifikasi. Audit unik: mayoritas Status
+Questions/Add Yours/scheduled call/comment/poll snapshot/commerce/
+request phone/placeholder sudah ada builder rz19-rz20; gap nyata
+sticker pack upload+builder, encComment builder, messageHistoryNotice,
+username MEX query asli, SyncAction/CTWA parser. Detail di
+docs/WA-ROOT-AUDIT.md. npm tetap rz19.
+
 Timbunan rz20 A2UI + audio (versi tetap, GitHub saja): hasil ulik
 proto — satu pesan tidak bisa audioMessage + bloksWidget sekaligus
 (Message satu tipe; InteractiveMessage.Header.media oneof tanpa
