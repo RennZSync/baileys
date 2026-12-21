@@ -146,3 +146,31 @@ baileys.getRz19MessageType(m.message)
 
 Render WhatsApp asli komponen A2UI baru + helper rz19 belum
 terverifikasi; baru JSON/protokol + encode/decode proto lokal.
+
+
+## rz20 album + motion/live photo
+
+```js
+await baileys.sendAlbum(conn, m.chat, {
+  caption: 'Album ImgVid',
+  delayMs: 1500,
+  items: [
+    { image: { url: 'https://files.catbox.moe/s72odd.jpeg' } },
+    { video: { url: 'https://files.catbox.moe/ttpfrr.mp4' } },
+    { image: { url: 'https://files.catbox.moe/s72odd.jpeg' }, viewOnce: true }
+  ]
+})
+
+await baileys.sendLivePhoto(conn, m.chat, {
+  image: imageBuffer,
+  video: videoBuffer,
+  seconds: 3,
+  motionPhotoPresentationOffsetMs: 1200
+})
+```
+
+Parent albumMessage membawa caption + expectedImageCount/
+expectedVideoCount; tiap child direlay sesudahnya dengan
+messageAssociation MEDIA_ALBUM (1) ke parent key. Live/motion photo:
+image pairedMediaType 5, video pairedMediaType 6 + association
+MOTION_PHOTO (12). Render WA asli belum terverifikasi di rz20.

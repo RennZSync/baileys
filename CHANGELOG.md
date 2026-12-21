@@ -1,5 +1,22 @@
 # Changelog — @rennzsync/baileys
 
+## 10.10.5-rz20 — 21 Des 2026
+
+Album + motion/live photo. Diagnosis album kosong rz19 terbukti:
+generateWAMessageContent({album:[...]}) menghasilkan albumMessage{}
+karena cabang album membaca expectedImageCount/expectedVideoCount dari
+array dan caption dibuang; sendAlbum lama hanya mengirim parent tanpa
+child. rz20: cabang album menghitung count dari items + caption masuk
+albumMessage; sendAlbum baru (lib/Utils/album-motion.js) relay parent
+lalu tiap child image/video/viewOnce dengan association MEDIA_ALBUM (1)
+ke parent key, urutan terjaga, delayMs opsional. sendMotionPhoto/
+sendLivePhoto: image pairedMediaType 5, video pairedMediaType 6 +
+association MOTION_PHOTO (12), motionPhotoPresentationOffsetMs
+(terkonfirmasi di proto VideoMessage) diteruskan; sendImgVid socket
+ikut diberi pairedMediaType. Export AssociationType + PairedMediaType.
+Tes mock relay parent+3 child; render WA asli nunggu tes pengguna.
+Rilis: GitHub dulu baru npm, isi sama persis.
+
 ## 10.10.5-rz19 — 21 Des 2026
 
 Gali A2UI v0.9 resmi + banyakin helper. A2UI: 18 komponen katalog

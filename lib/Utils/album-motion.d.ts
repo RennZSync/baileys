@@ -1,0 +1,12 @@
+import { proto } from '../../WAProto/index.js';
+export declare const AssociationType: typeof proto.MessageAssociation.AssociationType;
+export declare const PairedMediaType: typeof proto.ContextInfo.PairedMediaType;
+export type AlbumItem = { image: any; caption?: string; viewOnce?: boolean; [k: string]: any } | { video: any; caption?: string; viewOnce?: boolean; seconds?: number; [k: string]: any } | string;
+export declare const normalizeAlbumItems: (items: AlbumItem[]) => any[];
+export declare const makeAlbumMessageContent: (album: { items: AlbumItem[]; caption?: string; contextInfo?: any }) => any;
+export declare const sendAlbum: (sock: any, jid: string, album: { items: AlbumItem[]; caption?: string; delayMs?: number; contextInfo?: any }, options?: any) => Promise<any>;
+export declare const makeMotionPhotoContents: (content: { image: any; video: any; caption?: string; seconds?: number; motionPhotoPresentationOffsetMs?: number; contextInfo?: any }) => any;
+export declare const sendMotionPhoto: (sock: any, jid: string, content: { image: any; video: any; caption?: string; seconds?: number; motionPhotoPresentationOffsetMs?: number; delayMs?: number; quoted?: any }, options?: any) => Promise<any>;
+export declare const sendLivePhoto: typeof sendMotionPhoto;
+declare const _default: { AssociationType: typeof AssociationType; PairedMediaType: typeof PairedMediaType; normalizeAlbumItems: typeof normalizeAlbumItems; makeAlbumMessageContent: typeof makeAlbumMessageContent; sendAlbum: typeof sendAlbum; makeMotionPhotoContents: typeof makeMotionPhotoContents; sendMotionPhoto: typeof sendMotionPhoto; sendLivePhoto: typeof sendLivePhoto };
+export default _default;
