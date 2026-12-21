@@ -2,6 +2,21 @@
 
 ## 10.10.5-rz20 — 21 Des 2026
 
+Timbunan rz20 bedah WA beta Des 2026 (versi tetap, GitHub saja):
+registry WA_BETA_FINDINGS_2026_12 + getWaBetaFindings — email
+reminders, Zaps, emoji keyboard 2.27.1.3, chat themes 2027, call
+screening, calendar call, original quality, channel insights,
+scheduled status, post-quantum, rich group description, username key
+6, AiRich 2.27.1.12, XMSG 63+7. Mayoritas UI/server tanpa field proto
+baru terkonfirmasi, dicatat pantau bukan builder karangan.
+Timbunan rz20 typename XMSG 7 (versi tetap, GitHub saja): daftar
+XMSGGenAIUnifiedResponse, XMSGGenAIJarvisPayload, GenAIUnifiedResponse,
+GenAINestedUnifiedResponse, GenAIDashManifestResponse,
+GenAIProgressiveUrlResponse, GenAIVideoDeliveryResponse — 5 ada di registry APK, XMSGGenAIUnifiedResponse
++ GenAIUnifiedResponse typename fork legacy (belum terkonfirmasi APK). Helper XMSG_TYPENAMES_7, resolveXmsgTypename,
+makeXmsgTypenameTest, sendXmsgTypenameTest; unifiedResponse.data kini
+bisa membawa __typename + field varian best-effort; plugin
+.xmsgtypename 1. Render WA asli nunggu tes pengguna.
 Timbunan rz20 XMSG 63 primitive (versi tetap, GitHub saja): daftar
 persis 63 typename (MarkdownTextUX s.d. WritingBlock; TableUX =
 GenATableUXPrimitive, FOAText/FOABloks prefix FOA, aeacdsnwHtml

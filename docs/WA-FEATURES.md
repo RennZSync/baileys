@@ -198,3 +198,12 @@ terverifikasi render/server WA asli.
 ## XMSG 63 primitive (timbunan rz20)
 
 `XMSG_PRIMITIVES_63` + `sendXmsgPrimitiveTest(sock, jid, 1)` / nama, opsi `direct:true`. Plugin bot: `.xmsgprim 1`. Typename registry APK; field best-effort, render belum terverifikasi.
+
+## XMSG typename 7 (timbunan rz20)
+
+`XMSG_TYPENAMES_7` (XMSGGenAIUnifiedResponse, XMSGGenAIJarvisPayload, GenAIUnifiedResponse, GenAINestedUnifiedResponse, GenAIDashManifestResponse, GenAIProgressiveUrlResponse, GenAIVideoDeliveryResponse) + `sendXmsgTypenameTest(sock, jid, 1)` / nama, opsi `direct:true`. Plugin bot: `.xmsgtypename 1`. 5 typename ada di registry APK, XMSGGenAIUnifiedResponse + GenAIUnifiedResponse fork legacy belum terkonfirmasi APK; field varian best-effort, render belum terverifikasi.
+
+
+## Temuan WA beta Des 2026 (timbunan rz20)
+
+`WA_BETA_FINDINGS_2026_12` + `getWaBetaFindings(category?)`: email reminders (21 Des), instant Zaps (20 Des), emoji keyboard beta 2.27.1.3 (19 Des), chat themes 2027 (17 Des), call screening (15 Des), calendar call (14 Des), original quality/channel insights/scheduled status/post-quantum/rich group description (11 Des), username key 6 (4 Des), AiRich 2.27.1.12 + XMSG 63/7. Mayoritas UI/server, belum ada field proto baru terkonfirmasi selain instant media + rich typename; status pantau, bukan builder karangan.

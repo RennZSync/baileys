@@ -32,3 +32,9 @@ export declare const resolveXmsgPrimitive: (input: number | string) => { index: 
 export declare const makeXmsgPrimitiveSection: (input: number | string) => any;
 export declare function makeXmsgPrimitiveTest(input: number | string, options?: any): any;
 export declare function sendXmsgPrimitiveTest(sock: any, jid: string, input: number | string, options?: any): Promise<any>;
+export declare const XMSG_TYPENAMES_7: string[];
+export declare const resolveXmsgTypename: (input: number | string) => { index: number; typename: string };
+export declare function makeXmsgTypenameTest(input: number | string, options?: any): any;
+export declare function sendXmsgTypenameTest(sock: any, jid: string, input: number | string, options?: any): Promise<any>;
+export declare const WA_BETA_FINDINGS_2026_12: readonly any[];
+export declare const getWaBetaFindings: (category?: string) => any[];

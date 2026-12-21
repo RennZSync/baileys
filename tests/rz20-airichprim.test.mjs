@@ -94,3 +94,42 @@ test('rz20 timbun XMSG 63 primitive', () => {
         assert.equal(t.section.view_model.primitive.__typename, XMSG_PRIMITIVES_63[i - 1]);
     }
 });
+
+
+import { XMSG_TYPENAMES_7, resolveXmsgTypename, makeXmsgTypenameTest, sendXmsgTypenameTest } from '../lib/Utils/rich-apk.js';
+import { APK_TYPENAME_SET, LEGACY_FORK_TYPENAMES } from '../lib/MessageBuilder/apk-typenames.js';
+
+test('rz20 timbun XMSG typename 7 unified response', async () => {
+    assert.equal(XMSG_TYPENAMES_7.length, 7);
+    assert.equal(resolveXmsgTypename(1).typename, 'XMSGGenAIUnifiedResponse');
+    assert.equal(resolveXmsgTypename('GenAIDashManifestResponse').index, 5);
+    assert.equal(resolveXmsgTypename('videodelivery').index, 7);
+    assert.throws(() => resolveXmsgTypename(8), RangeError);
+    for (let i = 1; i <= 7; i++) {
+        const t = makeXmsgTypenameTest(i);
+        assert.ok(APK_TYPENAME_SET.has(t.typename) || LEGACY_FORK_TYPENAMES.includes(t.typename), t.typename);
+        const unified = decode(t.message);
+        assert.equal(unified.__typename, t.typename);
+        assert.equal(unified.sections.length, 1);
+        const encoded = proto.Message.encode(proto.Message.fromObject(t.message)).finish();
+        assert.ok(proto.Message.decode(encoded).botForwardedMessage.message.richResponseMessage.unifiedResponse.data.length);
+    }
+    const direct = makeXmsgTypenameTest(3, { direct: true });
+    assert.ok(direct.message.richResponseMessage);
+    assert.equal(decode(direct.message).__typename, 'GenAIUnifiedResponse');
+    const calls = [];
+    const sent = await sendXmsgTypenameTest({ relayMessage: async (jid, message, options) => calls.push({ jid, message, options }) }, '628@s.whatsapp.net', 2);
+    assert.equal(sent.typename, 'XMSGGenAIJarvisPayload');
+    assert.equal(calls.length, 2);
+    assert.equal(calls[1].message.botForwardedMessage.message.protocolMessage.type, 14);
+});
+
+
+import { WA_BETA_FINDINGS_2026_12, getWaBetaFindings } from '../lib/Utils/rich-apk.js';
+
+test('rz20 timbun temuan WA beta Des 2026', () => {
+    assert.ok(WA_BETA_FINDINGS_2026_12.length >= 14);
+    assert.equal(getWaBetaFindings('rich').length, 2);
+    assert.ok(WA_BETA_FINDINGS_2026_12.some((item) => item.id === 'email-reminders'));
+    assert.ok(WA_BETA_FINDINGS_2026_12.every((item) => item.evidence && item.baileys));
+});
