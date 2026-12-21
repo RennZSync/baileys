@@ -1,0 +1,13 @@
+export declare const WA_REGION_EXPERIMENTAL: string;
+export declare const WA_PAYMENT_SERVICES: Readonly<Record<string, { serviceType: number; region: string; currency: string; label: string }>>;
+export declare const WA_REGION_FEATURES: readonly any[];
+export declare function getWaRegionFeatures(region?: string): any[];
+export declare const WA_REGION_CURRENCIES: Readonly<Record<string, string>>;
+export declare function currencyForRegion(region: string): string | null;
+export declare function validateUpiVpa(vpa: string): { valid: boolean; vpa: string | null; region: string; service: string };
+export declare const PIX_KEY_TYPES: Readonly<Record<string, number>>;
+export declare function detectPixKeyType(key: string): string;
+export declare function makeStatusPixKey(input: any): any;
+export declare function makeStatusPixKeyAnnotation(input: any): any;
+export declare function makeRegionPaymentInviteContent(input?: any): any;
+export declare function parseRegionPaymentMessage(message?: any): any;
