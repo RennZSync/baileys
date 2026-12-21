@@ -1,5 +1,31 @@
 # Changelog — @rennzsync/baileys
 
+## 10.10.5-rz17 — 21 Des 2026
+
+Perbaikan/lengkapan newsletter, SW, channel. Audit
+`lib/Socket/newsletter.js`: validasi JID @newsletter di semua metode,
+`newsletterReactMessage` memvalidasi serverId (99..2147476647),
+`newsletterFetchMessages` count default 20 dibatasi 1..100,
+parse respons create tidak crash bila thread/picture kosong,
+`newsletterUpdate` tidak lagi menimpa `settings` yang diberikan.
+Metode baru memakai QueryId yang sudah ada tapi belum terpakai:
+`newsletterSubscribed`, `newsletterAdminCapabilities`,
+`newsletterAdminInfo`. Helper baru `lib/Utils/wa-features.js`:
+channel poll (`makeChannelPollContent`/`sendChannelPoll`),
+newsletter scheduled EKSPERIMENTAL (`makeNewsletterScheduledContent`),
+invite admin/follower channel, SW satu pintu
+(`makeStatusContent`/`sendStatus` text/image/video/voice + mentions +
+audience/statusJidList), status mention/question/question-answer/
+add-yours/reshare, Zap EKSPERIMENTAL (`makeZapContent`
+instantImage/instantVideo), parser bot invoke/task/feedback/
+group-participant (`parseBotMessage`), location request
+(`makeLocationRequestContent`, proto hanya contextInfo).
+`generateWAMessageContent` menerima content proto rz17 langsung.
+Channel insights + scheduled status tetap pantau di docs (belum ada
+bukti query, tidak dikarang). Risiko Agents Section 4.7 dicatat di
+docs. Render/server WA asli helper baru belum terverifikasi.
+Isi GitHub = npm sama persis, urutan rilis GitHub dulu baru npm.
+
 ## 10.10.5-rz16 — 21 Des 2026
 
 Semua temuan bedah WA/Meta 21 Des 2026 yang terkonfirmasi proto/bukti

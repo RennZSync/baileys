@@ -60,3 +60,22 @@ karangan: Zaps, call screening, calendar integration call, channel
 insights per update, scheduled status, original quality label MAX
 (WhatsApp Plus), TEE/Labyrinth/PSI/epoch device-sync/voice session
 (permukaan server Meta AI), eSIM, Plus badge.
+
+## rz17 — newsletter/SW/channel
+
+- Newsletter: validasi JID/serverId, fetch count aman, parse create
+  aman, `newsletterSubscribed`/`newsletterAdminCapabilities`/
+  `newsletterAdminInfo`, channel poll, scheduled EKSPERIMENTAL,
+  invite admin/follower.
+- SW satu pintu `sendStatus` (text/image/video/voice, mentions,
+  audience), status mention/question/add-yours/reshare.
+- Zap `makeZapContent` EKSPERIMENTAL (instantImage/instantVideo).
+- Parser `parseBotMessage` (invoke/task/feedback/group participant).
+- Location request: proto hanya contextInfo; status lokasi pakai
+  sendStatus media + caption.
+- Pantau (jangan karang query): channel insights per update,
+  scheduled status server.
+- Agents risiko Section 4.7 AI Providers: memakai Agents API untuk
+  menyediakan layanan AI pihak ketiga bisa kena pembatasan Terms
+  WhatsApp (AI Providers); periksa Terms terbaru sebelum produksi,
+  API belum resmi Meta dan bisa berubah/dimatikan.
