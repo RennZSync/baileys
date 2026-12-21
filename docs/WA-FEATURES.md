@@ -189,3 +189,8 @@ terverifikasi render/server WA asli.
 - Canonical registration parse/decrypt nonce (Experimental)
 - patchTextDecoderForNoIcu, BoundedTTLCache, verifyMediaMac (Offline)
 - Spam list/report node builders (Experimental)
+
+
+## AiRich primitive 2.27.1.12 Beta (timbunan rz20)
+
+15 primitive: BrowserTask, DeclarativeUI, HtmlCard, Label, List, LocalMedia, MuseConnectorActionCard, NativeWidget, ReadAloud, SecureCredentialRequest, SelectableText, SpaceCard, SportsScheduleWidget, WeatherWidget, WritingBlock. Typename terkonfirmasi registry APK 2.27.1.71; field best-effort, render belum terverifikasi. Tes: `sendAiRichPrimitiveTest(sock, jid, 1)` / nama lengkap, opsi `direct:true`. Plugin bot: `.airichprim 1`.

@@ -22,6 +22,17 @@ approval/form MEX builders, canonical registration parse/decrypt
 nonce, no-ICU shim, bounded TTL cache, media MAC verification, spam
 flows, VERIFICATION_LEVELS Live/Offline/Derived. Label eksperimental:
 belum terverifikasi WA asli untuk sharable events/canonical/spam.
+Timbunan rz20 lanjutan (versi tetap, GitHub saja): audit 15 AiRich
+primitive 2.27.1.12 Beta (BrowserTask, DeclarativeUI, HtmlCard, Label,
+List, LocalMedia, MuseConnectorActionCard, NativeWidget, ReadAloud,
+SecureCredentialRequest, SelectableText, SpaceCard,
+SportsScheduleWidget, WeatherWidget, WritingBlock) — typename semua
+sudah ada di registry APK 2.27.1.71, 12 builder sudah ada, ditambah
+museConnectorActionCardSection/secureCredentialRequestSection/
+sportsScheduleWidgetSection. Helper AI_RICH_PRIMITIVES_2_27_1_12 +
+resolveAiRichPrimitive + makeAiRichPrimitiveTest +
+sendAiRichPrimitiveTest (wrapper+bypass edit / direct top-level).
+Field primitive best-effort, render WA asli nunggu tes .airichprim.
 
 Rilis: GitHub dulu baru npm, isi sama persis.
 
