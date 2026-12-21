@@ -109,6 +109,6 @@ Needs `ffmpeg`. Group calls ring group members explicitly (zapo-style offer); on
 
 ## Credits and license
 
-Maintained by [RennZSync](https://github.com/RennZSync). Based on [WhiskeySockets/Baileys](https://github.com/WhiskeySockets/Baileys), with parts adapted from other MIT-licensed Baileys distributions. See `NOTICE.md`.
+Maintained by [RennZSync](https://github.com/RennZSync). Based on [WhiskeySockets/Baileys](https://github.com/WhiskeySockets/Baileys), with parts (proto and derived features) adapted from [elaina-baileys](https://github.com/rexxzyid/elaina-baileys) by RexxHayanasi (MIT), and other MIT-licensed Baileys distributions. See `NOTICE.md` and `LICENSE`.
 
 MIT. The package depends on `libsignal` (GPL-3.0) at runtime, so check what that means before redistributing.

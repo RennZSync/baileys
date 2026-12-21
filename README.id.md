@@ -108,6 +108,6 @@ Fitur baru rz20: A2UI+audio satu pesan mode `footer` ([lib/Utils/a2ui.js](lib/Ut
 
 ## Kredit dan lisensi
 
-Dikelola oleh [RennZSync](https://github.com/RennZSync). Berbasis [WhiskeySockets/Baileys](https://github.com/WhiskeySockets/Baileys), dengan sebagian diadaptasi dari distribusi Baileys lain berlisensi MIT. Lihat `NOTICE.md`.
+Dikelola oleh [RennZSync](https://github.com/RennZSync). Berbasis [WhiskeySockets/Baileys](https://github.com/WhiskeySockets/Baileys), dengan sebagian (proto dan fitur turunan) diadaptasi dari [elaina-baileys](https://github.com/rexxzyid/elaina-baileys) oleh RexxHayanasi (MIT), dan distribusi Baileys lain berlisensi MIT. Lihat `NOTICE.md` dan `LICENSE`.
 
 MIT. Paket ini memakai `libsignal` (GPL-3.0) saat dijalankan, jadi periksa dulu implikasinya sebelum didistribusikan ulang.
