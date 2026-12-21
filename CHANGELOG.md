@@ -1,5 +1,34 @@
 # Changelog — @rennzsync/baileys
 
+## 10.10.5-rz16 — 21 Des 2026
+
+Semua temuan bedah WA/Meta 21 Des 2026 yang terkonfirmasi proto/bukti
+dimasukkan. Rich direct mode: opsi `direct:true` di AIRich build/send —
+`richResponseMessage` top-level tanpa `botForwardedMessage` wrapper,
+tanpa forwarded marks/botJid, unified base64, `botMetadata` +
+`richResponseSourcesMetadata {sources:[]}` + deviceListMetadata;
+bypass placeholder Download manual tanpa edit susulan (default tetap
+perilaku lama). Helper baru `lib/Utils/wa-features.js`: group status
+(`makeGroupStatusContent`/`makeGroupStatusMentionContent`,
+isGroupStatus), view once text (`makeViewOnceTextContent`), spoiler
+(`makeSpoilerContent`, isSpoiler), keep in chat
+(`makeKeepInChatContent`, KeepType), sound sticker
+(`makeAudioStickerContent`/`validateAudioStickerContent` + audit
+`lib/AudioSticker` isAnimated/mimetype/audioMessage), parser metadata
+bot/AI (`parseBotMetadata`: threadIds, streamPhase, promptKey,
+searchMetadata, sources), group membership form parse/submission,
+sync channels folder + label schedule, dan BloksWidget EKSPERIMENTAL
+(`makeBloksWidgetContent`, render belum terverifikasi).
+`generateWAMessageContent` menerima content proto rz16 langsung.
+Modul client WhatsApp Agents API terpisah `lib/Utils/wa-agents.js`
+(api.whatsapp.com/agent/v1, teks maks 4096 + media) — API BELUM resmi
+Meta, tanpa kredensial bawaan. Yang cuma pantau (Zaps, call screening,
+calendar call, channel insights, scheduled status, original quality
+MAX, TEE/Labyrinth/PSI/epoch/voice session) dicatat di
+docs/WA-FEATURES.md tanpa builder karangan. Tes 40/40. Render/server
+WA asli untuk helper baru belum terverifikasi. Isi GitHub = npm sama
+persis, urutan rilis GitHub dulu baru npm.
+
 ## 10.10.5-rz15 — 21 Des 2026
 
 Bedah WA lanjutan di atas proto rz14 (elaina-baileys v1.5.1, Android

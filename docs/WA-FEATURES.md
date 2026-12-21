@@ -43,3 +43,20 @@ embedded music, call log, client pairing props, deskripsi companion
 recovery session. Semua builder objek proto terkonfirmasi type-nya;
 render/server WA asli belum terverifikasi. Shortcake/crscv3/ML-KEM:
 string APK beta terkonfirmasi, protokol belum diimplementasikan.
+
+## rz16 (21 Des 2026)
+
+Masuk: rich `direct:true` bypass placeholder Download (top-level
+richResponseMessage, tanpa wrapper/forwarded, sourcesMetadata kosong);
+group status + mention; view once text; spoiler; keep in chat; sound
+sticker audit; parser metadata bot/AI (threadIds/streamPhase/promptKey/
+searchMetadata/sources); group membership form parse/submission; sync
+channels folder + label schedule; BloksWidget eksperimental (render
+belum terverifikasi); client WhatsApp Agents API terpisah (API belum
+resmi Meta, chat tidak E2EE, maks 5 agent/akun).
+
+Cuma pantau, belum ada bukti proto/protokol cukup, TIDAK dibuat builder
+karangan: Zaps, call screening, calendar integration call, channel
+insights per update, scheduled status, original quality label MAX
+(WhatsApp Plus), TEE/Labyrinth/PSI/epoch device-sync/voice session
+(permukaan server Meta AI), eSIM, Plus badge.
