@@ -91,3 +91,11 @@ test('sendMotionPhoto/livePhoto paired 5/6 + association 12 + offset', async () 
     const back = proto.Message.decode(proto.Message.encode(proto.Message.fromObject(child)).finish());
     assert.equal(Number(back.videoMessage.motionPhotoPresentationOffsetMs), 1200);
 });
+
+test('lib/index export AssociationType tidak undefined', async () => {
+    const m = await import('../lib/index.js');
+    assert.equal(m.AssociationType.MEDIA_ALBUM, 1);
+    assert.equal(m.AssociationType.MOTION_PHOTO, 12);
+    assert.equal(typeof m.sendAlbum, 'function');
+    assert.equal(typeof m.sendLivePhoto, 'function');
+});
