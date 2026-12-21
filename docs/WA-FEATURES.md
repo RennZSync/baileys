@@ -199,6 +199,10 @@ terverifikasi render/server WA asli.
 
 `XMSG_PRIMITIVES_63` + `sendXmsgPrimitiveTest(sock, jid, 1)` / nama, opsi `direct:true`. Plugin bot: `.xmsgprim 1`. Typename registry APK; field best-effort, render belum terverifikasi.
 
+## XMSG WA Business 18 primitive (timbunan rz20)
+
+`XMSG_BIZ_PRIMITIVES_18` + `sendXmsgBizPrimitiveTest(sock, jid, 1)` / nama, opsi `direct:true`. Plugin bot: `.xmsgbiz 1`. Subset XMSG 63 yang kelihatan di WhatsApp Business menurut RexxMakanNasi; field best-effort, render belum terverifikasi.
+
 ## XMSG typename 7 (timbunan rz20)
 
 `XMSG_TYPENAMES_7` (XMSGGenAIUnifiedResponse, XMSGGenAIJarvisPayload, GenAIUnifiedResponse, GenAINestedUnifiedResponse, GenAIDashManifestResponse, GenAIProgressiveUrlResponse, GenAIVideoDeliveryResponse) + `sendXmsgTypenameTest(sock, jid, 1)` / nama, opsi `direct:true`. Plugin bot: `.xmsgtypename 1`. 5 typename ada di registry APK, XMSGGenAIUnifiedResponse + GenAIUnifiedResponse fork legacy belum terkonfirmasi APK; field varian best-effort, render belum terverifikasi.

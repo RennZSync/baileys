@@ -2,6 +2,16 @@
 
 ## 10.10.5-rz20 — 21 Des 2026
 
+Timbunan rz20 XMSG WA Business 18 primitive (versi tetap, GitHub saja):
+daftar persis info RexxMakanNasi (MarkdownTextUX, CodeUX, LatexUX,
+TableUX, MetadataText, Divider, Spacer, Image, Imagine, Reel, Post,
+ProductItemCard, SearchResult, BotThinkingStatus, BotProgressStatus,
+MetaSubsQuotaUpsell, FOAText, FOABloks) — subset XMSG 63 yang kelihatan
+di WhatsApp Business. Helper XMSG_BIZ_PRIMITIVES_18,
+resolveXmsgBizPrimitive, makeXmsgBizPrimitiveSection/Test,
+sendXmsgBizPrimitiveTest pakai ulang pola xmsgprim; plugin .xmsgbiz 1.
+Field best-effort, render WA Business asli nunggu tes pengguna.
+
 Timbunan rz20 bedah WA beta Des 2026 (versi tetap, GitHub saja):
 registry WA_BETA_FINDINGS_2026_12 + getWaBetaFindings — email
 reminders, Zaps, emoji keyboard 2.27.1.3, chat themes 2027, call

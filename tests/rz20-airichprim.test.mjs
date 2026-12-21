@@ -133,3 +133,30 @@ test('rz20 timbun temuan WA beta Des 2026', () => {
     assert.ok(WA_BETA_FINDINGS_2026_12.some((item) => item.id === 'email-reminders'));
     assert.ok(WA_BETA_FINDINGS_2026_12.every((item) => item.evidence && item.baileys));
 });
+
+import { XMSG_BIZ_PRIMITIVES_18, resolveXmsgBizPrimitive, makeXmsgBizPrimitiveTest, sendXmsgBizPrimitiveTest } from '../lib/Utils/rich-apk.js';
+
+test('rz20 timbun XMSG WA Business 18 primitive', async () => {
+    assert.equal(XMSG_BIZ_PRIMITIVES_18.length, 18);
+    assert.equal(resolveXmsgBizPrimitive(1).typename, 'GenAIMarkdownTextUXPrimitive');
+    assert.equal(resolveXmsgBizPrimitive(3).typename, 'GenAILatexUXPrimitive');
+    assert.equal(resolveXmsgBizPrimitive('TableUX').index, 4);
+    assert.equal(resolveXmsgBizPrimitive(18).typename, 'FOABloksPrimitive');
+    assert.throws(() => resolveXmsgBizPrimitive(19), RangeError);
+    assert.throws(() => resolveXmsgBizPrimitive('GenAIWeatherWidgetPrimitive'), TypeError);
+    for (let i = 1; i <= 18; i++) {
+        const t = makeXmsgBizPrimitiveTest(i);
+        assert.equal(t.index, i);
+        assert.equal(t.section.view_model.primitive.__typename, XMSG_BIZ_PRIMITIVES_18[i - 1]);
+        const encoded = proto.Message.encode(proto.Message.fromObject(t.message)).finish();
+        assert.ok(proto.Message.decode(encoded).botForwardedMessage.message.richResponseMessage.unifiedResponse.data.length);
+    }
+    const direct = makeXmsgBizPrimitiveTest('FOAText', { direct: true });
+    assert.equal(direct.index, 17);
+    assert.ok(direct.message.richResponseMessage);
+    const calls = [];
+    const sent = await sendXmsgBizPrimitiveTest({ relayMessage: async (jid, message, options) => calls.push({ jid, message, options }) }, '628@s.whatsapp.net', 2);
+    assert.equal(sent.typename, 'GenAICodeUXPrimitive');
+    assert.equal(calls.length, 2);
+    assert.equal(calls[1].message.botForwardedMessage.message.protocolMessage.type, 14);
+});
