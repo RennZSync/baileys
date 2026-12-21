@@ -2,6 +2,16 @@
 
 ## 10.10.5-rz20 — 21 Des 2026
 
+Timbunan rz20 fitur region luar/dalam Indo (versi tetap, GitHub
+saja): registry WA_REGION_FEATURES + getWaRegionFeatures,
+WA_PAYMENT_SERVICES (FBPAY/NOVI AS, UPI India, Pix Brasil),
+makeRegionPaymentInviteContent, makeStatusPixKey(+Annotation)
+CPF/CNPJ/phone/email/EVP, validateUpiVpa, detectPixKeyType,
+currencyForRegion, parseRegionPaymentMessage
+(lib/Utils/wa-region.js) + docs/WA-REGION.md. Field proto
+terkonfirmasi; ketersediaan tergantung negara nomor, render di
+nomor Indonesia belum terverifikasi, tanpa transaksi uang asli.
+
 Timbunan rz20 P0/P1 ulik WA lanjutan, guard sinkron proto (tes gagal bila interface/124 field
 Message WAProto.proto hilang vs index.d.ts + nomor field kunci);
 mode footer A2UI+audio satu pesan (InteractiveMessage.Footer.

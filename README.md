@@ -112,3 +112,5 @@ Needs `ffmpeg`. Group calls ring group members explicitly (zapo-style offer); on
 Maintained by [RennZSync](https://github.com/RennZSync). Based on [WhiskeySockets/Baileys](https://github.com/WhiskeySockets/Baileys), with parts (proto and derived features) adapted from [elaina-baileys](https://github.com/rexxzyid/elaina-baileys) by RexxHayanasi (MIT), and other MIT-licensed Baileys distributions. See `NOTICE.md` and `LICENSE`.
 
 MIT. The package depends on `libsignal` (GPL-3.0) at runtime, so check what that means before redistributing.
+
+- [Fitur region luar/dalam Indo](docs/WA-REGION.md) — UPI, Pix, Meta Pay, Meta AI, username.
