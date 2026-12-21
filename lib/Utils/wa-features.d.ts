@@ -1,4 +1,6 @@
 export const WA_APK_REFERENCE_VERSION: string;
+export const WA_STABLE_REFERENCE_VERSION: string;
+export const WA_PROTO_REFERENCE: string;
 export function makePollContent(input: any): any;
 export function makeQuizPollContent(input: any): any;
 export function makeEventContent(input: any): any;
@@ -35,5 +37,16 @@ export function sendReaction(sock: any, jid: string, reaction: any, options?: an
 export function sendPin(sock: any, jid: string, pin: any, options?: any): Promise<any>;
 export function sendAlbum(sock: any, jid: string, album: any, options?: any): Promise<any>;
 export function sendStatusText(sock: any, status: any, options?: any): Promise<any>;
+export const GROUP_HISTORY_TOGGLE_MODES: Readonly<Record<string, number>>;
+export function makeGroupHistoryToggleAction(input?: any): any;
+export function makeGroupHistoryBundle(input: any): any;
+export function summarizeGroupHistory(history?: any): any;
+export function makeUpiQrImageContent(input: any): any;
+export function makeEmbeddedMusic(input: any): any;
+export const CALL_OUTCOMES: Readonly<Record<string, number>>;
+export function makeCallLogContent(input?: any): any;
+export function makeClientPairingProps(input?: any): any;
+export function describeCompanionRecoverySession(session?: any): any;
+export const PAIRING_BETA_FEATURES: Readonly<Record<string, string>>;
 declare const _default: any;
 export default _default;

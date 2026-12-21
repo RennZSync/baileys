@@ -1,7 +1,7 @@
 {
   "name": "@rennzsync/baileys",
   "type": "module",
-  "version": "10.10.5-rz14",
+  "version": "10.10.5-rz15",
   "description": "renz/baileys \u2014 WhatsApp Multi-Device library rebased @whiskeysockets/baileys 7.0.0-rc14, using the original libsignal (GPL-3.0) Signal Protocol engine. Maintained by RennZSync. Focus: multimedia WhatsApp bots, low RAM footprint.",
   "license": "MIT",
   "author": "RennZSync (https://github.com/RennZSync)",
@@ -21,7 +21,10 @@
     "NOTICE.md",
     "LICENSE",
     "CHANGELOG.md",
-    "docs/**/*"
+    "docs/**/*",
+    "tests/**/*",
+    "README.md",
+    "README.id.md"
   ],
   "scripts": {
     "build:proto": "pbjs -t static-module -w es6 -o WAProto/index.js WAProto/WAProto.proto && pbts -o WAProto/index.d.ts WAProto/index.js && node WAProto/fix-imports.js",

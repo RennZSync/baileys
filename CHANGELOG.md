@@ -1,5 +1,30 @@
 # Changelog — @rennzsync/baileys
 
+## 10.10.5-rz15 — 21 Des 2026
+
+Bedah WA lanjutan di atas proto rz14 (elaina-baileys v1.5.1, Android
+2.27.1.12; audit APK resmi 2.27.1.71; stable Play 2.26.49.97 membawa
+share group history + group call transfer/waiting room). Yang
+diimplementasikan hanya yang terkonfirmasi ada di WAProto:
+helper `makeGroupHistoryBundle`/`summarizeGroupHistory`/
+`makeGroupHistoryToggleAction` (GroupHistory + SyncActionValue),
+`makeUpiQrImageContent` (Message.upiQrImageMessage),
+`makeEmbeddedMusic` (termasuk lastLicenseCheckTimestampMs),
+`makeCallLogContent` (Message.CallLogMessage + CallOutcome),
+`makeClientPairingProps` (ClientPairingProps),
+`describeCompanionRecoverySession` (CompanionRecoverySession), dan
+konstanta `WA_STABLE_REFERENCE_VERSION`/`WA_PROTO_REFERENCE`/
+`PAIRING_BETA_FEATURES`. Shortcake/crscv3/ML-KEM tetap string
+terkonfirmasi APK beta 2.27.1.2 — protokolnya belum diimplementasikan
+dan tidak dipalsukan. Call transfer/waiting room belum ada type
+terkonfirmasi di proto, jadi belum ada builder-nya. Render/penerimaan
+server untuk helper baru belum terverifikasi di WhatsApp asli.
+
+Isi GitHub dan npm rz15 sama persis: `WAProto/index.js` diminify yang
+sama dipakai di source, dan `files` package.json sekarang menyertakan
+`tests/**`, `README.md`, `README.id.md` supaya daftar file tarball
+npm sama dengan repo.
+
 ## 10.10.5-rz14 — 21 Des 2026
 
 WAProto paling baru + fitur `song`. Basis proto final: WAProto hasil

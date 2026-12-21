@@ -33,3 +33,13 @@ Catatan: fitur 🟡/❌ mengikuti perubahan protokol WhatsApp; verifikasi di
 klien target sebelum dipakai produksi.
 
 rz09: builder non-GenAI (poll/quiz, event, lokasi, kontak, reaksi, pin, edit/hapus, album, katalog, status teks, privacy, invite) ada di `lib/Utils/wa-features.js` — builder-only, belum terverifikasi server WA asli.
+
+## rz15 (21 Des 2026)
+
+Referensi: APK audit 2.27.1.71, stable Play 2.26.49.97, proto
+elaina-baileys v1.5.1 (Android 2.27.1.12). Helper baru di
+`lib/Utils/wa-features.js`: group history bundle/toggle, UPI QR image,
+embedded music, call log, client pairing props, deskripsi companion
+recovery session. Semua builder objek proto terkonfirmasi type-nya;
+render/server WA asli belum terverifikasi. Shortcake/crscv3/ML-KEM:
+string APK beta terkonfirmasi, protokol belum diimplementasikan.
