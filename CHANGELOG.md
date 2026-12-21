@@ -1,5 +1,73 @@
 # Changelog — @rennzsync/baileys
 
+## 10.10.5-rz14 — 21 Des 2026
+
+WAProto paling baru + fitur `song`. Basis proto final: WAProto hasil
+generate dari elaina-baileys v1.5.1 (RexxHayanasi, MIT; commit upstream
+`801c4ed` "tambah field Android 2.27.1.12") digabung di atas rz13,
+dibandingkan dengan bukti APK resmi 2.27.1.71 + beta 2.27.1.2 yang
+sudah diaudit. Diff terhadap proto rz13: tidak ada type/field yang
+hilang (superset), +197 type baru (AI/TEE/Labyrinth, companion
+recovery, group membership form, PSI, epoch/device-sync, dll) dan
+field baru di 11 interface lama, antara lain
+`Message.upiQrImageMessage`, `BotMetadata.promptTemplateMetadata/
+responsePartMetadata/searchMetadata/streamPhase`,
+`MessageContextInfo.threadIds`, `ClientHello.serverAuthProfile`,
+`NoiseCertificate.altSignature/signatureExtra`,
+`SyncActionValue.channelsFolderChatPreferenceAction/labelScheduleAction`,
+`EmbeddedMusic.lastLicenseCheckTimestampMs`,
+`SenderKeyDistributionMessage.chainkeys`. Type/field baru elaina yang
+belum terkonfirmasi string APK 2.27.1.71 ditandai belum terverifikasi
+render/server; jangan anggap semuanya aktif di WhatsApp asli.
+`WAProto/WAProto.proto` lama tidak lagi sumber kebenaran untuk
+index.js rz14 — regenerate dari .proto lama akan menghilangkan type
+baru di atas.
+
+- Fitur `song`: `conn.sendMessage(jid, { song: { audio, artwork,
+  title, author, mimetype, seconds, ptt } })` tidak lagi
+  `Invalid media type`. Dipetakan seperti elaina-baileys:
+  audioMessage lewat prepareWAMessageMedia (ptt/waveform/seconds
+  diteruskan) + `contextInfo.externalAdReply`
+  { title, body: author, thumbnail: artwork (di-downscale bila
+  library gambar ada), mediaType: 1, renderLargerThumbnail: true,
+  showAdAttribution: false, sourceUrl/mediaUrl: url }.
+- Isi rz13 (observability pairing) ikut terbawa; rz13 sendiri tetap
+  tidak dipublish terpisah sesuai instruksi pengguna.
+- Atribusi: WAProto + pola song dari elaina-baileys
+  (@rexxhayanasidev/elaina-baileys, RexxHayanasi, MIT).
+- Belum terverifikasi: render song + type proto baru di WhatsApp asli,
+  panggilan grup rz12, stage pairing baru di server asli.
+
+## 10.10.5-rz13 — 20 Des 2026
+
+Observability pairing menyusul audit WhatsApp 2.27.1.2 Beta
+(Shortcake, `crscv3`, stage `refresh_code`/`force_manual_refresh`).
+Bukti audit belum disertai hash APK/capture stanza, jadi protokol baru
+tidak diimplementasikan; yang diperkuat hanya ketahanan stage handling.
+
+- Handler notifikasi `link_code_companion_reg` sekarang mengecek stage:
+  hanya `primary_hello` (atau tanpa stage) dengan payload lengkap yang
+  diproses ke `companion_finish`. Stage lain/tidak dikenal/payload tidak
+  lengkap di-log aman dan diabaikan, tidak lagi melempar error yang
+  menggagalkan pairing.
+- Event baru `pairing.update` berisi `{ stage, state, action, at }`
+  tanpa kode pairing/kunci/token: `requesting`, `waitingPrimary`,
+  `primaryHello`, `refreshing`, `unknownStage`, `registered`, `failed`.
+- Helper `classifyPairingNotification` + `pairingUpdate` di
+  `lib/Utils/pairing-stage.js`, diekspor dari entry point.
+- Attempt pairing dimodelkan eksplisit (rekomendasi audit APK):
+  `getPairingAttempt()` + `cancelPairingAttempt()` di socket, event
+  `pairing.update` kini membawa `attemptId` lokal (bukan kode pairing,
+  tidak dikirim ke server). Notifikasi `primary_hello` yang datang
+  setelah attempt di-cancel / sudah registered / failed diabaikan,
+  jadi `companion_finish` tidak jalan dua kali dan cancel benar-benar
+  menghentikan attempt. Tanpa attempt aktif (mis. socket restart)
+  perilaku lama tetap jalan.
+- Tes mock pairing-stage 9/9.
+- Belum terverifikasi: stage baru di server WhatsApp asli; ML-KEM,
+  side-channel v3, dan attestation tidak diimplementasikan karena belum
+  ada bukti wajib untuk companion umum.
+
 ## 10.10.5-rz12 — 20 Des 2026
 
 Group voice call masih gagal `missing group-call integer attribute` di tes

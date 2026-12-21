@@ -9,3 +9,7 @@ All third-party notices are kept in this one file and in `LICENSE`. The MIT copy
 - `lib/MessageBuilder/` keeps its original author notice in its source file.
 
 Original code written for this package (for example `lib/Features/voip-audio.js` and `lib/Utils/event-stream.js`) is under the same MIT terms.
+
+## rz14
+
+WAProto/index.js + index.d.ts dan pola pemetaan fitur `song` berasal dari elaina-baileys (@rexxhayanasidev/elaina-baileys v1.5.1, RexxHayanasi, MIT), disalin atas persetujuan pengguna 2026-12-21.
