@@ -79,3 +79,37 @@ insights per update, scheduled status, original quality label MAX
   menyediakan layanan AI pihak ketiga bisa kena pembatasan Terms
   WhatsApp (AI Providers); periksa Terms terbaru sebelum produksi,
   API belum resmi Meta dan bisa berubah/dimatikan.
+
+## rz18 — A2UI v0.9 diperbaiki (render kosong)
+
+Penyebab terbukti dari spek A2UI v0.9 resmi: rz17 mengirim satu objek
+`{version, createSurface:{surfaceId, root, catalogId: meta.ai, components}}`.
+Itu campuran format v1.0 (components di dalam createSurface) dengan
+`root` yang bukan field spek dan katalog
+`https://meta.ai/a2ui/catalogs/meta_ai/v1/catalog.json` yang tidak
+terkonfirmasi ada. Spek v0.9: envelope terpisah `createSurface`
+(surfaceId + catalogId + sendDataModel opsional) lalu
+`updateComponents` (surfaceId + components), root adalah komponen
+ber-id `root`, katalog basic resmi
+`https://a2ui.org/specification/v0_9/catalogs/basic/catalog.json`.
+
+rz18: `a2uiSurface`/`a2uiWidget`/`sendA2UI`/`buildA2UISection`/
+`sendA2UIBloks` (MessageBuilder/extras) dan `A2UI`/`sendA2UIWidget`
+(Utils/a2ui, dipakai `sock.sendA2UI`) mengirim data bloksWidget
+sebagai array JSON dua envelope itu. Format lama hanya lewat
+`legacy:true`. Validasi baru: id unik, root `root` wajib, referensi
+child/children harus ada, variant Text (h1–h5/caption/body) dan
+Image (icon/avatar/smallFeature/mediumFeature/largeFeature/header)
++ fit sesuai katalog basic. `sendA2UI`/`sendA2UIWidget`: body
+fallback selalu terisi dari komponen, header/footer opsional dan
+tidak dikirim kosong, nama native_flow diturunkan dari buttons
+(satu jenis = flow itu, campuran = `mixed`). `sendA2UIBloks`
+EKSPERIMENTAL: section teks fallback selalu ditambah di depan
+FOABloksPrimitive `im_a2ui`.
+
+Ketidakpastian yang TIDAK diubah tanpa bukti APK: nomor field proto
+`bloksWidget` — di proto kita field 8 di luar oneof (bisa
+berdampingan nativeFlowMessage field 6), fork chaeulso mengklaim
+field 17. Nomor asli WhatsApp belum terkonfirmasi, jadi rz18 tidak
+mengubah nomor field. Render A2UI di WhatsApp asli belum
+terverifikasi; tes rz18 hanya mock encode/decode + struktur payload.

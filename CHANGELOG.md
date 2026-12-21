@@ -1,5 +1,31 @@
 # Changelog — @rennzsync/baileys
 
+## 10.10.5-rz18 — 21 Des 2026
+
+Perbaikan A2UI kosong. Terbukti dari spek A2UI v0.9 resmi: rz17
+mengirim `{version, createSurface:{surfaceId, root, catalogId
+meta.ai, components}}` — campuran v1.0 (components di createSurface),
+field `root` bukan spek, katalog meta.ai tidak terkonfirmasi ada.
+rz18 mengirim array envelope v0.9 di data bloksWidget:
+`createSurface{surfaceId, catalogId katalog basic resmi a2ui.org,
+sendDataModel?}` + `updateComponents{surfaceId, components}`, root =
+komponen id `root`. Berlaku di MessageBuilder/extras
+(a2uiSurface/a2uiWidget/sendA2UI/buildA2UISection/sendA2UIBloks) dan
+Utils/a2ui (class A2UI/sendA2UIWidget, jalur sock.sendA2UI). Format
+lama hanya lewat `legacy:true`. Validasi komponen: id unik, root
+wajib, child/children harus ada, variant Text/Image + fit Image
+sesuai katalog basic. sendA2UI/sendA2UIWidget: body fallback selalu
+terisi dari komponen (sebelumnya bisa kosong, Utils bahkan mengirim
+header/footer kosong), header/footer opsional, nama native_flow dari
+buttons (campuran = mixed), nativeFlowMessage kosong tidak dikirim.
+sendA2UIBloks EKSPERIMENTAL: section teks fallback di depan
+FOABloksPrimitive im_a2ui supaya rich tidak kosong.
+readRichMessage membaca envelope array + legacy. Nomor field proto
+bloksWidget TIDAK diubah: proto kita field 8 di luar oneof, fork lain
+mengklaim 17, nomor asli WA belum terkonfirmasi APK. Tes 55/55 mock;
+render A2UI WhatsApp asli belum terverifikasi.
+Isi GitHub = npm sama persis, urutan rilis GitHub dulu baru npm.
+
 ## 10.10.5-rz17 — 21 Des 2026
 
 Perbaikan/lengkapan newsletter, SW, channel. Audit

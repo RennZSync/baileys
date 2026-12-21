@@ -233,8 +233,36 @@ export declare function footerActionSection(actionType: string, options?: {
 }): any;
 
 export declare const A2UI_VERSION: 'v0.9';
+/** Katalog basic resmi A2UI v0.9: https://a2ui.org/specification/v0_9/catalogs/basic/catalog.json */
 export declare const A2UI_BASIC_CATALOG: string;
+/** Katalog meta.ai format lama rz17, hanya untuk legacy:true. */
+export declare const A2UI_LEGACY_CATALOG: string;
 export declare const A2UI_ROOT_ID: 'root';
+export declare const A2UI_TEXT_VARIANTS: readonly ['h1', 'h2', 'h3', 'h4', 'h5', 'caption', 'body'];
+export declare const A2UI_IMAGE_VARIANTS: readonly ['icon', 'avatar', 'smallFeature', 'mediumFeature', 'largeFeature', 'header'];
+export declare const A2UI_IMAGE_FITS: readonly ['contain', 'cover', 'fill', 'none', 'scaleDown'];
+export declare const A2UI_BLOKS_EXPERIMENTAL: string;
+
+export interface A2UIEnvelope {
+    version: 'v0.9';
+    createSurface?: { surfaceId: string; catalogId: string; sendDataModel?: boolean };
+    updateComponents?: { surfaceId: string; components: A2UIComponent[] };
+}
+
+export interface A2UISurfaceOptions {
+    surfaceId?: string;
+    /** Id komponen root; v0.9 wajib 'root'. */
+    root?: string;
+    catalogId?: string;
+    sendDataModel?: boolean;
+    version?: string;
+    /** Hanya legacy:true. */
+    type?: string;
+    /** Hanya legacy:true. */
+    title?: string;
+    /** Format lama rz17: components di dalam createSurface + field root. */
+    legacy?: boolean;
+}
 
 export interface A2UIComponent {
     id: string;
@@ -256,73 +284,51 @@ export declare function a2uiInfoCard(element?: Record<string, any>): A2UIElement
 export declare function a2uiListCard(element?: Record<string, any>): A2UIElement;
 export declare function a2uiChoices(element?: Record<string, any>): A2UIElement;
 export declare function a2uiConfirmation(element?: Record<string, any>): A2UIElement;
-export declare function a2uiFallback(components: any[]): string;
+export declare function a2uiComponentsOf(payload: any): A2UIComponent[];
+export declare function a2uiFallback(components: any): string;
+export declare function validateA2UIComponents(components: A2UIComponent[], options?: { root?: string }): A2UIComponent[];
+export declare function a2uiFlowName(buttons?: any[]): string;
 
-export declare function a2uiSurface(components: A2UIComponent[], options?: {
-    surfaceId?: string;
-    root?: string;
-    catalogId?: string;
-    sendDataModel?: boolean;
-    version?: string;
-    type?: string;
-    title?: string;
-}): any;
+export declare function a2uiSurface(components: A2UIComponent[], options?: A2UISurfaceOptions): A2UIEnvelope[] | any;
 
-export declare function a2uiWidget(components: A2UIComponent[], options?: {
+export declare function a2uiWidget(components: A2UIComponent[], options?: A2UISurfaceOptions & {
     uuid?: string;
-    surfaceId?: string;
-    root?: string;
-    catalogId?: string;
-    sendDataModel?: boolean;
-    version?: string;
-    type?: string;
-    title?: string;
     fallback?: string;
     data?: any;
 }): BloksWidget;
 
-export declare function sendA2UI(sock: any, jid: string, components: A2UIComponent[], options?: {
+export declare function sendA2UI(sock: any, jid: string, components: A2UIComponent[], options?: A2UISurfaceOptions & {
     buttons?: any[];
     contextInfo?: any;
-    uuid?: string;
-    surfaceId?: string;
-    root?: string;
-    catalogId?: string;
-    sendDataModel?: boolean;
-    type?: string;
-    title?: string;
+    header?: string | any;
+    footer?: string | any;
+    /** Body fallback; selalu terisi dari komponen bila kosong. */
+    bodyText?: string;
     fallback?: string;
+    /** Nama native_flow; bawaan diturunkan dari buttons. */
+    flowName?: string;
+    uuid?: string;
+    data?: any;
     messageId?: string;
     additionalNodes?: any[];
     [key: string]: any;
 }): Promise<any>;
 
-export declare function buildA2UISection(components: A2UIComponent[], options?: {
+export declare function buildA2UISection(components: A2UIComponent[], options?: A2UISurfaceOptions & {
     uuid?: string;
-    surfaceId?: string;
-    root?: string;
-    catalogId?: string;
-    sendDataModel?: boolean;
-    version?: string;
-    type?: string;
-    title?: string;
     data?: any;
     initialResponse?: string;
     versioningId?: string;
 }): any;
 
-export declare function sendA2UIBloks(sock: any, jid: string, components: A2UIComponent[], options?: {
+/** EKSPERIMENTAL: FOABloksPrimitive im_a2ui + section teks fallback. */
+export declare function sendA2UIBloks(sock: any, jid: string, components: A2UIComponent[], options?: A2UISurfaceOptions & {
     uuid?: string;
-    surfaceId?: string;
-    root?: string;
-    catalogId?: string;
-    sendDataModel?: boolean;
-    version?: string;
-    type?: string;
-    title?: string;
     data?: any;
     initialResponse?: string;
     versioningId?: string;
+    fallback?: string;
+    bodyText?: string;
     [key: string]: any;
 }): Promise<any>;
 
