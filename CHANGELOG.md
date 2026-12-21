@@ -2,6 +2,15 @@
 
 ## 10.10.5-rz20 — 21 Des 2026
 
+Timbunan rz20 A2UI + audio (versi tetap, GitHub saja): hasil ulik
+proto — satu pesan tidak bisa audioMessage + bloksWidget sekaligus
+(Message satu tipe; InteractiveMessage.Header.media oneof tanpa
+audioMessage). Cara katalog A2UI v0.9: komponen AudioPlayer {url,
+description} di surface. Helper makeA2UIAudio, sendA2UIWithAudio /
+sendA2UIAudio + sock.sendA2UIAudio, mode 'player' (AudioPlayer) dan
+'pair' (audioMessage native + widget terpisah); plugin .a2uiaudio.
+Render AudioPlayer di WA asli belum terverifikasi.
+
 Timbunan rz20 XMSG WA Business 18 primitive (versi tetap, GitHub saja):
 daftar persis info RexxMakanNasi (MarkdownTextUX, CodeUX, LatexUX,
 TableUX, MetadataText, Divider, Spacer, Image, Imagine, Reel, Post,

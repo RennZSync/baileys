@@ -147,6 +147,22 @@ baileys.getRz19MessageType(m.message)
 Render WhatsApp asli komponen A2UI baru + helper rz19 belum
 terverifikasi; baru JSON/protokol + encode/decode proto lokal.
 
+## rz20 timbunan — A2UI gabung audio?
+
+Bisa, tapi bukan satu pesan proto campur: `Message` cuma satu tipe dan
+`InteractiveMessage.Header.media` oneof-nya document/image/video/
+location/product — tidak ada `audioMessage`. Dua cara:
+1. Mode `player` (katalog A2UI v0.9): komponen `AudioPlayer {url,
+   description}` di dalam surface bloksWidget. Render WA asli belum
+   terverifikasi.
+2. Mode `pair`: `audioMessage` native (ptt/waveform/seconds) sebagai
+   pesan terpisah + widget A2UI menyusul (atau `order:'widget-first'`).
+
+```js
+await baileys.sendA2UIWithAudio(conn, m.chat, { url, title: 'Lagu' })
+await conn.sendA2UIAudio(m.chat, { url, mode: 'pair', ptt: true })
+```
+
 
 ## rz20 album + motion/live photo
 

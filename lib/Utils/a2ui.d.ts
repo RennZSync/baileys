@@ -193,9 +193,24 @@ export declare function sendA2UIWidget(client: any, jid: string, options: {
     surfaceId?: string; theme?: A2UITheme; sendDataModel?: boolean; dataModel?: any;
 }): Promise<any>;
 
+export declare function makeA2UIAudio(options: {
+    url: string; title?: string; description?: string; bodyText?: string;
+}): { a2ui: A2UI; bodyText: string; url: string; title: string; description?: string };
+
+export declare function sendA2UIWithAudio(client: any, jid: string, options: {
+    url: string; title?: string; description?: string; bodyText?: string;
+    mode?: 'player' | 'pair'; order?: 'audio-first' | 'widget-first';
+    ptt?: boolean; mimetype?: string; seconds?: number;
+    quoted?: any; footer?: any; buttons?: Array<Record<string, any>>;
+}): Promise<{ mode: string; widget: any; audio: any }>;
+export declare const sendA2UIAudio: typeof sendA2UIWithAudio;
+
 declare const _default: {
     A2UI: typeof A2UI;
     sendA2UIWidget: typeof sendA2UIWidget;
+    makeA2UIAudio: typeof makeA2UIAudio;
+    sendA2UIWithAudio: typeof sendA2UIWithAudio;
+    sendA2UIAudio: typeof sendA2UIAudio;
     a2uiBasic: typeof a2uiBasic;
     a2uiFunctions: typeof a2uiFunctions;
     a2uiEnvelopes: typeof a2uiEnvelopes;
