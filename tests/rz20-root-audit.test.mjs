@@ -15,3 +15,6 @@ test('split/reminder terbungkus + expiry masa depan', () => {
   assert.ok(buildPaymentReminder({ reminderId: 'r1' }).paymentReminderMessage)
   assert.ok(Number(makePaymentInviteMessage(1).paymentInviteMessage.expiryTimestamp) > Date.now()/1000)
 })
+
+import { isUsernameKey } from '../lib/Utils/username/index.js'
+test('username key 6', () => { assert.ok(isUsernameKey('1234')); assert.ok(isUsernameKey('AB3K9Z')); assert.equal(isUsernameKey('IOU123'), false) })

@@ -24,3 +24,9 @@ Label: **Terkonfirmasi** (proto generated/APK/WABetaInfo) · **Derived** (baca k
 - P1: verifikasi VoIP grup+fallback; call screening/calendar pantau.
 - P2: HtmlCard field hunt APK; username/LID MEX; newsletter insights/scheduled; dokumentasi batas Business Calling/Payments API.
 - Jangan: impersonasi Meta AI, builder tanpa bukti stanza, payments uang asli.
+
+## Tambahan akar (message/newsletter)
+- Terkonfirmasi: satu pesan BISA audio+Bloks/A2UI via InteractiveMessage.Footer.audioMessage + bloksWidget (mode footer = P1, render belum).
+- Terkonfirmasi: rich unified gzipData belum didecode; sound sticker emojis/premium/EXIF 0x5741 belum.
+- P0 diperbaiki: MEX username query_id undefined kini error eksplisit 501; username key 6 karakter diterima (legacy 4 tetap).
+- P1: newsletterMarkViewed, findUserId fallback USync, rich group description builder, decode gzipData/header.bloksWidget.
