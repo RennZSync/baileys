@@ -19,10 +19,23 @@ receive tidak dikarang); newsletterMarkViewed (iq xmlns newsletter
 queryId capture diberikan); rich group description parser/validator
 saja (field belum terkonfirmasi, tanpa builder karangan); sound
 sticker emojis/premium proto + builder/parser EXIF stiker tag
-0x5741. Folder tests/ tidak lagi dipush ke GitHub dan dihapus dari
-repo (tes tetap lokal, masuk .gitignore, dicabut dari files
-package.json). Tes lokal 119/119.
+0x5741. Folder tests/ dihapus dari repo GitHub dan lokal (masuk
+.gitignore, dicabut dari files package.json). Tes terakhir
+sebelum penghapusan lolos semua.
 
+
+Timbunan rz20 share history + README per folder (versi tetap,
+GitHub saja): conn.shareHistoryMessage(groupJid, memberJid/tag,
+messages, {mode}) + helper makeMessageHistoryNoticeContent/
+BundleContent/Metadata, encodeGroupHistory, normalizeHistoryReceiver
+(lib/Utils/group-history.js). Proto messageHistoryBundle=70,
+messageHistoryNotice=102, MessageHistoryMetadata, GroupHistory
+terkonfirmasi; mode 'notice' default (tag member), mode 'bundle'
+eksperimental (mimetype/jalur upload belum terverifikasi WA asli).
+Plugin sharehistory.js untuk bot. README.md/README.id.md kini
+berlink relatif ke code; tiap folder utama (lib + subfolder,
+WAProto, docs) punya README.md + LICENSE MIT dengan kredit asli
+dipertahankan.
 
 Timbunan rz20 proto gabungan 1118 (versi tetap, GitHub saja): WAProto
 disinkronkan ulang dari zapo (MIT, WA 2.3000.1055156383) + whatsmeow

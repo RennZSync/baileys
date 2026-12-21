@@ -53,6 +53,9 @@ sock.ev.on('messages.upsert', async ({ messages }) => {
 - Calls: `@rennzsync/baileys/voip` (private and call-link calls) and audio helpers in `@rennzsync/baileys/voip-audio`
 - Auth state for MongoDB, MySQL, PostgreSQL, Redis and a single file
 - Helpers: `findUserId`, `newsletterId`, `newsletterSubscribed`, `sendHD`, `captureEventStream`
+- A2UI + audio in one message: `sendA2UIWithAudio(conn, jid, { url, mode: 'footer' })` ([lib/Utils/a2ui.js](lib/Utils/a2ui.js), render unverified)
+- Group history for new members: `sock.shareHistoryMessage(groupJid, memberJid, messages)` ([lib/Utils/group-history.js](lib/Utils/group-history.js), experimental)
+- `sock.newsletterMarkViewed(jid, serverIds)`, rich `gzipData` decoding ([lib/MessageBuilder/extras.js](lib/MessageBuilder/extras.js))
 - Media processing with lazy-loaded ffmpeg, sharp and audio-decode
 
 ## Examples
@@ -91,9 +94,16 @@ playAudioOnCall(call, await bufferToPcmAudioSource(buffer, 'audio/mpeg', 'Title'
 
 Needs `ffmpeg`. Group calls ring group members explicitly (zapo-style offer); on accounts where the server still rejects them (427 / missing group-call integer attribute), `placeGroupCall(jid, { linkFallback: true })` falls back to a call link.
 
+## Repository map
+
+- [lib/](lib/README.md) — runtime library ([Socket](lib/Socket/README.md), [Utils](lib/Utils/README.md), [MessageBuilder](lib/MessageBuilder/README.md), [Features](lib/Features/README.md), [Voip](lib/Voip/README.md))
+- [WAProto/](WAProto/README.md) — merged WhatsApp protobuf definitions
+- [docs/](docs/README.md) — [feature catalog](docs/WA-FEATURES.md) and [root audit](docs/WA-ROOT-AUDIT.md) (confirmed vs experimental)
+- [CHANGELOG.md](CHANGELOG.md) · [NOTICE.md](NOTICE.md) · [LICENSE](LICENSE)
+
 ## Notes
 
-- WAProto is generated elsewhere. Do not run `npm run build:proto`, it would overwrite it with an older version.
+- WAProto is a merged definition (1109 interfaces, 124 Message fields) guarded against drift from `index.d.ts`; see [WAProto/README.md](WAProto/README.md) before regenerating.
 - Defaults are RAM friendly: `syncFullHistory: false` and `enableRecentMessageCache: false`.
 - Experimental message types (rich menu, A2UI, image poll) may not render on every client.
 

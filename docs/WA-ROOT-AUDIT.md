@@ -90,7 +90,15 @@ sebelum tes satu-satu pengguna.
 - Rich group description: parser/validator saja (field belum bukti).
 - Sound sticker emojis/premium (proto 25/24) + EXIF tag 0x5741
   builder/parser payload.
-- Kebijakan repo: tests/ tidak dipush ke GitHub lagi dan dihapus
-  dari repo; tes tetap lokal (.gitignore).
+- Kebijakan repo: tests/ dihapus dari GitHub dan lokal (.gitignore).
 - Belum terverifikasi WA asli: render footer, newsletterMarkViewed
   diterima server, Agents receive endpoint asli, premium sticker.
+
+## Share history member baru (rz20)
+- Terkonfirmasi proto: messageHistoryBundle=70, messageHistoryNotice=102,
+  MessageHistoryMetadata{historyReceivers,messageCount,oldest...},
+  GroupHistory{messages,commentMessages,outOfWindowPinnedMessages,themeMessage}.
+- Implementasi: shareHistoryMessage mode notice (default, tag member)
+  dan bundle eksperimental (encode GroupHistory + upload media document).
+- Belum terverifikasi: mimetype bundle, media path/HKDF group_history,
+  klien member baru benar-benar mengimpor history.

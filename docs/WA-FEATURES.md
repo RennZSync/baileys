@@ -231,3 +231,17 @@ terverifikasi render/server WA asli.
 ## Temuan WA beta Des 2026 (timbunan rz20)
 
 `WA_BETA_FINDINGS_2026_12` + `getWaBetaFindings(category?)`: email reminders (21 Des), instant Zaps (20 Des), emoji keyboard beta 2.27.1.3 (19 Des), chat themes 2027 (17 Des), call screening (15 Des), calendar call (14 Des), original quality/channel insights/scheduled status/post-quantum/rich group description (11 Des), username key 6 (4 Des), AiRich 2.27.1.12 + XMSG 63/7. Mayoritas UI/server, belum ada field proto baru terkonfirmasi selain instant media + rich typename; status pantau, bukan builder karangan.
+
+## rz20 share history ke member baru grup
+
+```js
+await conn.shareHistoryMessage(m.chat, '@628123456789', messages)
+await conn.shareHistoryMessage(m.chat, memberJid, messages, { mode: 'bundle' })
+```
+
+Mode `notice` (default) mengirim `messageHistoryNotice` +
+`historyReceivers` + tag member. Mode `bundle` mengenkripsi
+`GroupHistory` proto dan mengirim `messageHistoryBundle`
+(eksperimental: mimetype/jalur upload + impor di klien member baru
+belum terverifikasi WA asli). Helper di
+[../lib/Utils/group-history.js](../lib/Utils/group-history.js).

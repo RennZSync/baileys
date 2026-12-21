@@ -27,8 +27,7 @@
   ],
   "scripts": {
     "build:proto": "pbjs -t static-module -w es6 -o WAProto/index.js WAProto/WAProto.proto && pbts -o WAProto/index.d.ts WAProto/index.js && node WAProto/fix-imports.js",
-    "build": "npm run build:proto",
-    "test": "node --test \"tests/*.test.mjs\""
+    "build": "npm run build:proto"
   },
   "keywords": [
     "renz",

@@ -91,9 +91,18 @@ playAudioOnCall(call, await bufferToPcmAudioSource(buffer, 'audio/mpeg', 'Judul'
 
 Butuh `ffmpeg`. Call grup bisa gagal dengan error 427 di sebagian akun; `placeGroupCall(jid, { linkFallback: true })` beralih ke call link.
 
+## Peta repo
+
+- [lib/](lib/README.md) — library runtime ([Socket](lib/Socket/README.md), [Utils](lib/Utils/README.md), [MessageBuilder](lib/MessageBuilder/README.md), [Features](lib/Features/README.md), [Voip](lib/Voip/README.md))
+- [WAProto/](WAProto/README.md) — definisi protobuf WhatsApp gabungan
+- [docs/](docs/README.md) — [katalog fitur](docs/WA-FEATURES.md) dan [audit akar](docs/WA-ROOT-AUDIT.md) (terkonfirmasi vs eksperimental)
+- [CHANGELOG.md](CHANGELOG.md) · [NOTICE.md](NOTICE.md) · [LICENSE](LICENSE)
+
+Fitur baru rz20: A2UI+audio satu pesan mode `footer` ([lib/Utils/a2ui.js](lib/Utils/a2ui.js)), history grup ke member baru `sock.shareHistoryMessage(groupJid, memberJid, messages)` ([lib/Utils/group-history.js](lib/Utils/group-history.js), eksperimental), `sock.newsletterMarkViewed`, decode rich `gzipData`.
+
 ## Catatan
 
-- WAProto dibuat di tempat lain. Jangan jalankan `npm run build:proto`, karena akan menimpanya dengan versi lama.
+- WAProto definisi gabungan (1109 interface, 124 field Message) dijaga guard sinkron vs `index.d.ts`; baca [WAProto/README.md](WAProto/README.md) sebelum regenerate.
 - Bawaan hemat RAM: `syncFullHistory: false` dan `enableRecentMessageCache: false`.
 - Tipe pesan eksperimental (rich menu, A2UI, image poll) mungkin tidak tampil di semua klien.
 
