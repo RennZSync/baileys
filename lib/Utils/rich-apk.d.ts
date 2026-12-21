@@ -27,3 +27,8 @@ export declare const AI_RICH_ITEMS_2_27_1_12: string[];
 export declare const makeAiRichElainaPrimitiveSection: (input: number | string) => any;
 export declare function makeAiRichAllPrimitivesTest(options?: any): any;
 export declare function sendAiRichAllPrimitivesTest(sock: any, jid: string, options?: any): Promise<any>;
+export declare const XMSG_PRIMITIVES_63: string[];
+export declare const resolveXmsgPrimitive: (input: number | string) => { index: number; typename: string };
+export declare const makeXmsgPrimitiveSection: (input: number | string) => any;
+export declare function makeXmsgPrimitiveTest(input: number | string, options?: any): any;
+export declare function sendXmsgPrimitiveTest(sock: any, jid: string, input: number | string, options?: any): Promise<any>;

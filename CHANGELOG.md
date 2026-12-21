@@ -2,6 +2,13 @@
 
 ## 10.10.5-rz20 — 21 Des 2026
 
+Timbunan rz20 XMSG 63 primitive (versi tetap, GitHub saja): daftar
+persis 63 typename (MarkdownTextUX s.d. WritingBlock; TableUX =
+GenATableUXPrimitive, FOAText/FOABloks prefix FOA, aeacdsnwHtml
+legacy), semua sudah ada di registry. Helper XMSG_PRIMITIVES_63,
+resolveXmsgPrimitive, makeXmsgPrimitiveSection/Test,
+sendXmsgPrimitiveTest pola generic items/rows; plugin .xmsgprim 1.
+Field best-effort, render WA asli nunggu tes pengguna.
 Timbunan rz20 dump botForwardedMessage elaina (versi tetap, GitHub saja):
 parse teks dump unifiedResponse 15 section primitive + 12 item typename
 (28 typename unik, semua sudah ada di registry, nol baru). Pola elaina:

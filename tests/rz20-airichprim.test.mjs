@@ -80,3 +80,17 @@ test('rz20 timbun dump elaina: semua 15 primitive + 12 item pola generic', async
     assert.ok(relayed.length >= 1);
     assert.equal(sent.primitives.length, 15);
 });
+
+import { XMSG_PRIMITIVES_63, resolveXmsgPrimitive, makeXmsgPrimitiveTest } from '../lib/Utils/rich-apk.js';
+
+test('rz20 timbun XMSG 63 primitive', () => {
+    assert.equal(XMSG_PRIMITIVES_63.length, 63);
+    assert.equal(resolveXmsgPrimitive(1).typename, 'GenAIMarkdownTextUXPrimitive');
+    assert.equal(resolveXmsgPrimitive(3).typename, 'GenATableUXPrimitive');
+    assert.equal(resolveXmsgPrimitive('FOAText').typename, 'FOATextPrimitive');
+    assert.equal(resolveXmsgPrimitive(63).typename, 'GenAIWritingBlockPrimitive');
+    for (let i = 1; i <= 63; i++) {
+        const t = makeXmsgPrimitiveTest(i);
+        assert.equal(t.section.view_model.primitive.__typename, XMSG_PRIMITIVES_63[i - 1]);
+    }
+});
