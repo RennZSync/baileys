@@ -22,7 +22,6 @@
     "LICENSE",
     "CHANGELOG.md",
     "docs/**/*",
-    "tests/**/*",
     "README.md",
     "README.id.md"
   ],

@@ -467,7 +467,11 @@ export declare function sendBloksWidget(sock: any, jid: string, options: {
     [key: string]: any;
 }): Promise<any>;
 
-export declare function decodeBloksWidget(msg: any): (BloksWidget & { params: any }) | null;
+export declare function decodeBloksWidget(msg: any): (BloksWidget & { params: any; source: 'interactive' | 'header' }) | null;
+export declare function decodeUnifiedResponse(unifiedResponse: any): {
+    unified: any;
+    encoding: 'gzip' | 'base64-json' | 'raw-json' | null;
+};
 
 export interface RichMessageRead {
     kind: 'airich' | 'a2ui' | 'bloks' | 'interactive';
@@ -500,4 +504,5 @@ export declare function decodeAIRich(msg: any): {
     embeddedSections: any[];
     submessages: any[];
     unified: any;
+    unifiedEncoding: 'gzip' | 'base64-json' | 'raw-json' | null;
 } | null;

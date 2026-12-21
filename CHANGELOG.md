@@ -2,6 +2,28 @@
 
 ## 10.10.5-rz20 — 21 Des 2026
 
+Timbunan rz20 P0/P1 ulik WA lanjutan (versi tetap, GitHub saja, npm
+tetap rz19): guard sinkron proto (tes gagal bila interface/124 field
+Message WAProto.proto hilang vs index.d.ts + nomor field kunci);
+mode footer A2UI+audio satu pesan (InteractiveMessage.Footer.
+audioMessage + bloksWidget, make/sendA2UIFooterAudio, opsi
+mode:'footer' di sendA2UIWithAudio + sock.sendA2UIFooterAudio —
+koreksi catatan lama "tidak bisa satu pesan", render WA asli belum
+terverifikasi); decode rich unified gzipData (gunzip, fallback
+base64/JSON, decodeUnifiedResponse + unifiedEncoding) + parser
+header.bloksWidget; Agents receive generik eksperimental
+(parseWaAgentsEvent, createWaAgentsReceiveHandler dedupe,
+client.pollMessages wajib path eksplisit dari pengguna — endpoint
+receive tidak dikarang); newsletterMarkViewed (iq xmlns newsletter
+<view message_id> eksperimental, atau MEX xwa2_newsletter_view bila
+queryId capture diberikan); rich group description parser/validator
+saja (field belum terkonfirmasi, tanpa builder karangan); sound
+sticker emojis/premium proto + builder/parser EXIF stiker tag
+0x5741. Folder tests/ tidak lagi dipush ke GitHub dan dihapus dari
+repo (tes tetap lokal, masuk .gitignore, dicabut dari files
+package.json). Tes lokal 119/119.
+
+
 Timbunan rz20 proto gabungan 1118 (versi tetap, GitHub saja): WAProto
 disinkronkan ulang dari zapo (MIT, WA 2.3000.1055156383) + whatsmeow
 proto (MPL-2.0) + wppconnect wa-proto (Apache-2.0, WA 2.3000.1060071175)

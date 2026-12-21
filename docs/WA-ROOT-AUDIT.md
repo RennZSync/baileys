@@ -75,3 +75,22 @@ sebelum tes satu-satu pengguna.
 - Jangan forge: botTask/botInvoke, bcall masterKey, atribusi iklan,
   query Mex/SyncAction tanpa capture. Permukaan server/UI: grup 1.500,
   sticker reactions pesan biasa (proto belum terpetakan), Travel eSIM.
+
+## P0/P1 dikerjakan (timbunan rz20 lanjutan, 21 Des 2026 malam)
+- P0 guard sinkron proto: tes lokal membandingkan WAProto.proto vs
+  index.d.ts (124 field Message, semua interface, nomor field kunci).
+- P1 mode footer A2UI+audio: Footer.audioMessage + bloksWidget satu
+  pesan (make/sendA2UIFooterAudio, mode:'footer'). Render belum.
+- P1 decode gzipData unified (gunzip + fallback base64/JSON) +
+  parser header.bloksWidget (source:'header').
+- P1 Agents receive: handler generik + polling path eksplisit
+  pengguna, eksperimental; endpoint receive belum terkonfirmasi.
+- P1 newsletterMarkViewed: iq <view message_id> eksperimental /
+  MEX xwa2_newsletter_view bila queryId capture ada.
+- Rich group description: parser/validator saja (field belum bukti).
+- Sound sticker emojis/premium (proto 25/24) + EXIF tag 0x5741
+  builder/parser payload.
+- Kebijakan repo: tests/ tidak dipush ke GitHub lagi dan dihapus
+  dari repo; tes tetap lokal (.gitignore).
+- Belum terverifikasi WA asli: render footer, newsletterMarkViewed
+  diterima server, Agents receive endpoint asli, premium sticker.

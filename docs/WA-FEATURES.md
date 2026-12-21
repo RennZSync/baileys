@@ -149,9 +149,12 @@ terverifikasi; baru JSON/protokol + encode/decode proto lokal.
 
 ## rz20 timbunan — A2UI gabung audio?
 
-Bisa, tapi bukan satu pesan proto campur: `Message` cuma satu tipe dan
-`InteractiveMessage.Header.media` oneof-nya document/image/video/
-location/product — tidak ada `audioMessage`. Dua cara:
+Koreksi audit akar: satu pesan BISA audio + bloksWidget via
+`InteractiveMessage.Footer.audioMessage` (field 2) + `bloksWidget`
+(field 8) — mode `footer` (`make/sendA2UIFooterAudio`,
+`mode:'footer'`, `sock.sendA2UIFooterAudio`). Render WA asli belum
+terverifikasi. `Header.media` oneof memang tanpa `audioMessage`.
+Cara lain:
 1. Mode `player` (katalog A2UI v0.9): komponen `AudioPlayer {url,
    description}` di dalam surface bloksWidget. Render WA asli belum
    terverifikasi.
@@ -161,6 +164,7 @@ location/product — tidak ada `audioMessage`. Dua cara:
 ```js
 await baileys.sendA2UIWithAudio(conn, m.chat, { url, title: 'Lagu' })
 await conn.sendA2UIAudio(m.chat, { url, mode: 'pair', ptt: true })
+await conn.sendA2UIAudio(m.chat, { url, mode: 'footer', title: 'Lagu' })
 ```
 
 

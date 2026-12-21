@@ -197,11 +197,25 @@ export declare function makeA2UIAudio(options: {
     url: string; title?: string; description?: string; bodyText?: string;
 }): { a2ui: A2UI; bodyText: string; url: string; title: string; description?: string };
 
+export declare const A2UI_FOOTER_AUDIO_UNVERIFIED: string;
+export declare function makeA2UIFooterAudio(options: {
+    a2ui?: A2UI | A2UIComponent[]; audioMessage?: Record<string, any>; url?: string;
+    title?: string; description?: string; bodyText?: string; footerText?: string;
+    mimetype?: string; ptt?: boolean; seconds?: number;
+    buttons?: Array<Record<string, any>>; contextInfo?: Record<string, any>; type?: string;
+}): { interactiveMessage: Record<string, any> };
+export declare function sendA2UIFooterAudio(client: any, jid: string, options: {
+    url?: string; audioMessage?: Record<string, any>; title?: string; description?: string;
+    bodyText?: string; footerText?: string; a2ui?: A2UI | A2UIComponent[];
+    mimetype?: string; ptt?: boolean; seconds?: number; quoted?: any;
+    buttons?: Array<Record<string, any>>; flowName?: string;
+}): Promise<any>;
 export declare function sendA2UIWithAudio(client: any, jid: string, options: {
     url: string; title?: string; description?: string; bodyText?: string;
-    mode?: 'player' | 'pair'; order?: 'audio-first' | 'widget-first';
+    mode?: 'player' | 'pair' | 'footer'; order?: 'audio-first' | 'widget-first';
     ptt?: boolean; mimetype?: string; seconds?: number;
-    quoted?: any; footer?: any; buttons?: Array<Record<string, any>>;
+    quoted?: any; footer?: any; footerText?: string; audioMessage?: Record<string, any>;
+    a2ui?: A2UI | A2UIComponent[]; buttons?: Array<Record<string, any>>;
 }): Promise<{ mode: string; widget: any; audio: any }>;
 export declare const sendA2UIAudio: typeof sendA2UIWithAudio;
 
@@ -209,7 +223,10 @@ declare const _default: {
     A2UI: typeof A2UI;
     sendA2UIWidget: typeof sendA2UIWidget;
     makeA2UIAudio: typeof makeA2UIAudio;
+    makeA2UIFooterAudio: typeof makeA2UIFooterAudio;
+    sendA2UIFooterAudio: typeof sendA2UIFooterAudio;
     sendA2UIWithAudio: typeof sendA2UIWithAudio;
+    A2UI_FOOTER_AUDIO_UNVERIFIED: typeof A2UI_FOOTER_AUDIO_UNVERIFIED;
     sendA2UIAudio: typeof sendA2UIAudio;
     a2uiBasic: typeof a2uiBasic;
     a2uiFunctions: typeof a2uiFunctions;
