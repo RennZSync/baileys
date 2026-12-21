@@ -174,3 +174,18 @@ expectedVideoCount; tiap child direlay sesudahnya dengan
 messageAssociation MEDIA_ALBUM (1) ke parent key. Live/motion photo:
 image pairedMediaType 5, video pairedMediaType 6 + association
 MOTION_PHOTO (12). Render WA asli belum terverifikasi di rz20.
+
+## Timbunan rz20 (GitHub saja, versi tetap)
+
+Verifikasi: Live = terverifikasi WA asli, Offline = tes mock/lokal,
+Derived = diturunkan dari proto/referensi, Experimental = belum
+terverifikasi render/server WA asli.
+
+- Client revision fallback 1060075468 (Derived)
+- attachStatusAckHandler cegah 428 ack stream (Offline)
+- Sharable events builders RSVP/create/update/list/invite (Experimental)
+- Chat theme/bubble/animated wallpaper presets (Derived)
+- Group email invite + membership approval/form MEX builders (Experimental)
+- Canonical registration parse/decrypt nonce (Experimental)
+- patchTextDecoderForNoIcu, BoundedTTLCache, verifyMediaMac (Offline)
+- Spam list/report node builders (Experimental)

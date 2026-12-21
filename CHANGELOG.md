@@ -15,6 +15,14 @@ association MOTION_PHOTO (12), motionPhotoPresentationOffsetMs
 (terkonfirmasi di proto VideoMessage) diteruskan; sendImgVid socket
 ikut diberi pairedMediaType. Export AssociationType + PairedMediaType.
 Tes mock relay parent+3 child; render WA asli nunggu tes pengguna.
+Timbunan rz20 (versi tetap, GitHub saja, npm belum): client revision
+fallback 1060075468, status ack handler cegah 428, sharable events
+helper, chat theme presets, group email invite + membership
+approval/form MEX builders, canonical registration parse/decrypt
+nonce, no-ICU shim, bounded TTL cache, media MAC verification, spam
+flows, VERIFICATION_LEVELS Live/Offline/Derived. Label eksperimental:
+belum terverifikasi WA asli untuk sharable events/canonical/spam.
+
 Rilis: GitHub dulu baru npm, isi sama persis.
 
 ## 10.10.5-rz19 — 21 Des 2026
