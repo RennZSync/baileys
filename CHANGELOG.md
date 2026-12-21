@@ -1,5 +1,25 @@
 # Changelog — @rennzsync/baileys
 
+## 10.10.5-rz19 — 21 Des 2026
+
+Gali A2UI v0.9 resmi + banyakin helper. A2UI: 18 komponen katalog
+basic (Text, Image, Icon, Video, AudioPlayer, Row, Column, List,
+Card, Tabs, Modal, Divider, Button, TextField, CheckBox,
+ChoicePicker, Slider, DateTimeInput) lewat class A2UI, builder
+a2uiBasic*, namespace a2uiBasic; binding {path}/template, 14 fungsi
+katalog, checks, action/event/functionCall, surface
+create/updateComponents/updateDataModel/delete, theme, sendDataModel,
+validasi strict. API lama dipertahankan. Helper baru
+lib/Utils/wa-helpers-rz19.js: 82 fungsi + 7 konstanta, 0 tabrakan
+nama — message type/context, interactive carousel/shop/collection,
+payments/commerce (paymentDetails, request/decline/cancel/send
+payment, invoice, order), group/newsletter/status, media/location/
+contact/poll/event, privacy/profile/chat sync SyncActionValue.
+Field proto terkonfirmasi; render WA asli helper baru + komponen
+A2UI di luar Text/Image/Row/Column/Card belum terverifikasi.
+Rilis: GitHub dulu baru npm, isi sama persis.
+
+
 ## 10.10.5-rz18 — 21 Des 2026
 
 Perbaikan A2UI kosong. Terbukti dari spek A2UI v0.9 resmi: rz17

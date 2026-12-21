@@ -113,3 +113,36 @@ berdampingan nativeFlowMessage field 6), fork chaeulso mengklaim
 field 17. Nomor asli WhatsApp belum terkonfirmasi, jadi rz18 tidak
 mengubah nomor field. Render A2UI di WhatsApp asli belum
 terverifikasi; tes rz18 hanya mock encode/decode + struktur payload.
+
+## rz19 — A2UI lengkap + helper baru
+
+A2UI v0.9 katalog basic: 18 komponen (Text, Image, Icon, Video,
+AudioPlayer, Row, Column, List, Card, Tabs, Modal, Divider, Button,
+TextField, CheckBox, ChoicePicker, Slider, DateTimeInput), binding
+{path}, template ChildList, 14 fungsi katalog, checks, action
+event/functionCall, surface create/updateComponents/updateDataModel/
+delete, theme, sendDataModel. Contoh:
+
+```js
+const ui = new baileys.A2UI({ surfaceId: 'form1', sendDataModel: true })
+ui.setDataModel({ user: { name: 'RennZ' } })
+const t = ui.text(baileys.a2uiPath('/user/name'), { variant: 'h1' })
+const label = ui.text('Kirim')
+const btn = ui.button(label, { event: { name: 'submit' } })
+ui.root([t, btn])
+await baileys.sendA2UIWidget(conn, m.chat, { a2ui: ui, bodyText: 'Widget' })
+```
+
+Helper rz19 (lib/Utils/wa-helpers-rz19.js, 82 fungsi): message
+type/context, interactive carousel/shop/collection, payments/commerce,
+group/newsletter/status, media/location/contact/poll/event,
+privacy/profile/chat sync. Contoh:
+
+```js
+await conn.sendMessage(m.chat, baileys.makeOrderContent({ orderId: '1', itemCount: 2, totalAmount1000: 5000000, totalCurrencyCode: 'IDR' }))
+baileys.classifyWaJid(m.chat)
+baileys.getRz19MessageType(m.message)
+```
+
+Render WhatsApp asli komponen A2UI baru + helper rz19 belum
+terverifikasi; baru JSON/protokol + encode/decode proto lokal.
