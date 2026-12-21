@@ -42,3 +42,18 @@ Indonesia belum terverifikasi untuk fitur luar Indo.
 - Langganan bebas iklan: Eropa saja. WhatsApp Plus: harga per region (Eropa/Pakistan/Meksiko).
 - Call: UEA diblokir regulasi, Qatar terputus-putus.
 - Musik Status: katalog beda per negara lisensi.
+
+
+## Method socket + exec
+
+```js
+await conn.sendRegionPaymentInvite(m.chat, { service: 'pix' })
+await conn.sendStatusPixKey({ key: 'nama@email.com', displayName: 'RennZSync', image: { url: 'https://contoh/foto.jpg' }, caption: 'Pix aku' })
+conn.getWaRegionFeatures('BR')
+```
+
+Exec bot:
+
+```js
+=> (async () => { const f = conn.getWaRegionFeatures('BR').map(x => x.id); await conn.sendRegionPaymentInvite(m.chat, { service: 'pix' }); return f.join(', ') })()
+```

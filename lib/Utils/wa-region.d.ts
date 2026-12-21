@@ -11,3 +11,6 @@ export declare function makeStatusPixKey(input: any): any;
 export declare function makeStatusPixKeyAnnotation(input: any): any;
 export declare function makeRegionPaymentInviteContent(input?: any): any;
 export declare function parseRegionPaymentMessage(message?: any): any;
+export declare function sendRegionPaymentInvite(sock: any, jid: string, input?: any, options?: any): Promise<any>;
+export declare function makeStatusPixKeyContent(input?: any): any;
+export declare function sendStatusPixKey(sock: any, input?: any, options?: any): Promise<any>;

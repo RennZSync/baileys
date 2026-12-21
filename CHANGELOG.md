@@ -2,6 +2,14 @@
 
 ## 10.10.5-rz20 — 21 Des 2026
 
+Timbunan rz20 method socket region (versi tetap, GitHub saja):
+conn.sendRegionPaymentInvite(jid,{service}), conn.sendStatusPixKey
+({key,image|video,caption,audience}) — Pix key nempel sebagai
+interactiveAnnotations image/video status — dan
+conn.getWaRegionFeatures(region). Export sendRegionPaymentInvite/
+sendStatusPixKey/makeStatusPixKeyContent dari index. Render WA asli
+belum terverifikasi, tanpa transaksi uang asli.
+
 Timbunan rz20 fitur region luar/dalam Indo (versi tetap, GitHub
 saja): registry WA_REGION_FEATURES + getWaRegionFeatures,
 WA_PAYMENT_SERVICES (FBPAY/NOVI AS, UPI India, Pix Brasil),
