@@ -2,8 +2,7 @@
 
 ## 10.10.5-rz20 — 21 Des 2026
 
-Timbunan rz20 P0/P1 ulik WA lanjutan (versi tetap, GitHub saja, npm
-tetap rz19): guard sinkron proto (tes gagal bila interface/124 field
+Timbunan rz20 P0/P1 ulik WA lanjutan, guard sinkron proto (tes gagal bila interface/124 field
 Message WAProto.proto hilang vs index.d.ts + nomor field kunci);
 mode footer A2UI+audio satu pesan (InteractiveMessage.Footer.
 audioMessage + bloksWidget, make/sendA2UIFooterAudio, opsi
