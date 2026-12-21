@@ -58,3 +58,25 @@ test('send wrapper relay + bypass edit, direct relay saja', async () => {
     assert.equal(calls.length, 1);
     assert.ok(calls[0].message.richResponseMessage);
 });
+
+import { AI_RICH_ITEMS_2_27_1_12, makeAiRichAllPrimitivesTest, sendAiRichAllPrimitivesTest } from '../lib/Utils/rich-apk.js';
+
+test('rz20 timbun dump elaina: semua 15 primitive + 12 item pola generic', async () => {
+    assert.equal(AI_RICH_ITEMS_2_27_1_12.length, 12);
+    const t = makeAiRichAllPrimitivesTest();
+    assert.equal(t.sections.length, 15);
+    for (const sec of t.sections) {
+        const prim = sec.view_model.primitive;
+        assert.equal(sec.view_model.__typename, 'GenAISingleLayoutViewModel');
+        assert.equal(prim.items.length, 12);
+        assert.equal(prim.rows.length, 12);
+        assert.equal(prim.items[0].__typename, 'GenAIAdsReferenceItem');
+    }
+    const rich = t.message.botForwardedMessage.message.richResponseMessage;
+    const data = JSON.parse(Buffer.from(rich.unifiedResponse.data, 'base64').toString());
+    assert.equal(data.sections.length, 15);
+    const relayed = [];
+    const sent = await sendAiRichAllPrimitivesTest({ relayMessage: async (jid, message, opts) => relayed.push({ jid, message, opts }) }, '123@g.us');
+    assert.ok(relayed.length >= 1);
+    assert.equal(sent.primitives.length, 15);
+});

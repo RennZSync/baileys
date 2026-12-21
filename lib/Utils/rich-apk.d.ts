@@ -23,3 +23,7 @@ export declare function makeAiRichPrimitiveTest(input: number | string, options?
 export declare function sendAiRichPrimitiveTest(sock: any, jid: string, input: number | string, options?: any): Promise<any>;
 export declare function buildRichSectionsMessage(sections: any[], options?: any): any;
 export declare function sendRichBypassEdit(sock: any, jid: string, msg: any): Promise<any>;
+export declare const AI_RICH_ITEMS_2_27_1_12: string[];
+export declare const makeAiRichElainaPrimitiveSection: (input: number | string) => any;
+export declare function makeAiRichAllPrimitivesTest(options?: any): any;
+export declare function sendAiRichAllPrimitivesTest(sock: any, jid: string, options?: any): Promise<any>;

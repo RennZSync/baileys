@@ -2,6 +2,14 @@
 
 ## 10.10.5-rz20 — 21 Des 2026
 
+Timbunan rz20 dump botForwardedMessage elaina (versi tetap, GitHub saja):
+parse teks dump unifiedResponse 15 section primitive + 12 item typename
+(28 typename unik, semua sudah ada di registry, nol baru). Pola elaina:
+tiap primitive field generik title/text/body/subtitle/description/
+label/url + items/rows 12 item sama. Helper baru
+AI_RICH_ITEMS_2_27_1_12, makeAiRichElainaPrimitiveSection,
+makeAiRichAllPrimitivesTest, sendAiRichAllPrimitivesTest; plugin
+.airichprim semua. Tes 89/89; render WA asli nunggu tes pengguna.
 Album + motion/live photo. Diagnosis album kosong rz19 terbukti:
 generateWAMessageContent({album:[...]}) menghasilkan albumMessage{}
 karena cabang album membaca expectedImageCount/expectedVideoCount dari
