@@ -89,11 +89,15 @@ bawaan belum ada; katalog ini diisi dari node/entri yang masuk.
 
 `conn.sendGroupStatus(jidGrup, { text, listName, listEmoji, backgroundColor })`
 atau media `{ image|video|audio|sticker, caption, listName, listEmoji }`.
-Image/video bisa `hd:true` (atau `hd:<sumber HD>`) pola sendHD dual
-upload: parent SD bawa caption + context audience penuh
-pairedMediaType 3/1, child HD association 10/5 pairedMediaType 4/2
-bawa isGroupStatus + audienceMetadata, relay meta is_group_status
-dua-duanya, upload berurutan reuse sumber yang sama hemat RAM.
+Image/video `hd:true` sekarang default `hdMode:'fallback'`: satu
+status SD valid tanpa paired/child, karena dual upload di status
+grup terbukti image unavailable di WA asli 22 Des (status mungkin
+tidak dukung dual upload). Varian tes opt-in `hdMode`:
+`parent-only` satu status full-res tanpa paired, `child-first`
+dual child relay dulu baru parent, `no-meta` dual tanpa meta
+is_group_status, `dual` pola lama parent SD pairedMediaType 3/1 +
+child HD association 10/5 pairedMediaType 4/2. Balikan bawa
+`hdMode` + `hdApplied`.
 Relay ke jid grup dengan meta `is_group_status`, contextInfo
 expiration 86400, `statusSourceType:4`, attributions type 10,
 `isGroupStatus:true`, `statusAudienceMetadata` audienceType 2.
@@ -102,4 +106,4 @@ Text jadi extendedTextMessage font 7 + textArgb/backgroundArgb;
 `#RRGGBB`, atau angka RGB/ARGB. Audio dikirim apa adanya sebagai
 VN opus (`ptt:true`), convert dulu bila sumbernya bukan opus.
 Kode: [lib/Utils/wa-group-status.js](../lib/Utils/wa-group-status.js),
-helper `makeGroupStatusContext`, `toArgbColor`, `GROUP_STATUS_COLORS`, `GROUP_STATUS_HD`.
+helper `makeGroupStatusContext`, `toArgbColor`, `GROUP_STATUS_COLORS`, `GROUP_STATUS_HD`, `GROUP_STATUS_HD_MODES`.

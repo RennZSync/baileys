@@ -2,6 +2,13 @@
 
 ## 10.10.5-rz20 — 21 Des 2026
 
+Timbunan rz20 group status HD fallback (versi tetap, GitHub saja):
+tes WA asli ulang tetap image unavailable, jadi hd:true default
+hdMode fallback satu status SD valid tanpa paired/child biar tidak
+corrupt. Varian opt-in hdMode parent-only/child-first/no-meta/dual
+buat tes satu-satu, balikan hdMode+hdApplied. Varian belum
+terverifikasi WA asli.
+
 Timbunan rz20 group status HD render fix (versi tetap, GitHub saja):
 parent SD image di-downscale 720 jpeg72 (sharp bila ada), buffer
 fresh copy parent/child, validasi directPath/mediaKey/fileSha256/
