@@ -2,6 +2,12 @@
 
 ## 10.10.5-rz20 — 21 Des 2026
 
+Timbunan rz20 temuan WA beta 22 Des (versi tetap, GitHub saja):
+loop short videos beta Android 2.27.1.5 masuk registry
+WA_BETA_FINDINGS_2026_12 — pengaturan klien di chat settings,
+default aktif, hanya video pendek, tanpa field proto terkonfirmasi
+sehingga bukan builder baileys.
+
 Timbunan rz20 method socket region (versi tetap, GitHub saja):
 conn.sendRegionPaymentInvite(jid,{service}), conn.sendStatusPixKey
 ({key,image|video,caption,audience}) — Pix key nempel sebagai
