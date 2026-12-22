@@ -121,7 +121,8 @@ Kode: [lib/Utils/button.js](../lib/Utils/button.js).
 timelock + cap chat baru: `status` healthy/warned/capped/restricted/
 temporarily-banned/banned/locked/not-authorized/unknown, plus
 `healthy`, `blocked`, `restricted`, `temporaryBan`, `capping`,
-`failure`, `notes`. `conn.getAccountFailure()` /
+`failure`, `verified`, `errors`, `notes` (error cek reachout/cap
+kelihatan di notes, nggak ditelan). `conn.getAccountFailure()` /
 `conn.clearAccountFailure()`, event `account.failure`.
 Helper murni: `parseAccountFailure`, `parseReachoutTimelock`,
 `parseNewChatMessageCap`, `buildAccountStatus`,

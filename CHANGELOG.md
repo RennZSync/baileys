@@ -2,6 +2,15 @@
 
 ## 10.10.5-rz20 — 21 Des 2026
 
+Timbunan rz20 fix status akun verify (versi tetap, GitHub saja):
+getAccountStatus di bot asli balikin unknown karena dua cek MEX
+gagal dan error-nya ditelan allSettled. Cap chat baru diganti
+type INDIVIDUAL_NEW_CHAT_THREAD (sebelumnya _MSG, ditolak server),
+parser MEX sekarang tahan prefix binary argo + trailing bytes dan
+fallback key data tunggal, error reachout/cap masuk notes + field
+errors/verified, retry sekali sekuensial kalau dua-duanya gagal.
+Mock parser lolos, server WA asli belum terverifikasi ulang.
+
 Timbunan rz20 status akun ban pembatasan (versi tetap, GitHub
 saja): helper ACCOUNT_FAILURE_REASON, parseAccountFailure,
 parseReachoutTimelock, parseNewChatMessageCap, buildAccountStatus

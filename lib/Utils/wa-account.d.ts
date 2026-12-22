@@ -13,4 +13,4 @@ export declare const ACCOUNT_FAILURE_REASON: Readonly<{
 export declare function parseAccountFailure(input: any, now?: number | Date): any;
 export declare function parseReachoutTimelock(response: any, options?: { now?: number | Date; fallbackMs?: number }): any;
 export declare function parseNewChatMessageCap(response: any): any;
-export declare function buildAccountStatus(input?: { failure?: any; reachoutTimeLock?: any; capping?: any; now?: number | Date }): any;
+export declare function buildAccountStatus(input?: { failure?: any; reachoutTimeLock?: any; capping?: any; errors?: Record<string, string> | null; now?: number | Date }): any;
