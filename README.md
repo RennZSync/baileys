@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/logo.svg" alt="RennZSync Baileys" width="220">
+
 # @rennzsync/baileys
 
 WhatsApp Multi-Device library for bots. Based on Baileys 7 (rc14), tuned for low RAM and multimedia.
