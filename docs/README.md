@@ -1,6 +1,6 @@
 # Dokumentasi — @rennzsync/baileys
 
-Catatan fitur, audit akar WhatsApp, dan status verifikasi (terkonfirmasi vs eksperimental).
+Catatan fitur, audit akar WhatsApp, dan status verifikasi (terkonfirmasi vs eksperimental)
 
 ## Isi & cara kerja
 
