@@ -84,3 +84,17 @@ decoder argo penuh belum ada, ini diagnostik aman.
 `conn.abProps.list()`, `conn.fetchAbProps()` (iq `w:abprops`
 eksperimental, belum terverifikasi server). Katalog 2151 entri
 bawaan belum ada; katalog ini diisi dari node/entri yang masuk.
+
+## Group status audience
+
+`conn.sendGroupStatus(jidGrup, { text, listName, listEmoji, backgroundColor })`
+atau media `{ image|video|audio|sticker, caption, listName, listEmoji }`.
+Relay ke jid grup dengan meta `is_group_status`, contextInfo
+expiration 86400, `statusSourceType:4`, attributions type 10,
+`isGroupStatus:true`, `statusAudienceMetadata` audienceType 2.
+Text jadi extendedTextMessage font 7 + textArgb/backgroundArgb;
+`backgroundColor` terima nama warna (biru/hijau/merah/dll), hex
+`#RRGGBB`, atau angka RGB/ARGB. Audio dikirim apa adanya sebagai
+VN opus (`ptt:true`), convert dulu bila sumbernya bukan opus.
+Kode: [lib/Utils/wa-group-status.js](../lib/Utils/wa-group-status.js),
+helper `makeGroupStatusContext`, `toArgbColor`, `GROUP_STATUS_COLORS`.

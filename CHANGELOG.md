@@ -2,6 +2,16 @@
 
 ## 10.10.5-rz20 — 21 Des 2026
 
+Timbunan rz20 group status audience (versi tetap, GitHub saja):
+conn.sendGroupStatus(jid, {text|image|video|audio|sticker,
+caption, listName, listEmoji, backgroundColor}) pola plugin swgc:
+relay ke grup meta is_group_status, contextInfo expiration 86400
+statusSourceType 4 attributions type 10 isGroupStatus
+statusAudienceMetadata audienceType 2, text extendedTextMessage
+font 7 textArgb/backgroundArgb, media contextInfo nempel
+(lib/Utils/wa-group-status.js). Render WA asli belum
+terverifikasi ulang dari lib.
+
 Timbunan rz20 fix share history bundle (versi tetap, GitHub
 saja): default shareHistoryMessage sekarang bundle dulu baru
 notice. GroupHistory proto dienkripsi HKDF Group History,
