@@ -16,9 +16,19 @@ Stickers maks 30. Helper: `makeStickerPackContent`.
 
 ## Media reupload
 
-`conn.requestMediaReupload(message, { attempts })` untuk media
-404/410, delegasi `updateMediaMessage`. Helper:
-`classifyMediaRetryError`.
+`conn.requestMediaReupload(message, { attempts, timeoutMs, soft, full })`
+untuk media 404/410. Bukan kirim text/media baru: stanza
+`receipt type="server-error"` + `encrypt/enc_p,enc_iv` +
+`rmr jid,from_me,participant` minta HP pengirim upload ulang,
+lalu tunggu balasan `messages.media-update` dan perbarui
+`directPath`/`url` di pesan yang sama. Participant grup diambil
+dari `key.participant` atau `message.participant`. Balikan
+ringkas `{ status:'updated', ok, id, remoteJid, participant,
+mediaType, attempts, changed, directPath, url }`, bukan pesan
+penuh. `timeoutMs` bawaan 30000 (`0` = tanpa timeout), `soft:true`
+balikan `{ status:'failed', ok:false, error, errorCode }`,
+`full:true` balikan pesan penuh cara lama. Helper:
+`classifyMediaRetryError`, `getMediaReuploadTarget`.
 
 ## Join grup via link
 

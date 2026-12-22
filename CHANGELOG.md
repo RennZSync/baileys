@@ -2,6 +2,15 @@
 
 ## 10.10.5-rz20 — 21 Des 2026
 
+Timbunan rz20 fix media reupload (versi tetap, GitHub saja):
+requestMediaReupload balikan status ringkas
+{status,ok,id,remoteJid,participant,mediaType,changed,
+directPath,url} bukan pesan quoted penuh (full:true cara lama),
+participant grup dari message.participant masuk stanza rmr,
+timeoutMs bawaan 30 detik + soft:true, listener balasan dipasang
+sebelum stanza receipt server-error dikirim, ptv/instant media
+ikut bisa reupload. Server WA asli belum terverifikasi ulang.
+
 Timbunan rz20 fitur WA aman hemat RAM (versi tetap, GitHub saja):
 sticker pack send, requestMediaReupload, joinGroupViaLink
 joined/pending, broadcast list set/remove/send per penerima,
