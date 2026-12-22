@@ -2,6 +2,14 @@
 
 ## 10.10.5-rz20 — 21 Des 2026
 
+Timbunan rz20 audit debug (versi tetap, GitHub saja):
+USERNAME_KEY_LENGTH diekspor dobel dari wa-beta dan
+username/index, re-export ambigu bikin nama itu hilang dari
+entry point. Duplikat di wa-beta dihapus, export balik 6.
+Audit: syntax 201 file lolos, import 199 file lib lolos,
+1156 export entry point tanpa undefined, mock fitur utama
+lolos, queryId newsletter sama ori.
+
 Timbunan rz20 fix relay credential VoIP (versi tetap, GitHub
 saja): STUN 431 Invalid message integrity karena ice-ufrag
 synthetic SDP bisa kebentuk dari allocate token, padahal WA Web

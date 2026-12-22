@@ -4,7 +4,6 @@ export declare function validateScheduleAt(scheduleAt: number | Date, now?: numb
 export declare function scheduleMessage(conn: any, jid: string, content: any, opts: { scheduleAt: number | Date; options?: any }): { id: string; jid: string; scheduleAt: number; delayMs: number };
 export declare function unscheduleMessage(id: string): boolean;
 export declare function listScheduledMessages(): { id: string; jid: string; scheduleAt: number }[];
-export declare const USERNAME_KEY_LENGTH: number;
 export declare function normalizeUsernameKey(key: string): string;
 export declare function validateUsernameKey(key: string): { key: string; valid: boolean; numeric: boolean; reason: string | null };
 export declare function sendLocationRequest(conn: any, jid: string, opts?: { contextInfo?: any; options?: any }): Promise<any>;
