@@ -1,0 +1,13 @@
+export declare const SCHEDULED_SEND_MIN_MS: number;
+export declare const SCHEDULED_SEND_MAX_MS: number;
+export declare function validateScheduleAt(scheduleAt: number | Date, now?: number): { scheduleAt: number; delayMs: number };
+export declare function scheduleMessage(conn: any, jid: string, content: any, opts: { scheduleAt: number | Date; options?: any }): { id: string; jid: string; scheduleAt: number; delayMs: number };
+export declare function unscheduleMessage(id: string): boolean;
+export declare function listScheduledMessages(): { id: string; jid: string; scheduleAt: number }[];
+export declare const USERNAME_KEY_LENGTH: number;
+export declare function normalizeUsernameKey(key: string): string;
+export declare function validateUsernameKey(key: string): { key: string; valid: boolean; numeric: boolean; reason: string | null };
+export declare function sendLocationRequest(conn: any, jid: string, opts?: { contextInfo?: any; options?: any }): Promise<any>;
+export declare const LOCATION_REQUEST_EXPERIMENTAL: string;
+export declare const CHAT_THEME_2027_PRESETS: Readonly<Record<string, string>>;
+export declare function resolveChatTheme2027Preset(name: string): string | null;
