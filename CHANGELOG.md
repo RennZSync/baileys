@@ -2,11 +2,10 @@
 
 ## 10.10.5-rz20 — 21 Des 2026
 
-Timbunan rz20 audit zapo-js v1.14.0 (versi tetap, GitHub saja):
-daftar eksplisit fitur zapo yang belum ada di kita di
-docs/WA-ZAPO-AUDIT.md + registry ZAPO_GAP_FEATURES; helper IQ
-email akun mobile-only dan classifyUnavailablePlaceholder
-(lib/Utils/wa-zapo.js), kredit vinikjkkj MIT di NOTICE.
+Timbunan rz20 audit gap WA (versi tetap, GitHub saja): daftar
+fitur WA yang belum ada di kita di docs/WA-GAP.md + registry
+WA_GAP_FEATURES; helper IQ email akun mobile-only dan
+classifyUnavailablePlaceholder (lib/Utils/wa-gap.js).
 Server WA asli belum terverifikasi.
 
 Timbunan rz20 cek WABetaInfo 20-22 Des semua platform (versi tetap,
@@ -74,7 +73,7 @@ WAProto, docs) punya README.md + LICENSE MIT dengan kredit asli
 dipertahankan.
 
 Timbunan rz20 proto gabungan 1118 (versi tetap, GitHub saja): WAProto
-disinkronkan ulang dari zapo (MIT, WA 2.3000.1055156383) + whatsmeow
+disinkronkan ulang dari referensi proto MIT (WA 2.3000.1055156383) + whatsmeow
 proto (MPL-2.0) + wppconnect wa-proto (Apache-2.0, WA 2.3000.1060071175)
 + rekonstruksi 11 tipe/field elaina dari generated. Tipe unik
 836 -> 1040 (1109 interface), 124 field Message utuh, field tambahan
@@ -408,7 +407,7 @@ Perbaikan group voice call yang gagal dengan
   (offer hanya dengan group jid) yang ditolak server pada sebagian akun.
   Sekarang peserta grup diambil dari `groupMetadata` dan diring eksplisit
   via `engine.groupCall(members, groupJid)` — pola yang sama dengan
-  @zapo-js/voip (offer ke `<call-id>@call` + `<group_info>` berisi peserta).
+  referensi VoIP WA (offer ke `<call-id>@call` + `<group_info>` peserta).
   Jalur lama tersedia lewat opsi `byId: true`.
 - `linkFallback` sekarang juga menangkap error
   `missing group-call integer attribute`, bukan hanya 427.

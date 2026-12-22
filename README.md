@@ -92,7 +92,7 @@ await waitForCallActive(call, 45000)
 playAudioOnCall(call, await bufferToPcmAudioSource(buffer, 'audio/mpeg', 'Title'))
 ```
 
-Needs `ffmpeg`. Group calls ring group members explicitly (zapo-style offer); on accounts where the server still rejects them (427 / missing group-call integer attribute), `placeGroupCall(jid, { linkFallback: true })` falls back to a call link.
+Needs `ffmpeg`. Group calls ring group members explicitly (offer peserta eksplisit); on accounts where the server still rejects them (427 / missing group-call integer attribute), `placeGroupCall(jid, { linkFallback: true })` falls back to a call link.
 
 ## Repository map
 
@@ -114,4 +114,4 @@ Maintained by [RennZSync](https://github.com/RennZSync). Based on [WhiskeySocket
 MIT. The package depends on `libsignal` (GPL-3.0) at runtime, so check what that means before redistributing.
 
 - [Fitur region luar/dalam Indo](docs/WA-REGION.md) — UPI, Pix, Meta Pay, Meta AI, username.
-- [Audit zapo-js](docs/WA-ZAPO-AUDIT.md) — gap fitur zapo vs kita.
+- [Audit gap WA](docs/WA-GAP.md) — fitur WA yang belum / sebagian ada.

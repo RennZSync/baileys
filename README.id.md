@@ -113,4 +113,4 @@ Dikelola oleh [RennZSync](https://github.com/RennZSync). Berbasis [WhiskeySocket
 MIT. Paket ini memakai `libsignal` (GPL-3.0) saat dijalankan, jadi periksa dulu implikasinya sebelum didistribusikan ulang.
 
 - [Fitur region luar/dalam Indo](docs/WA-REGION.md) — UPI, Pix, Meta Pay, Meta AI, username.
-- [Audit zapo-js](docs/WA-ZAPO-AUDIT.md) — gap fitur zapo vs kita.
+- [Audit gap WA](docs/WA-GAP.md) — fitur WA yang belum / sebagian ada.

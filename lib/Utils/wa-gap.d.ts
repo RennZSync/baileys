@@ -1,0 +1,14 @@
+export declare const WA_EMAIL_XMLNS: string;
+export declare const WA_EMAIL_CONTEXTS: Readonly<{ ONBOARDING: 'onboarding'; SETTINGS: 'settings' }>;
+export declare const WA_EMAIL_LIMITS: Readonly<{ EMAIL_MAX_LENGTH: 320; CODE_LENGTH: 6; LOCALE_MIN_LENGTH: 2; LOCALE_MAX_LENGTH: 3 }>;
+export declare const WA_EMAIL_ERROR_CODES: Readonly<Record<string, number>>;
+export declare const buildGetEmailIq: () => any;
+export declare const buildSetEmailIq: (email: string, context?: string) => any;
+export declare const buildRequestEmailVerificationCodeIq: (input: { languageCode: string; localeCode: string }) => any;
+export declare const buildVerifyEmailCodeIq: (code: string) => any;
+export declare const buildConfirmEmailIq: (context?: string) => any;
+export declare const parseEmailStatus: (result: any) => { email: string | null; verified: boolean; confirmed: boolean };
+export declare const parseEmailVerifyCodeResult: (result: any) => { verified: boolean; autoVerifyFailed: boolean; email: string | null };
+export declare const classifyUnavailablePlaceholder: (node?: any) => { kind: string; resend: boolean };
+export declare const WA_GAP_FEATURES: readonly Readonly<{ id: string; name: string; status: string }>[];
+export declare const getWaGapFeatures: (status?: string) => Readonly<{ id: string; name: string; status: string }>[];
