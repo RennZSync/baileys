@@ -2,6 +2,16 @@
 
 ## 10.10.5-rz20 — 21 Des 2026
 
+Timbunan rz20 status akun ban pembatasan (versi tetap, GitHub
+saja): helper ACCOUNT_FAILURE_REASON, parseAccountFailure,
+parseReachoutTimelock, parseNewChatMessageCap, buildAccountStatus
+(lib/Utils/wa-account.js) diadaptasi dari commit publik
+elaina-baileys db8a902 (RexxHayanasi, MIT, kredit di NOTICE).
+Socket: CB:failure diparse + emit account.failure, fetch reachout
+dan cap balikin bentuk ternormalisasi, conn.getAccountStatus(),
+conn.getAccountFailure(), conn.clearAccountFailure(). Server WA
+asli belum terverifikasi.
+
 Timbunan rz20 newsletter fetch never undefined (versi tetap,
 GitHub saja): newsletterFetchMessages dikunci dua lapis, query
 error/timeout/options null tetap balikin [] atau object raw

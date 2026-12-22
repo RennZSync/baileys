@@ -114,3 +114,16 @@ helper `makeGroupStatusContext`, `toArgbColor`, `GROUP_STATUS_COLORS`, `GROUP_ST
 Media juga terima `{ image }`, `{ video }`, `{ document, mimetype, fileName }`
 atau media terupload `{ imageMessage }`/`{ videoMessage }`.
 Kode: [lib/Utils/button.js](../lib/Utils/button.js).
+
+## Status akun, ban, pembatasan
+
+`conn.getAccountStatus()` gabungan failure terakhir + reachout
+timelock + cap chat baru: `status` healthy/warned/capped/restricted/
+temporarily-banned/banned/locked/not-authorized/unknown, plus
+`healthy`, `blocked`, `restricted`, `temporaryBan`, `capping`,
+`failure`, `notes`. `conn.getAccountFailure()` /
+`conn.clearAccountFailure()`, event `account.failure`.
+Helper murni: `parseAccountFailure`, `parseReachoutTimelock`,
+`parseNewChatMessageCap`, `buildAccountStatus`,
+`ACCOUNT_FAILURE_REASON`.
+Kode: [lib/Utils/wa-account.js](../lib/Utils/wa-account.js).
