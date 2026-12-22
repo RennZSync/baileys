@@ -1,6 +1,7 @@
 export declare const isGif: (buf: any) => boolean;
 export declare const isWebp: (buf: any) => boolean;
-export declare const makeSoundStickerContent: (stickerMessage: any, audioMessage: any) => { stickerMessage: any };
+export declare const parseWebpInfo: (buf: Buffer) => { width: number; height: number; isAnimated: boolean };
+export declare const makeSoundStickerContent: (stickerUpload: any, audioUpload: any, info?: any) => any;
 export declare const parseSoundSticker: (message: any) => any;
 export declare const sendSoundSticker: (conn: any, jid: string, input: any) => Promise<any>;
 export declare const makeStickerAction: (sticker?: any, options?: any) => any;
