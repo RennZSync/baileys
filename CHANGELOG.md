@@ -2,6 +2,17 @@
 
 ## 10.10.5-rz20 — 21 Des 2026
 
+Timbunan rz20 newsletter fetch return array (versi tetap, GitHub
+saja): newsletterFetchMessages lama pakai message_updates ke
+channel dan query timeout balikin undefined. Sekarang default
+ambil postingan pakai iq messages type=jid ke s.whatsapp.net,
+selalu balikin array (timeout = []), opsi { raw:true } buat
+debug { raw, messages, mode, timedOut }, mode updates tetap ada
+lewat newsletterFetchMessageUpdates. Parser baca server_id, id,
+views_count, reactions. newsletterMarkViewed diganti receipt
+type=view list item server_id. Render/server WA asli belum
+terverifikasi ulang.
+
 Timbunan rz20 button export fix (versi tetap, GitHub saja):
 export top-level Button bentrok MessageBuilder Button lewat
 export * jadi undefined/not constructor. Sekarang Button =
