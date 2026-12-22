@@ -2,6 +2,12 @@
 
 ## 10.10.5-rz20 — 21 Des 2026
 
+Timbunan rz20 button export fix (versi tetap, GitHub saja):
+export top-level Button bentrok MessageBuilder Button lewat
+export * jadi undefined/not constructor. Sekarang Button =
+class builder baru (lib/Utils/button.js), Button lama tetap
+akses lewat MessageBuilder.Button.
+
 Timbunan rz20 button builder (versi tetap, GitHub saja):
 class Button(conn) chain setTitle/setSubtitle/setBody/setFooter/
 setMedia(locationMessage|image|video|document)/addReply/addCopy/

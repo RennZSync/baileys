@@ -10,6 +10,7 @@ export * from './Utils/wa-features.js';
 export * from './Utils/album-motion.js';
 export * from './Utils/a2ui.js';
 export * from './Utils/wa-helpers-rz19.js';
+export { Button } from './Utils/button.js';
 export declare function makeWASocket(config?: any): any;
 declare const _default: typeof makeWASocket;
 export default _default;
