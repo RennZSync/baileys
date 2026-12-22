@@ -2,6 +2,15 @@
 
 ## 10.10.5-rz20 — 21 Des 2026
 
+Timbunan rz20 fix sticker pack valid (versi tetap, GitHub saja):
+sendStickerPack bikin zip STORE asli dari sticker webp
+(buffer/url/quoted), nama file base64url sha256, tray_icon.webp
+252, upload hkdf Sticker Pack Keys /mms/sticker-pack +
+thumbnail Sticker Pack Thumbnail Keys
+/mms/thumbnail-sticker-pack mediaKey sama, relay
+stickerPackMessage origin 2. Uploaded sticker tunggal ditolak.
+Render WA asli belum terverifikasi ulang.
+
 Timbunan rz20 fix media reupload (versi tetap, GitHub saja):
 requestMediaReupload balikan status ringkas
 {status,ok,id,remoteJid,participant,mediaType,changed,

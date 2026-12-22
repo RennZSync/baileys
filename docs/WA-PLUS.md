@@ -10,9 +10,17 @@ Kode: [lib/Utils/wa-plus.js](../lib/Utils/wa-plus.js)
 
 ## Sticker pack
 
-`conn.sendStickerPack(jid, { name, publisher, stickers, uploaded })`
-atau `packFile` (buffer/url zip) yang diupload dulu.
-Stickers maks 30. Helper: `makeStickerPackContent`.
+`conn.sendStickerPack(jid, { name, publisher, stickers })`, tiap sticker
+`{ message|quoted|buffer|url, emojis }` atau `packFile` zip asli.
+Zip STORE dibuat lokal: nama file base64url sha256 `.webp`,
+`tray_icon.webp` 252x252, upload hkdf `WhatsApp Sticker Pack Keys`
+ke `/mms/sticker-pack`, thumbnail hkdf
+`WhatsApp Sticker Pack Thumbnail Keys` ke
+`/mms/thumbnail-sticker-pack` mediaKey sama, relay
+`stickerPackMessage` origin 2 + thumbnail 252 + imageDataHash.
+Uploaded sticker tunggal ditolak karena bikin corrupt.
+Stickers maks 30, pack maks 10MB. Helper: `buildStickerPackZip`,
+`uploadStickerPackMedia`, `makeStickerPackContent`.
 
 ## Media reupload
 
