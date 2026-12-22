@@ -22,6 +22,7 @@ export interface GroupCallOptions extends CallMediaOptions {
      * `targets`. To ring every member, pass the group jid itself as the target instead.
      */
     group?: string;
+    lightweight?: boolean;
 }
 export interface JoinCallLinkOptions extends CallMediaOptions {
     /**
@@ -60,6 +61,9 @@ export declare class IncomingCall {
     get groupJid(): string | undefined;
     /** Who is in the group call already, from the roster the offer carried. */
     get participants(): GroupCallParticipant[];
+    get lightweight(): boolean;
+    get joinable(): boolean;
+    get isVoiceChat(): boolean;
     /**
      * Answers and resolves with the call, in `Connecting` and then `Active`. With `video` a video
      * call is answered with video; it fails for a voice call.
@@ -141,6 +145,8 @@ export declare class CallManager extends EventEmitter {
      * `options.group`) or a group jid (`...@g.us`), which rings every member of that group.
      */
     placeGroupCall(targets: string[] | string, options?: GroupCallOptions): Promise<Call>;
+    startVoiceChat(targets: string[] | string, options?: GroupCallOptions): Promise<Call>;
+    joinGroupCall(callId: string, options?: CallMediaOptions): Promise<Call>;
     /**
      * Joins a call link (`https://call.whatsapp.com/<media>/<token>` or the bare token). Resolves
      * once WhatsApp accepted the join, in `Waiting` while an admin has to admit you, then `Active`.
