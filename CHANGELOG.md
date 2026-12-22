@@ -2,6 +2,14 @@
 
 ## 10.10.5-rz20 — 21 Des 2026
 
+Timbunan rz20 newsletter fetch never undefined (versi tetap,
+GitHub saja): newsletterFetchMessages dikunci dua lapis, query
+error/timeout/options null tetap balikin [] atau object raw
+{ raw, messages, mode, timedOut, error? }, wrapper lapis socket
+terakhir menormalisasi balikan undefined dari jalur mana pun.
+Penanda newsletterFetchMessages.neverUndefined = true buat cek
+lib baru sudah keload di bot. Server WA asli belum terverifikasi.
+
 Timbunan rz20 newsletter fetch return array (versi tetap, GitHub
 saja): newsletterFetchMessages lama pakai message_updates ke
 channel dan query timeout balikin undefined. Sekarang default
