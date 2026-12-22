@@ -2,6 +2,25 @@
 
 ## 10.10.5-rz20 — 21 Des 2026
 
+Timbunan rz20 fix relay credential VoIP (versi tetap, GitHub
+saja): STUN 431 Invalid message integrity karena ice-ufrag
+synthetic SDP bisa kebentuk dari allocate token, padahal WA Web
+pakai auth_token endpoint (authToken ?? token, USE_AUTH_TOKEN_FOR_ICE)
+dan ice-pwd dari relay key ASCII. Host sekarang parse blok relay
+dari ack/offer, koreksi endpoint sebelum dial. Mock lolos,
+relay WA asli belum terverifikasi ulang.
+
+Timbunan rz20 fix account argo status parse (versi tetap, GitHub
+saja): getAccountStatus masih unknown karena respons MEX reachout
++ cap datang format argo binary non-JSON. Decoder argo wire type
+asli masuk lib/Utils/mex-argo/ (FetchReachoutTimelock +
+FetchNewChatMessageCappingInfo, kredit zapo MIT di NOTICE,
+di-import dinamis pas argo aja biar RAM dikit), plus fallback
+strings parseArgoAccountResponse: cap NOT_ELIGIBLE/NONE +
+timestamp cycle jadi sehat, reachout tanpa enforcement jadi
+tidak aktif. Mock payload preview asli lolos healthy verified,
+server WA asli belum terverifikasi ulang.
+
 Timbunan rz20 fix status akun verify (versi tetap, GitHub saja):
 getAccountStatus di bot asli balikin unknown karena dua cek MEX
 gagal dan error-nya ditelan allSettled. Cap chat baru diganti
