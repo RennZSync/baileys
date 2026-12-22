@@ -2,6 +2,14 @@
 
 ## 10.10.5-rz20 — 21 Des 2026
 
+Timbunan rz20 group status HD (versi tetap, GitHub saja):
+conn.sendGroupStatus image/video opsi hd:true atau hd:<sumber>
+pola sendHD dual upload, parent SD caption + context audience
+penuh pairedMediaType 3/1, child HD association 10/5
+pairedMediaType 4/2 isGroupStatus + audienceMetadata, meta
+is_group_status dua relay, upload berurutan hemat RAM.
+Render WA asli belum terverifikasi.
+
 Timbunan rz20 group status audience (versi tetap, GitHub saja):
 conn.sendGroupStatus(jid, {text|image|video|audio|sticker,
 caption, listName, listEmoji, backgroundColor}) pola plugin swgc:
