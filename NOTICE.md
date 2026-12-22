@@ -17,3 +17,6 @@ WAProto/index.js + index.d.ts dan pola pemetaan fitur `song` berasal dari [elain
 ## RexxHayanasi / elaina-baileys
 
 Sebagian proto dan fitur turunan dalam paket ini berasal dari [elaina-baileys](https://github.com/rexxzyid/elaina-baileys) oleh **RexxHayanasi**, berlisensi MIT. Copyright (c) 2026 rexxhayanasi. Kredit dan lisensi aslinya dipertahankan di `LICENSE`.
+
+- [zapo](https://github.com/vinikjkkj/zapo) oleh vinikjkkj (MIT):
+  referensi audit gap dan bentuk IQ email akun.

@@ -2,6 +2,13 @@
 
 ## 10.10.5-rz20 — 21 Des 2026
 
+Timbunan rz20 audit zapo-js v1.14.0 (versi tetap, GitHub saja):
+daftar eksplisit fitur zapo yang belum ada di kita di
+docs/WA-ZAPO-AUDIT.md + registry ZAPO_GAP_FEATURES; helper IQ
+email akun mobile-only dan classifyUnavailablePlaceholder
+(lib/Utils/wa-zapo.js), kredit vinikjkkj MIT di NOTICE.
+Server WA asli belum terverifikasi.
+
 Timbunan rz20 cek WABetaInfo 20-22 Des semua platform (versi tetap,
 GitHub saja): registry beta diperkaya platform/versi/sumber untuk
 loop short videos Android, email reminders Android+iOS, Zaps

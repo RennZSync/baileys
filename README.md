@@ -114,3 +114,4 @@ Maintained by [RennZSync](https://github.com/RennZSync). Based on [WhiskeySocket
 MIT. The package depends on `libsignal` (GPL-3.0) at runtime, so check what that means before redistributing.
 
 - [Fitur region luar/dalam Indo](docs/WA-REGION.md) — UPI, Pix, Meta Pay, Meta AI, username.
+- [Audit zapo-js](docs/WA-ZAPO-AUDIT.md) — gap fitur zapo vs kita.
