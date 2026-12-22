@@ -54,6 +54,7 @@ sock.ev.on('messages.upsert', async ({ messages }) => {
 - Auth state untuk MongoDB, MySQL, PostgreSQL, Redis, dan satu file
 - Helper: `findUserId`, `newsletterId`, `newsletterSubscribed`, `sendHD`, `captureEventStream`
 - Pemrosesan media dengan ffmpeg, sharp, dan audio-decode yang dimuat saat dibutuhkan
+- Metadata + kirim teks/media channel (`newsletterMetadata`, `sendNewsletterText`), status akun (`getAccountStatus`), location request, sound sticker, voice chat, callplay lewat relay UDP — contoh exec siap coba di [docs/WA-EXEC.md](docs/WA-EXEC.md)
 
 ## Contoh
 

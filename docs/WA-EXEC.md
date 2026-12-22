@@ -1,0 +1,94 @@
+# Contoh exec rz20
+
+Contoh siap coba di bot yang exec-nya memakai awalan `=>` dan menyediakan
+`conn` (socket) + `m` (pesan). Update library dari GitHub lalu restart bot
+dulu supaya export terbaru terbaca.
+
+## Channel / newsletter
+
+Metadata channel dari kode invite (queryId + decoder argo disamakan baileys
+ori, terbukti jalan di WA asli 2026-12-22):
+
+```js
+=> conn.newsletterMetadata('invite', '0029VbDQpf48KMqrmeOk7f3P')
+```
+
+Kirim teks ke channel (plaintext node, bukan `sendMessage` biasa):
+
+```js
+=> (async () => { return await conn.sendNewsletterText('120363432414660296@newsletter', 'tes channel sayang') })()
+```
+
+## Status akun
+
+Cek akun sehat / keban / kecap (decoder argo, terbukti `healthy` di WA asli):
+
+```js
+=> conn.getAccountStatus()
+```
+
+## Location request
+
+Minta lokasi ke lawan chat (terbukti bisa di WA asli):
+
+```js
+=> (async () => { const { sendLocationRequest } = await import('baileys'); return await sendLocationRequest(conn, m.chat) })()
+```
+
+## Sound sticker
+
+Reply video lalu exec ini: video jadi stiker animasi, audionya dari video
+yang sama (animasi maks 10 detik, audio maks 25 detik, hasil maks 1MB).
+Bentuk lain: `shape: '-fit'`, `'-rounded'`, `'-circle'`, `'-squircle'`.
+
+```js
+=> (async () => { const { sendSoundSticker } = await import('baileys'); const video = await m.quoted.download(); return await sendSoundSticker(conn, m.chat, { sticker: video, options: { shape: '-crop' } }) })()
+```
+
+## Share history grup
+
+Argumen ketiga adalah **array pesan**, bukan jumlah. Cara paling gampang
+pakai plugin di grup (maks 100 pesan):
+
+```text
+.sharehistory @orangnya 50
+```
+
+## Voice chat (swipe)
+
+Bot mulai voice chat di grup (target jangan bot sendiri), kamu join dari
+banner voice chat-nya. Status: fix `auth_token_id` relay token-only sudah
+masuk, tes WA asli setelah update+restart masih menunggu hasil.
+
+```js
+=> (async () => { const { createCallManager } = await import('baileys/voip'); const calls = conn._callManager ||= createCallManager(conn); return await calls.startVoiceChat([m.sender], { group: m.chat }) })()
+```
+
+Auto-join voice chat yang dimulai orang lain: jalanin exec ini sekali,
+mulai voice chat swipe di grup ada bot, lalu ping/ring bot dari dalam
+voice chat (wave awal tidak bisa di-accept, harus invite `joinable`):
+
+```js
+=> (async () => { const { createCallManager } = await import('baileys/voip'); const calls = conn._callManager ||= createCallManager(conn); if (!global.vcJoinOn) { global.vcJoinOn = 1; calls.on('voiceChatStarted', i => console.log('[vc] wave', i.groupJid)); calls.on('incoming', async i => { console.log('[vc] incoming', i.isVoiceChat, i.joinable); if (i.isVoiceChat && i.joinable) { const c = await i.accept(); console.log('[vc] joined', c.id) } }) } return 'vc auto-join ON sayang' })()
+```
+
+Kalau gagal, kirim log diagnostiknya:
+
+```js
+=> globalThis.__baileysVoipVoiceChatLog
+```
+
+## Callplay (audio di call)
+
+Relay token-only tanpa `auth_token` sekarang dial lewat UDP hybrid
+(datachannel ICE bind ditolak STUN 431), callplay 1:1 terbukti tersambung
+dan memutar audio di WA asli. Pacing anti-loading di tengah call sudah
+masuk; cek statistiknya pas lagu jalan:
+
+```js
+=> globalThis.__baileysVoipAudioStats
+```
+
+```js
+=> globalThis.__baileysVoipUdpStats
+```
