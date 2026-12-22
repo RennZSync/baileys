@@ -230,7 +230,7 @@ terverifikasi render/server WA asli.
 
 ## Temuan WA beta Des 2026 (timbunan rz20)
 
-`WA_BETA_FINDINGS_2026_12` + `getWaBetaFindings(category?)`: loop short videos beta 2.27.1.5 (22 Des, pengaturan klien), email reminders (21 Des), instant Zaps (20 Des), emoji keyboard beta 2.27.1.3 (19 Des), chat themes 2027 (17 Des), call screening (15 Des), calendar call (14 Des), original quality/channel insights/scheduled status/post-quantum/rich group description (11 Des), username key 6 (4 Des), AiRich 2.27.1.12 + XMSG 63/7. Mayoritas UI/server, belum ada field proto baru terkonfirmasi selain instant media + rich typename; status pantau, bukan builder karangan.
+`WA_BETA_FINDINGS_2026_12` + `getWaBetaFindings(category?)`: loop short videos Android beta 2.27.1.5 (22 Des, pengaturan klien), email reminders Android+iOS (21 Des, opsional default mati), instant Zaps Android 2.26.49.8 (20 Des, beberapa negara, 12 filter), redesigned chat bar iOS (18 Des, roundup 20 Des), emoji keyboard beta 2.27.1.3 (19 Des), chat themes 2027 (17 Des), call screening (15 Des), calendar call (14 Des), original quality/channel insights/scheduled status/post-quantum/rich group description (11 Des), username key 6 (4 Des), AiRich 2.27.1.12 + XMSG 63/7. Mayoritas UI/server, belum ada field proto baru terkonfirmasi selain instant media + rich typename; status pantau, bukan builder karangan.
 
 ## rz20 share history ke member baru grup
 

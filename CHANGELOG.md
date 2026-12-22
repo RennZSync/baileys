@@ -2,6 +2,12 @@
 
 ## 10.10.5-rz20 — 21 Des 2026
 
+Timbunan rz20 cek WABetaInfo 20-22 Des semua platform (versi tetap,
+GitHub saja): registry beta diperkaya platform/versi/sumber untuk
+loop short videos Android, email reminders Android+iOS, Zaps
+Android; redesigned chat bar iOS masuk registry. Tidak ada builder
+baru karena mayoritas UI/server tanpa field proto terkonfirmasi.
+
 Timbunan rz20 temuan WA beta 22 Des (versi tetap, GitHub saja):
 loop short videos beta Android 2.27.1.5 masuk registry
 WA_BETA_FINDINGS_2026_12 — pengaturan klien di chat settings,
