@@ -2,6 +2,14 @@
 
 ## 10.10.5-rz20 — 21 Des 2026
 
+Timbunan rz20 group status HD render fix (versi tetap, GitHub saja):
+parent SD image di-downscale 720 jpeg72 (sharp bila ada), buffer
+fresh copy parent/child, validasi directPath/mediaKey/fileSha256/
+fileEncSha256/fileLength, child HD association saja tanpa
+statusAudience/meta is_group_status biar tidak jadi status kedua
+corrupt. Tes WA asli 22 Des: status muncul tapi image unavailable.
+Render fix belum terverifikasi WA asli.
+
 Timbunan rz20 group status HD (versi tetap, GitHub saja):
 conn.sendGroupStatus image/video opsi hd:true atau hd:<sumber>
 pola sendHD dual upload, parent SD caption + context audience
