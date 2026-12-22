@@ -107,3 +107,10 @@ Text jadi extendedTextMessage font 7 + textArgb/backgroundArgb;
 VN opus (`ptt:true`), convert dulu bila sumbernya bukan opus.
 Kode: [lib/Utils/wa-group-status.js](../lib/Utils/wa-group-status.js),
 helper `makeGroupStatusContext`, `toArgbColor`, `GROUP_STATUS_COLORS`, `GROUP_STATUS_HD`, `GROUP_STATUS_HD_MODES`.
+
+## Button builder
+
+`new Button(conn).setTitle().setBody().setFooter().setMedia({ locationMessage }).addReply(text, id).addCopy(text, code).addUrl(text, url).send(jid)`.
+Media juga terima `{ image }`, `{ video }`, `{ document, mimetype, fileName }`
+atau media terupload `{ imageMessage }`/`{ videoMessage }`.
+Kode: [lib/Utils/button.js](../lib/Utils/button.js).

@@ -2,6 +2,12 @@
 
 ## 10.10.5-rz20 — 21 Des 2026
 
+Timbunan rz20 button builder (versi tetap, GitHub saja):
+class Button(conn) chain setTitle/setSubtitle/setBody/setFooter/
+setMedia(locationMessage|image|video|document)/addReply/addCopy/
+addUrl/addCall/addButton/send(jid) interactive native flow
+(lib/Utils/button.js). Render WA asli belum terverifikasi.
+
 Timbunan rz20 group status HD fallback (versi tetap, GitHub saja):
 tes WA asli ulang tetap image unavailable, jadi hd:true default
 hdMode fallback satu status SD valid tanpa paired/child biar tidak
