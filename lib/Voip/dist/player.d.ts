@@ -49,6 +49,7 @@ export declare class AudioPlayer extends EventEmitter {
     get state(): AudioPlayerState;
     /** Calls subscribed to this player that are connected and receiving audio. */
     get playable(): number;
+    stats: { framesSent: number; underruns: number; lateTicks: number; maxLagMs: number };
     /** Starts `resource`, replacing whatever was playing. */
     play<T>(resource: AudioResource<T>): void;
     pause(): boolean;

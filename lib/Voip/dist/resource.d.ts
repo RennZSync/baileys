@@ -33,6 +33,8 @@ export declare class AudioResource<T = unknown> {
     });
     /** True once every frame was read. */
     get ended(): boolean;
+    get bufferedFrames(): number;
+    get inputEnded(): boolean;
     /** True when at least one frame is ready. */
     get readable(): boolean;
     /** @internal The next frame, or undefined when none is buffered yet. */
