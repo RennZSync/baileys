@@ -2,6 +2,19 @@
 
 ## 10.10.5-rz20 — 21 Des 2026
 
+Timbunan rz20 fitur WA aman hemat RAM (versi tetap, GitHub saja):
+sticker pack send, requestMediaReupload, joinGroupViaLink
+joined/pending, broadcast list set/remove/send per penerima,
+newsletter media plaintext reusable + download stream, history
+sync streaming sink per item, incoming node filter opt-in,
+decoder MEX argo aman (JSON penuh, binary diagnostik), katalog
+AB props bounded 5000 (lib/Utils/wa-plus.js, docs/WA-PLUS.md).
+Streaming/bounded, tidak load semua ke memori. Sekalian fix
+closure sendMessage socket yang bikin region/shareHistory bisa
+error di bot asli. Render/server WA asli belum terverifikasi.
+Yang berisiko (PQ, native crypto, multi-session, coexistence,
+mobile-primary) sengaja tidak dikerjakan.
+
 Timbunan rz20 audit gap WA (versi tetap, GitHub saja): daftar
 fitur WA yang belum ada di kita di docs/WA-GAP.md + registry
 WA_GAP_FEATURES; helper IQ email akun mobile-only dan

@@ -1,0 +1,68 @@
+# Fitur WA tambahan (rz20)
+
+Semua hemat RAM: streaming/bounded, tidak load semua ke memori.
+Broadcast tidak menampung hasil kecuali `collectResults:true`,
+download newsletter ada versi stream, history sink per item,
+katalog AB props dibatasi 5000 entri, string MEX argo dibatasi.
+Render/server WA asli belum terverifikasi.
+
+Kode: [lib/Utils/wa-plus.js](../lib/Utils/wa-plus.js)
+
+## Sticker pack
+
+`conn.sendStickerPack(jid, { name, publisher, stickers, uploaded })`
+atau `packFile` (buffer/url zip) yang diupload dulu.
+Stickers maks 30. Helper: `makeStickerPackContent`.
+
+## Media reupload
+
+`conn.requestMediaReupload(message, { attempts })` untuk media
+404/410, delegasi `updateMediaMessage`. Helper:
+`classifyMediaRetryError`.
+
+## Join grup via link
+
+`conn.joinGroupViaLink(link)` → `{ status: 'joined'|'pending'|'invalid'|'already', jid?, code }`.
+Helper: `parseGroupInviteCode`, `classifyGroupJoinError`.
+
+## Broadcast list
+
+`conn.broadcastLists.set(name, recipients)`, `.get/.remove/.list`,
+`conn.sendBroadcastList(name|recipients, content, { delayMs })`.
+Kirim per penerima (aman, bukan stanza broadcast native),
+maks 256 penerima, hasil ringkasan saja secara bawaan.
+
+## Newsletter media plaintext
+
+`conn.uploadNewsletterMedia(jid, { image })` → media plaintext
+reusable `{ directPath, url, fileSha256, fileLength, message }`.
+`conn.downloadNewsletterMedia(media)` → Buffer (cek sha256),
+`conn.downloadNewsletterMediaStream(media)` → stream hemat RAM.
+
+## History sync sink
+
+`conn.onHistorySync(entry => ...)` streaming per chat/contact/
+message dari `messaging-history.set`, return `{ sink, off }`.
+`conn.createHistorySyncSink(handler)` untuk push manual.
+
+## Incoming node filter
+
+`conn.addIncomingNodeFilter({ ignoreTag: 'presence' })` atau
+function, return fungsi off. Opt-in, bawaan kosong = tidak ada
+yang dibuang. Hati-hati: node yang dibuang tidak sampai handler,
+termasuk balasan query bila cocok. Config awal:
+`incomingNodeFilter` di config socket.
+
+## MEX argo
+
+`conn.decodeMexArgo(content)` / `conn.parseMexResult(node, path)`:
+JSON didecode penuh; payload binary argo dikembalikan sebagai
+`{ format:'argo-binary', strings, previewHex, length }` —
+decoder argo penuh belum ada, ini diagnostik aman.
+
+## AB props
+
+`conn.setAbProps(entries|node)`, `conn.getAbProp(name, fallback)`,
+`conn.abProps.list()`, `conn.fetchAbProps()` (iq `w:abprops`
+eksperimental, belum terverifikasi server). Katalog 2151 entri
+bawaan belum ada; katalog ini diisi dari node/entri yang masuk.

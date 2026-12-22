@@ -115,3 +115,4 @@ MIT. The package depends on `libsignal` (GPL-3.0) at runtime, so check what that
 
 - [Fitur region luar/dalam Indo](docs/WA-REGION.md) — UPI, Pix, Meta Pay, Meta AI, username.
 - [Audit gap WA](docs/WA-GAP.md) — fitur WA yang belum / sebagian ada.
+- [Fitur WA tambahan](docs/WA-PLUS.md) — sticker pack, broadcast, history sink, hemat RAM.
