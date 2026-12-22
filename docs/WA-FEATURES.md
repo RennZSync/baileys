@@ -236,12 +236,17 @@ terverifikasi render/server WA asli.
 
 ```js
 await conn.shareHistoryMessage(m.chat, '@628123456789', messages)
-await conn.shareHistoryMessage(m.chat, memberJid, messages, { mode: 'bundle' })
+await conn.shareHistoryMessage(m.chat, memberJid, messages, { mode: 'notice' })
 ```
 
-Mode `notice` (default) mengirim `messageHistoryNotice` +
-`historyReceivers` + tag member. Mode `bundle` mengenkripsi
-`GroupHistory` proto dan mengirim `messageHistoryBundle`
-(eksperimental: mimetype/jalur upload + impor di klien member baru
-belum terverifikasi WA asli). Helper di
+Default mode `bundle`: `GroupHistory` proto dienkripsi HKDF
+`Group History`, diupload `/mms/group-history`, dikirim sebagai
+`messageHistoryBundle` (`application/protobuf`, stanza media
+`group_history`), lalu `messageHistoryNotice` sesudahnya
+(appdata `group_history`). Notice saja tidak membawa data.
+Receiver di-resolve ke participant grup (LID/PN ikut addressing
+grup), pesan divalidasi (chat sama, id hex, timestamp), maks 100
+pesan + bundle maks 2MB biar RAM dikit. Pesan yang dishare harus
+pesan lama sebelum member join. Impor di klien member baru belum
+terverifikasi WA asli. Helper di
 [../lib/Utils/group-history.js](../lib/Utils/group-history.js).

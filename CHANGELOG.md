@@ -2,6 +2,17 @@
 
 ## 10.10.5-rz20 — 21 Des 2026
 
+Timbunan rz20 fix share history bundle (versi tetap, GitHub
+saja): default shareHistoryMessage sekarang bundle dulu baru
+notice. GroupHistory proto dienkripsi HKDF Group History,
+upload /mms/group-history, messageHistoryBundle
+application/protobuf stanza media group_history, lalu
+messageHistoryNotice appdata group_history. Receiver di-resolve
+ke participant grup (LID/PN), pesan divalidasi chat/id
+hex/timestamp, maks 100 pesan + bundle 2MB hemat RAM. Notice
+saja tidak membawa data. Impor klien member baru belum
+terverifikasi WA asli.
+
 Timbunan rz20 fix sticker pack valid (versi tetap, GitHub saja):
 sendStickerPack bikin zip STORE asli dari sticker webp
 (buffer/url/quoted), nama file base64url sha256, tray_icon.webp
