@@ -92,3 +92,15 @@ masuk; cek statistiknya pas lagu jalan:
 ```js
 => globalThis.__baileysVoipUdpStats
 ```
+
+## MessageBuilder latex
+
+`MessageBuilder` sekarang class (extends AIRich), jadi bisa langsung
+`new MessageBuilder(conn)`. Latex di `addText` memakai sintaks `$$...$$`
+(gambar latex dibuatkan otomatis) atau `addLatex(expr, { image })` bila
+punya URL gambar sendiri. Key inline entity format asli `IE_0`, `IE_1`, dst.
+Render WA asli belum terverifikasi:
+
+```js
+=> (async () => { const { MessageBuilder } = await import('baileys'); const rich = new MessageBuilder(conn); rich.addText('Rumus: $$E = mc^2$$'); return await rich.send(m.chat) })()
+```

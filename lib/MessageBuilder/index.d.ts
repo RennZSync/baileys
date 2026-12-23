@@ -154,6 +154,7 @@ export declare class AIRich extends BaseBuilder {
   setBotMetadata(extra: Record<string, any>): this;
   clearFooterSections(): this;
   addText(text: string, options?: AIRichItemOptions & { hyperlink?: boolean; citation?: boolean; latex?: boolean }): this;
+  addLatex(expression: string, options?: AIRichItemOptions & { image?: string; width?: number; height?: number; fontHeight?: number; padding?: number }): this;
   addFOAText(text: string, options?: AIRichItemOptions): this;
   addCode(language: string, code: string, options?: AIRichItemOptions): this;
   addTable(table: string[][], options?: AIRichItemOptions & { hyperlink?: boolean; citation?: boolean; latex?: boolean }): this;
@@ -204,18 +205,18 @@ export declare class AIRich extends BaseBuilder {
   static generateVerificationMetadata(): any;
 }
 
-export declare const MessageBuilder: Readonly<{
-  VERSION: "4.7";
-  Button: typeof Button;
-  ButtonV2: typeof ButtonV2;
-  Carousel: typeof Carousel;
-  AIRich: typeof AIRich;
-  Toolkit: typeof Toolkit;
-  AIRichError: typeof AIRichError;
-  ItemNotFoundError: typeof ItemNotFoundError;
-  DuplicateIdError: typeof DuplicateIdError;
-  InvalidTargetError: typeof InvalidTargetError;
-  ContentValidationError: typeof ContentValidationError;
-}>;
+export declare class MessageBuilder extends AIRich {
+  static readonly VERSION: "4.7";
+  static readonly Button: typeof Button;
+  static readonly ButtonV2: typeof ButtonV2;
+  static readonly Carousel: typeof Carousel;
+  static readonly AIRich: typeof AIRich;
+  static readonly Toolkit: typeof Toolkit;
+  static readonly AIRichError: typeof AIRichError;
+  static readonly ItemNotFoundError: typeof ItemNotFoundError;
+  static readonly DuplicateIdError: typeof DuplicateIdError;
+  static readonly InvalidTargetError: typeof InvalidTargetError;
+  static readonly ContentValidationError: typeof ContentValidationError;
+}
 
 export declare const MB: typeof MessageBuilder;
