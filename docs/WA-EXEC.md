@@ -116,3 +116,25 @@ Render WA asli belum terverifikasi:
 ```js
 => (async () => { const { MessageBuilder } = await import('baileys'); const rich = new MessageBuilder(conn); rich.addText('Rumus: $$E = mc^2$$'); return await rich.send(m.chat) })()
 ```
+
+## Tombol klasik sendMessage
+
+Kunci klasik bot lama sekarang langsung jalan di `sendMessage`
+(buttons/sections/templateButtons), tidak lagi jadi teks polos:
+
+```js
+=> conn.sendMessage(m.chat, { text: 'Pilih menu sayang', footer: 'RennZSync', buttons: [{ buttonId: 'menu', buttonText: { displayText: 'Menu' }, type: 1 }] })
+```
+
+```js
+=> conn.sendMessage(m.chat, { title: 'Menu', text: 'Pilih satu', buttonText: 'Buka', sections: [{ title: 'Utama', rows: [{ title: 'Ping', rowId: 'ping' }] }] })
+```
+
+## Grup besar truncated
+
+`groupFetchAllParticipating` sekarang mengquery ulang grup besar yang
+balik `truncated` tanpa participant, batch maks 50rb peserta:
+
+```js
+=> (async () => Object.keys(await conn.groupFetchAllParticipating()).length)()
+```
