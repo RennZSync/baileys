@@ -93,6 +93,18 @@ masuk; cek statistiknya pas lagu jalan:
 => globalThis.__baileysVoipUdpStats
 ```
 
+## CTA copy aiFlow (pengganti sementara)
+
+Server WA lagi membatasi `cta_copy` native flow di private chat untuk WA
+reguler dan bisnis. Jalur opt-in `interactive.aiFlow` mengirim tombol salin
+sebagai AiRich `COPY_LINK` di paling bawah, footer jadi metadata. Jalur
+`interactive.nativeFlow` cta_copy tidak berubah. Render iOS belum
+terkonfirmasi, WA asli belum terverifikasi:
+
+```js
+=> conn.sendMessage(m.chat, { interactive: { body: 'Gunakan kode berikut', footer: 'RennZSync', aiFlow: { buttons: [{ name: 'cta_copy', display_text: 'Salin kode', copy_code: 'SAVE10' }] } } })
+```
+
 ## MessageBuilder latex
 
 `MessageBuilder` sekarang class (extends AIRich), jadi bisa langsung
