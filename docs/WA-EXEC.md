@@ -93,6 +93,19 @@ masuk; cek statistiknya pas lagu jalan:
 => globalThis.__baileysVoipUdpStats
 ```
 
+Audio lagu disesuaikan per sumber: codec call WA tetap PCM mono 16 kHz di
+dalam engine, jadi opus/aac/mp3 sumber tidak bisa diteruskan mentah.
+`bufferToPcmAudioSource` sekarang probe codec/sample rate/channel/bitrate
+dan level RMS lagu, downmix stereo, kompresor, gain adaptif ke target RMS
+-15 dB (lagu pelan diangkat, lagu keras diturunkan), limiter, lalu resample
+soxr ke 16 kHz (fallback swr, lalu chain lama). Voice note mono bitrate
+kecil pakai chain ringan speech. Cek penanda fix kepasang setelah
+`.updatebaileys` + restart:
+
+```js
+=> (async () => { const m = await import('baileys/voip-audio'); return [typeof m.probeCallAudio, m.buildCallAudioFilter({ channels: 2, bitrateKbps: 160 }, 2.3)] })()
+```
+
 ## CTA copy aiFlow (pengganti sementara)
 
 Server WA lagi membatasi `cta_copy` native flow di private chat untuk WA
