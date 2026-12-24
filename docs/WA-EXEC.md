@@ -72,6 +72,28 @@ voice chat (wave awal tidak bisa di-accept, harus invite `joinable`):
 => (async () => { const { createCallManager } = await import('baileys/voip'); const calls = conn._callManager ||= createCallManager(conn); if (!global.vcJoinOn) { global.vcJoinOn = 1; calls.on('voiceChatStarted', i => console.log('[vc] wave', i.groupJid)); calls.on('incoming', async i => { console.log('[vc] incoming', i.isVoiceChat, i.joinable); if (i.isVoiceChat && i.joinable) { const c = await i.accept(); console.log('[vc] joined', c.id) } }) } return 'vc auto-join ON sayang' })()
 ```
 
+Voice chat grup sudah jalan duluan (kamu yang mulai): bot join yang itu,
+tidak bikin banner kedua. Invite `joinable` yang sudah pending langsung
+di-accept, wave yang baru datang ditunggu invite-nya sebentar, sisanya
+fallback offer lightweight ke peserta. `startVoiceChat` sekarang juga
+otomatis join yang sudah aktif dulu sebelum bikin offer baru:
+
+```js
+=> (async () => { const { createCallManager } = await import('baileys/voip'); const calls = conn._callManager ||= createCallManager(conn); return calls.getVoiceChat(m.chat) })()
+```
+
+```js
+=> (async () => { const { createCallManager } = await import('baileys/voip'); const calls = conn._callManager ||= createCallManager(conn); const c = await calls.joinVoiceChat(m.chat, { waitMs: 5000 }); return c ? 'joined ' + c.id : 'belum ada invite joinable sayang, ping bot dari dalam voice chat' })()
+```
+
+Antrean lagu radiocall: `playAudioOnCall(call, source, onError, onEnd)`
+sekarang manggil `onEnd` sekali pas lagu selesai sendiri (stop manual
+tidak manggil), dan silence keepalive jalan lagi di antara lagu supaya
+voice chat tidak putus pas lagu berikutnya disiapkan. Plugin radiocall:
+request pas lagu jalan masuk antrean, `radiocall queue` lihat list,
+`radiocall skip` lompat, lagu berikutnya keprefetch selagi lagu sekarang
+jalan.
+
 Kalau gagal, kirim log diagnostiknya:
 
 ```js
