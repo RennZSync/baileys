@@ -219,3 +219,23 @@ protocolMessage CHAT_THEME_SETTING ke grup; belum terverifikasi WA asli:
 ```js
 => conn.setThemeGroup(m.chat, { reset: true })
 ```
+
+Nama warna ramah tanpa angka code juga bisa. Proto tidak punya field
+warna bubble/tulisan bebas atau mode gelap-terang: `bubble` nama/hex
+dipetakan ke preset native terdekat, `mode: 'gelap'` memakai varian
+`@Tonal` + background dark lebih gelap, `mode: 'terang'` varian
+`@Minimal` + background light lebih terang, `text: 'putih'/'hitam'`
+memilih varian kontrasnya. Tema live = animated wallpaper native
+(`aurora`, `gradient`, `iridescent`, `lava-lamp`):
+
+```js
+=> conn.setThemeGroup(m.chat, { bubble: 'biru', mode: 'gelap' })
+```
+
+```js
+=> conn.setThemeGroup(m.chat, { bubble: 'biru-langit', mode: 'terang' })
+```
+
+```js
+=> conn.setThemeGroup(m.chat, { bubble: 'biru', live: 'aurora' })
+```
