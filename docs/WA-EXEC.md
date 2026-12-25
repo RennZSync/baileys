@@ -330,6 +330,31 @@ Unpin pesan yang sama:
 => conn.newsletterUnpinMessages('120363432414660296@newsletter', 175)
 ```
 
+## Forward pesan channel ke chat
+
+Payload-nya terbukti render label Forwarded + View channel di WA asli
+2026-12-26: relay `extendedTextMessage` dengan
+`contextInfo.forwardedNewsletterMessageInfo` (`newsletterJid`,
+`serverMessageId`, `newsletterName`), `isForwarded: true`,
+`forwardingScore: 1`, `forwardOrigin: 0`. Helper-nya fetch pesan channel
+berdasarkan serverId, ambil teks/media-nya, nama channel dari metadata
+kalau bisa, lalu relay ke chat tujuan. Pesan hasil edit bisa ke-fetch
+tanpa isi, error-nya jelas; kasih `options.text`/`options.message` kalau
+begitu, atau naikkan `options.fetchCount` (default 50) kalau pesannya
+lebih lama. Builder murninya `makeNewsletterForwardContent` dari baileys.
+Teks terbukti; media (image/video/document/audio/sticker) bentuknya sama
+tapi belum terverifikasi render WA asli.
+
+Forward pesan channel serverId 286 ke chat ini:
+
+```js
+=> conn.forwardNewsletterMessage(
+ m.chat,
+ '120363432414660296@newsletter',
+ 286
+)
+```
+
 ## Scheduled message reveal (sisi menerima, belum terverifikasi WA asli)
 
 Pesan terjadwal orang lain datang sealed (`conditionalRevealMessage`),
