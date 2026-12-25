@@ -4,6 +4,14 @@ export declare function validateScheduleAt(scheduleAt: number | Date, now?: numb
 export declare function scheduleMessage(conn: any, jid: string, content: any, opts: { scheduleAt: number | Date; options?: any }): { id: string; jid: string; scheduleAt: number; delayMs: number };
 export declare function unscheduleMessage(id: string): boolean;
 export declare function listScheduledMessages(): { id: string; jid: string; scheduleAt: number }[];
+export declare const SCHEDULED_STATUS_MIN_MS: number;
+export declare const SCHEDULED_STATUS_MAX_MS: number;
+export declare const SCHEDULED_STATUS_MAX_JOBS: number;
+export declare const SCHEDULED_STATUS_LOCAL: string;
+export declare function validateStatusScheduleAt(scheduleAt: number | Date, now?: number): { scheduleAt: number; delayMs: number };
+export declare function scheduleStatus(conn: any, status: any, opts: { scheduleAt: number | Date; options?: any; onError?: (err: any, id: string) => void }): { id: string; scheduleAt: number; delayMs: number; mode: 'local' };
+export declare function unscheduleStatus(id: string): boolean;
+export declare function listScheduledStatuses(): { id: string; scheduleAt: number; mode: 'local' }[];
 export declare function normalizeUsernameKey(key: string): string;
 export declare function validateUsernameKey(key: string): { key: string; valid: boolean; numeric: boolean; reason: string | null };
 export declare function sendLocationRequest(conn: any, jid: string, opts?: { contextInfo?: any; options?: any }): Promise<any>;

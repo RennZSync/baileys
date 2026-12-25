@@ -229,3 +229,61 @@ memilih varian kontrasnya. Tema live = animated wallpaper native
 ```js
 => conn.setThemeGroup(m.chat, { bubble: 'biru', live: 'aurora' })
 ```
+
+## Username key, scheduled status lokal, Zaps, view once text
+
+Username key 6 karakter menolak huruf I, O, U (case-insensitive),
+sama seperti `isUsernamePin`. Scheduled status di bawah ini scheduler
+lokal bot (timer + `sendStatus`), bukan fitur server: bot harus online
+saat jadwal tiba, jendela 20 menit sampai 27 hari, maksimal 50 job.
+Render Zaps dan view once text belum terverifikasi di WA asli.
+
+```js
+=> (async () => {
+ const b = await import('baileys')
+ return {
+  valid: b.validateUsernameKey('AB12CD'),
+  tolakI: b.validateUsernameKey('AB12CI'),
+  tolakO: b.validateUsernameKey('ab12co'),
+  tolakU: b.validateUsernameKey('AB12CU')
+ }
+})()
+```
+
+```js
+=> conn.scheduleStatus(
+ { text: 'Halo dari RennZSync & Lynna Ai' },
+ { scheduleAt: Date.now() + 20 * 60 * 1000 }
+)
+```
+
+```js
+=> conn.listScheduledStatuses()
+```
+
+Tes Zaps (instant image), satu exec:
+
+```js
+=> (async () => {
+ const b = await import('baileys')
+ const media = await b.prepareWAMessageMedia(
+  { image: { url: 'https://picsum.photos/720/1280' } },
+  { upload: conn.waUploadToServer, logger: console }
+ )
+ return conn.sendMessage(m.chat, b.makeZapContent({
+  imageMessage: media.imageMessage,
+  caption: 'Tes Zaps RennZSync'
+ }))
+})()
+```
+
+Tes view once text, satu exec:
+
+```js
+=> (async () => {
+ const b = await import('baileys')
+ return conn.sendMessage(m.chat, b.makeViewOnceTextContent({
+  text: 'Tes view once text RennZSync'
+ }))
+})()
+```
