@@ -295,6 +295,14 @@ Pin/unpin butuh hak admin/owner channel dan serverId pesan channel
 diketahui, dikembalikan apa adanya. Followers diparse dari
 `followers.edges`, `{ raw: true }` untuk respons mentah.
 
+Tes WA asli 2026-12-26: followers channel sendiri ditolak server
+`Not Authorized` (403) dari companion bot, padahal variabel dan query id
+persis elaina-baileys 5549149. Jadi daftar followers kemungkinan hanya
+untuk admin/owner dari aplikasi resmi, atau companion dibatasi server;
+belum ada bypass dan tidak dikarang. Error argo sekarang diparse jelas
+`GraphQL server error: Not Authorized`, bukan non-JSON mentah. Pin/unpin
+format MEX yang sama, belum dites WA asli, bisa kena penolakan serupa.
+
 Tes followers dulu, satu exec:
 
 ```js
