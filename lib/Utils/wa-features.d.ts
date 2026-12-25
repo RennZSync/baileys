@@ -48,8 +48,6 @@ export function makeCallLogContent(input?: any): any;
 export function makeClientPairingProps(input?: any): any;
 export function describeCompanionRecoverySession(session?: any): any;
 export const PAIRING_BETA_FEATURES: Readonly<Record<string, string>>;
-export function makeAudioStickerContent(input: any): any;
-export function validateAudioStickerContent(content?: any): { valid: boolean; problems: string[] };
 export const WA_STICKER_EXIF_TAG: number;
 export function buildStickerExif(input: { packId: string; packName?: string; publisher?: string; emojis?: string | string[] }): Buffer;
 export function parseStickerExif(buffer: Buffer | Uint8Array): { packId: string | null; packName: string | null; publisher: string | null; emojis: string[] | null; raw: any } | null;

@@ -1,14 +1,11 @@
 export declare const isGif: (buf: any) => boolean;
 export declare const isWebp: (buf: any) => boolean;
 export declare const parseWebpInfo: (buf: Buffer) => { width: number; height: number; isAnimated: boolean };
-export declare const makeSoundStickerContent: (stickerUpload: any, audioUpload: any, info?: any) => any;
 export declare const STICKER_SHAPES: string[];
 export declare const normalizeStickerShape: (shape?: any, fallback?: string) => string;
 export declare const stickerShapeFilter: (shape?: any, options?: any) => string;
 export declare const mediaToWebpSticker: (media: any, options?: any) => Promise<Buffer>;
 export declare const videoToWebpSticker: (media: any, options?: any) => Promise<Buffer>;
-export declare const parseSoundSticker: (message: any) => any;
-export declare const sendSoundSticker: (conn: any, jid: string, input: any) => Promise<any>;
 export declare const makeStickerAction: (sticker?: any, options?: any) => any;
 export declare const makeStickerSyncMutations: (stickers: any[], options?: any) => any[];
 export declare const bulkFavoriteStickers: (conn: any, stickers: any[], options?: any) => Promise<any>;

@@ -17,7 +17,7 @@ Status jujur: ✅ ada, 🟡 sebagian/eksperimental, ❌ belum ada.
 | Katalog & bisnis | 🟡 | `lib/Socket/business.js` (product_catalog), `lib/Utils/business*.js`, business-graphql |
 | Payments | 🟡 | `lib/Features/payments.js`, `makePaymentInviteMessage`; bukan payment gateway penuh |
 | VoIP / panggilan | 🟡 | `lib/Voip/` + `lib/Features/voip-audio.js`; eksperimental, lihat lib/Voip/README.md; rz10: timeout/retry/cleanup ketahanan koneksi (opsi `engineTimeoutMs/setupTimeoutMs/ingestTimeoutMs/ackTimeoutMs/queryTimeoutMs` di `createCallManager`) |
-| Stiker (termasuk audio sticker) | ✅ | `lib/AudioSticker/`, konversi media di Utils |
+| Stiker | ✅ | konversi media di Utils (`wa-sticker`) |
 | Meta AI / AI hub | 🟡 | envelope botForwardedMessage + rich primitive; bukan akses resmi Meta AI |
 | Companion / multi-device | ✅ | pairing QR & pairing code, `lib/Utils/companion-reg-client-utils.js` |
 | Privacy (token, pengaturan) | 🟡 | privacy token di `lib/Socket/chats.js`, `lib/Utils/tc-token-utils.js` |

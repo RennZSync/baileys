@@ -35,16 +35,6 @@ Minta lokasi ke lawan chat (terbukti bisa di WA asli):
 => (async () => { const { sendLocationRequest } = await import('baileys'); return await sendLocationRequest(conn, m.chat) })()
 ```
 
-## Sound sticker
-
-Reply video lalu exec ini: video jadi stiker animasi, audionya dari video
-yang sama (animasi maks 10 detik, audio maks 25 detik, hasil maks 1MB).
-Bentuk lain: `shape: '-fit'`, `'-rounded'`, `'-circle'`, `'-squircle'`.
-
-```js
-=> (async () => { const { sendSoundSticker } = await import('baileys'); const video = await m.quoted.download(); return await sendSoundSticker(conn, m.chat, { sticker: video, options: { shape: '-crop' } }) })()
-```
-
 ## Share history grup
 
 Argumen ketiga adalah **array pesan**, bukan jumlah. Cara paling gampang

@@ -59,7 +59,7 @@ sock.ev.on('messages.upsert', async ({ messages }) => {
 - Group history for new members: `sock.shareHistoryMessage(groupJid, memberJid, messages)` ([lib/Utils/group-history.js](lib/Utils/group-history.js), experimental)
 - `sock.newsletterMarkViewed(jid, serverIds)`, rich `gzipData` decoding ([lib/MessageBuilder/extras.js](lib/MessageBuilder/extras.js))
 - Media processing with lazy-loaded ffmpeg, sharp and audio-decode
-- Channel metadata + send text/media (`newsletterMetadata`, `sendNewsletterText`), account health (`getAccountStatus`), location request, sound sticker, voice chat, callplay over UDP relay — try-ready exec examples in [docs/WA-EXEC.md](docs/WA-EXEC.md)
+- Channel metadata + send text/media (`newsletterMetadata`, `sendNewsletterText`), account health (`getAccountStatus`), location request, voice chat, callplay over UDP relay — try-ready exec examples in [docs/WA-EXEC.md](docs/WA-EXEC.md)
 
 ## Examples
 
