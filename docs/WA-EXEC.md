@@ -287,3 +287,46 @@ Tes view once text, satu exec:
  }))
 })()
 ```
+
+## Newsletter pin/unpin + followers (Derived, belum terverifikasi WA asli)
+
+Pin/unpin butuh hak admin/owner channel dan serverId pesan channel
+(dari `newsletterFetchMessages`). Bentuk respons sukses pin/unpin belum
+diketahui, dikembalikan apa adanya. Followers diparse dari
+`followers.edges`, `{ raw: true }` untuk respons mentah.
+
+Tes followers dulu, satu exec:
+
+```js
+=> conn.newsletterFollowers('120363432414660296@newsletter', { count: 20 })
+```
+
+Ambil serverId pesan terakhir channel:
+
+```js
+=> (async () => {
+ const msgs = await conn.newsletterFetchMessages('120363432414660296@newsletter', 5)
+ return msgs.map(m => m.serverId)
+})()
+```
+
+Pin pesan (ganti 175 dengan serverId dari exec di atas):
+
+```js
+=> conn.newsletterPinMessages('120363432414660296@newsletter', [175])
+```
+
+Unpin pesan yang sama:
+
+```js
+=> conn.newsletterUnpinMessages('120363432414660296@newsletter', 175)
+```
+
+## Scheduled message reveal (sisi menerima, belum terverifikasi WA asli)
+
+Pesan terjadwal orang lain datang sealed (`conditionalRevealMessage`),
+disimpan bounded (maks 100 entri / 8 MB / 30 hari), lalu saat notifikasi
+MEX `xwa2_notify_scheduled_message_reveal` membawa kuncinya, pesan
+didecrypt AES-256-GCM dan di-emit ulang `messages.upsert` type `notify`
+dengan key yang sama dan timestamp jadwal. Versi sealed yang pertama
+datang ditandai `msg.scheduledMessage.pending`.
