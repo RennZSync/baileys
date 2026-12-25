@@ -7011,10 +7011,12 @@ VIDEO = 2
 }
 interface IBusinessMessageForwardInfo {
 businessOwnerJid?: (string|null);
+originalMessageId?: (string|null);
 }
 class BusinessMessageForwardInfo implements IBusinessMessageForwardInfo {
 constructor(properties?: proto.ContextInfo.IBusinessMessageForwardInfo);
 public businessOwnerJid?: (string|null);
+public originalMessageId?: (string|null);
 public static create(properties?: proto.ContextInfo.IBusinessMessageForwardInfo): proto.ContextInfo.BusinessMessageForwardInfo;
 public static encode(message: proto.ContextInfo.IBusinessMessageForwardInfo, writer?: $protobuf.Writer): $protobuf.Writer;
 public static encodeDelimited(message: proto.ContextInfo.IBusinessMessageForwardInfo, writer?: $protobuf.Writer): $protobuf.Writer;
@@ -11149,6 +11151,7 @@ buttonsMessage?: (proto.Message.IButtonsMessage|null);
 buttonsResponseMessage?: (proto.Message.IButtonsResponseMessage|null);
 paymentInviteMessage?: (proto.Message.IPaymentInviteMessage|null);
 interactiveMessage?: (proto.Message.IInteractiveMessage|null);
+forwardedInteractiveA2UiMessage?: (proto.Message.IFutureProofMessage|null);
 reactionMessage?: (proto.Message.IReactionMessage|null);
 stickerSyncRmrMessage?: (proto.Message.IStickerSyncRMRMessage|null);
 interactiveResponseMessage?: (proto.Message.IInteractiveResponseMessage|null);
@@ -11276,6 +11279,7 @@ public buttonsMessage?: (proto.Message.IButtonsMessage|null);
 public buttonsResponseMessage?: (proto.Message.IButtonsResponseMessage|null);
 public paymentInviteMessage?: (proto.Message.IPaymentInviteMessage|null);
 public interactiveMessage?: (proto.Message.IInteractiveMessage|null);
+public forwardedInteractiveA2UiMessage?: (proto.Message.IFutureProofMessage|null);
 public reactionMessage?: (proto.Message.IReactionMessage|null);
 public stickerSyncRmrMessage?: (proto.Message.IStickerSyncRMRMessage|null);
 public interactiveResponseMessage?: (proto.Message.IInteractiveResponseMessage|null);
@@ -17089,7 +17093,9 @@ POLL_ADD_OPTION = 20,
 AV1_VIDEO_DUAL_UPLOAD = 21,
 STREAMED_HD_VIDEO_DUAL_UPLOAD = 22,
 ORIGINAL_VIDEO_DUAL_UPLOAD = 23,
-ORIGINAL_IMAGE_DUAL_UPLOAD = 24
+ORIGINAL_IMAGE_DUAL_UPLOAD = 24,
+STREAMED_HEVC_VIDEO_DUAL_UPLOAD = 25,
+AVIF_IMAGE_DUAL_UPLOAD = 26
 }
 }
 interface IMessageContextInfo {
@@ -28970,6 +28976,7 @@ toolCallInfo?: (proto.ITEEToolCallInfo[]|null);
 e2EMessage?: (Uint8Array|null);
 retrievalRank?: (number|null);
 senderDeviceId?: (number|null);
+senderPrimaryIk?: (Uint8Array|null);
 }
 class TEEMessage implements ITEEMessage {
 constructor(properties?: proto.ITEEMessage);
@@ -28992,6 +28999,7 @@ public toolCallInfo: proto.ITEEToolCallInfo[];
 public e2EMessage: Uint8Array;
 public retrievalRank: number;
 public senderDeviceId: number;
+public senderPrimaryIk: Uint8Array;
 public static create(properties?: proto.ITEEMessage): proto.TEEMessage;
 public static encode(message: proto.ITEEMessage, writer?: $protobuf.Writer): $protobuf.Writer;
 public static encodeDelimited(message: proto.ITEEMessage, writer?: $protobuf.Writer): $protobuf.Writer;
@@ -29348,6 +29356,7 @@ chatJid?: (string|null);
 threadKey?: (string|null);
 senderDeviceId?: (number|null);
 responses?: (proto.ITEEResponse[]|null);
+senderPrimaryIk?: (Uint8Array|null);
 }
 class TEEServerInitiatedSendRequest implements ITEEServerInitiatedSendRequest {
 constructor(properties?: proto.ITEEServerInitiatedSendRequest);
@@ -29356,6 +29365,7 @@ public chatJid: string;
 public threadKey: string;
 public senderDeviceId: number;
 public responses: proto.ITEEResponse[];
+public senderPrimaryIk: Uint8Array;
 public static create(properties?: proto.ITEEServerInitiatedSendRequest): proto.TEEServerInitiatedSendRequest;
 public static encode(message: proto.ITEEServerInitiatedSendRequest, writer?: $protobuf.Writer): $protobuf.Writer;
 public static encodeDelimited(message: proto.ITEEServerInitiatedSendRequest, writer?: $protobuf.Writer): $protobuf.Writer;

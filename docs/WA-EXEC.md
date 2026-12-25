@@ -173,3 +173,31 @@ balik `truncated` tanpa participant, batch maks 50rb peserta:
 ```js
 => (async () => Object.keys(await conn.groupFetchAllParticipating()).length)()
 ```
+
+## Proto 1060734867 / 1060740457
+
+WA Web fallback naik ke 1060740457. Association baru
+`STREAMED_HEVC_VIDEO_DUAL_UPLOAD=25` dan `AVIF_IMAGE_DUAL_UPLOAD=26`
+tersedia lewat helper mandiri `WA_ASSOCIATION_TYPES` (enum WAProto
+runtime ikut dipatch). `forwardedInteractiveA2UiMessage` (field 144)
+di-unwrap `normalizeMessageContent` seperti FutureProof lain.
+Field `BusinessMessageForwardInfo.originalMessageId=2` dan TEE
+`senderPrimaryIk` (TEEMessage=23, TEEServerInitiatedSendRequest=6)
+tersedia sebagai helper wire bounded di wa-gap; WAProto generated
+belum di-regen. Tipe TEE/attestation + WasaPairingOffer hanya
+registry. Semua belum terverifikasi WA asli:
+
+```js
+=> (async () => {
+ const b = await import('baileys')
+ return {
+  avif: b.WA_ASSOCIATION_TYPES.AVIF_IMAGE_DUAL_UPLOAD,
+  name: b.getWaAssociationTypeName(26),
+  audit: b.WA_PROTO_AUDIT.bundleRevision
+ }
+})()
+```
+
+```js
+=> conn.newsletterAdminInfo('120363432414660296@newsletter')
+```
