@@ -201,3 +201,21 @@ registry. Semua belum terverifikasi WA asli:
 ```js
 => conn.newsletterAdminInfo('120363432414660296@newsletter')
 ```
+
+## Tema grup + bubble for everyone
+
+Bubble chat berubah lewat `colorSchemeId` (preset native), bukan
+solidColor/customImage yang hanya wallpaper. `setThemeGroup` mengirim
+protocolMessage CHAT_THEME_SETTING ke grup; belum terverifikasi WA asli:
+
+```js
+=> conn.setThemeGroup(m.chat, { theme: 'royal-blue' })
+```
+
+```js
+=> conn.setThemeGroup(m.chat, { theme: 'pink-tonal', color: '#ff69b4' })
+```
+
+```js
+=> conn.setThemeGroup(m.chat, { reset: true })
+```
