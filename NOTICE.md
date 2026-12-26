@@ -7,6 +7,7 @@ All third-party notices are kept in this one file and in `LICENSE`. The MIT copy
 - `lib/Voip/`: port of `baileys-voip` by WhiskeySockets (MIT). The calling engine is `whatsapp-rust` compiled to WebAssembly, bundled unmodified.
 - `lib/Features/`, `lib/Utils/wa-account.js`, `lib/Utils/newsletter-status.js`, `lib/Utils/modern-messages.js`, `lib/Utils/username/`, `lib/Signal/username-mapping.js`: adapted from [elaina-baileys](https://github.com/rexxzyid/elaina-baileys) by RexxHayanasi (MIT).
 - `lib/MessageBuilder/` keeps its original author notice in its source file.
+- Rust/WASM core: `baileys-core` (MIT, WhiskeySockets, successor of `whatsapp-rust-bridge` by João Lucas, built on [whatsapp-rust](https://github.com/oxidezap/whatsapp-rust)) for binary node encoding of large stanzas, curve key/signature operations and app-state MACs. The large-node-only encode threshold with JS fallback follows the pattern in [elaina-baileys](https://github.com/rexxzyid/elaina-baileys) by RexxHayanasi (MIT).
 
 Original code written for this package (for example `lib/Features/voip-audio.js` and `lib/Utils/event-stream.js`) is under the same MIT terms.
 
