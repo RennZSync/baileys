@@ -37,6 +37,12 @@ export function sendReaction(sock: any, jid: string, reaction: any, options?: an
 export function sendPin(sock: any, jid: string, pin: any, options?: any): Promise<any>;
 export function sendAlbum(sock: any, jid: string, album: any, options?: any): Promise<any>;
 export function sendStatusText(sock: any, status: any, options?: any): Promise<any>;
+export function makeStatusContent(input: any): any;
+export function sendStatus(sock: any, status?: any, options?: any): Promise<any>;
+export function makeChannelStatusReshareContent(input: any): any;
+export function sendChannelStatusReshare(sock: any, input?: any, options?: any): Promise<any>;
+export const CHANNEL_STATUS_RESHARE_EXPERIMENTAL: string;
+export const GROUP_STATUS_PERMISSION_EXPERIMENTAL: string;
 export const GROUP_HISTORY_TOGGLE_MODES: Readonly<Record<string, number>>;
 export function makeGroupHistoryToggleAction(input?: any): any;
 export function makeGroupHistoryBundle(input: any): any;

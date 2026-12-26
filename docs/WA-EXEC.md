@@ -465,3 +465,53 @@ Kirim form yang sudah dipublish (ganti flowId dengan punya kamu):
  }))
 })()
 ```
+
+## Status media, channel status reshared, group status permission
+
+`conn.sendStatus` satu pintu ke `status@broadcast` (text/image/video/
+voice). `backgroundColor`/`font` diteruskan ke options argumen ketiga
+(jalur yang dibaca `generateWAMessageContent`), `audience`/
+`statusJidList` daftar JID penonton. Tanpa audience status bisa tidak
+kelihatan siapa-siapa, isi minimal JID sendiri/teman.
+
+Media status (gambar + caption):
+
+```js
+=> conn.sendStatus({
+ image: { url: 'https://picsum.photos/720/1280' },
+ caption: 'Media status test RennZSync',
+ audience: [m.sender]
+})
+```
+
+Status teks berwarna:
+
+```js
+=> conn.sendStatus({
+ text: 'Channel status test RennZSync',
+ backgroundColor: '#25d366',
+ font: 1,
+ audience: [m.sender]
+})
+```
+
+Channel status reshared (label Reshared dari attribution proto
+`NEWSLETTER_STATUS` + `CHANNEL_RESHARE`, isi tetap dikirim ulang,
+render WA asli belum terverifikasi). `serverMessageId` ganti serverId
+pesan channel-nya:
+
+```js
+=> conn.sendChannelStatusReshare({
+ newsletterJid: '120363432414660296@newsletter',
+ serverMessageId: 286,
+ text: 'Channel status test RennZSync',
+ backgroundColor: '#25d366',
+ font: 1,
+ audience: [m.sender]
+})
+```
+
+Group status permission (admin atur everyone/only admins share status
+grup, WABetaInfo Android beta 2.27.1.9) masih under development dan
+node setting-nya belum ketemu di proto/upstream, jadi belum ada
+fungsinya; tercatat di registry `group-status-permissions`.
