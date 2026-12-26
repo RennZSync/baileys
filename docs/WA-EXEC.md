@@ -472,23 +472,25 @@ Kirim form yang sudah dipublish (ganti flowId dengan punya kamu):
 voice). `backgroundColor`/`font` diteruskan ke options argumen ketiga
 (jalur yang dibaca `generateWAMessageContent`), `audience`/
 `statusJidList` daftar JID penonton. Audience dinormalisasi: bagian
-device dibuang, JID `@lid` diubah ke nomor PN bila mapping-nya ada
-(status didistribusikan per nomor), JID grup/channel dibuang, dan JID
-bot sendiri otomatis ikut supaya status kelihatan di HP bot. Enkripsi
-sender-key status memakai identitas PN bot (stanza status tidak bawa
-`addressing_mode`, penerima mengunci sender key ke participant PN).
-Tanpa audience status bisa tidak kelihatan siapa-siapa.
+device dibuang, nomor PN diubah ke JID `@lid` bila mapping-nya ada
+(distribusi status WA Web per LID, sama seperti upstream), JID
+grup/channel dibuang, dan JID bot sendiri otomatis ikut supaya status
+kelihatan di HP bot. Enkripsi sender-key status memakai identitas LID
+bot, node SKDM tidak bawa `mediatype`, dan device pengirim sendiri
+tidak ikut fanout. Tanpa audience status bisa tidak kelihatan
+siapa-siapa. Penonton juga harus menyimpan nomor bot di kontaknya
+(status hanya tampil untuk kontak mutual).
 
-Cek audience yang dipakai sebelum kirim:
+Cek penanda update + audience yang dipakai sebelum kirim:
 
 ```js
 => (async () => {
  const b = await import('baileys')
  return {
-  sender: m.sender,
+  normalizeStatusAudience: typeof b.normalizeStatusAudience,
   audience: await b.normalizeStatusAudience(
-   { ownJid: conn.user.id },
-   { audience: [m.sender] }
+   { ownJid: conn.user.id, ownLid: conn.user.lid },
+   { audience: ['6285287560052@s.whatsapp.net'] }
   )
  }
 })()
@@ -500,7 +502,7 @@ Media status (gambar + caption):
 => conn.sendStatus({
  image: { url: 'https://picsum.photos/720/1280' },
  caption: 'Media status test RennZSync',
- audience: [m.sender]
+ audience: ['6285287560052@s.whatsapp.net']
 })
 ```
 
