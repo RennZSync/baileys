@@ -470,7 +470,12 @@ Kirim form yang sudah dipublish (ganti flowId dengan punya kamu):
 
 Form yang definisinya ikut di dalam pesan, tanpa flowId dan tanpa publish
 Flow JSON (beda dari galaxy_message di atas). Diadaptasi dari upstream
-WhiskeySockets/Baileys PR #3433. Kirim lewat `interactive.form`:
+WhiskeySockets/Baileys PR #3433. Tiga bentuk form jangan ketuker:
+galaxy_message = tombol Flows, definisi form dipublish di Meta dan
+dirujuk flowId; interactive.form = API kirim di library ini; payload
+wire-nya nativeFlow name=form_message dengan messageParamsJson berisi
+a2ui_form (komponen ChoicePicker/InputFields). Jadi interactive.form
+dan a2ui_form itu satu fitur yang sama, bukan dua varian terpisah. Kirim lewat `interactive.form`:
 `{ button, steps }`, 1-3 step. Step `choice`: 1-100 opsi
 (`multiple` dan `allowCustomAnswer` opsional), step `text`: 1-5 field.
 ID pertanyaan/field tidak boleh `response` atau `__proto__` dan tidak
