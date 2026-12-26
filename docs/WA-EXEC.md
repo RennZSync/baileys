@@ -664,6 +664,55 @@ Kirim form choice + text:
 })
 ```
 
+Bentuk komponen a2ui_form langsung juga bisa, payload-nya sama persis
+dengan `interactive.form` di atas (`a2uiChoicePicker` bentuk
+`{ label, options: [{ id, title }] }` adalah step form; bentuk
+label/value lama tetap buat surface A2UI). Node biz `form_message`
+ditambah otomatis sama `relayMessage`, jadi jangan tambah
+`additionalNodes` biz manual, nanti dobel:
+
+```js
+=> await (async () => {
+  let lib = await import('baileys')
+  let nativeFlow = lib.a2uiFormNativeFlow([
+    lib.a2uiForm('form', ['step_satisfaction', 'step_improve', 'step_feedback']),
+    lib.a2uiChoicePicker('step_satisfaction', {
+      variant: 'mutuallyExclusive',
+      label: 'How satisfied are you with this experience?',
+      options: [
+        { id: 'very_dissatisfied', title: 'Very dissatisfied' },
+        { id: 'dissatisfied', title: 'Dissatisfied' },
+        { id: 'neutral', title: 'Neutral' },
+        { id: 'satisfied', title: 'Satisfied' },
+        { id: 'very_satisfied', title: 'Very satisfied' }
+      ]
+    }),
+    lib.a2uiChoicePicker('step_improve', {
+      variant: 'multipleSelection',
+      label: 'What should we improve?',
+      allowCustomAnswer: true,
+      options: [
+        { id: 'docs', title: 'Docs' },
+        { id: 'speed', title: 'Speed' },
+        { id: 'buttons', title: 'Buttons' },
+        { id: 'tests', title: 'Tests' }
+      ]
+    }),
+    lib.a2uiInputFields('step_feedback', {
+      label: 'Anything else?',
+      fields: [{ id: 'feedback', label: 'Your feedback', type: 'text', required: false }]
+    })
+  ], { button: 'Open form' })
+  let msg = lib.generateWAMessageFromContent(m.chat, {
+    interactiveMessage: {
+      body: { text: 'How was your experience? Tap below to open the form.' },
+      nativeFlowMessage: nativeFlow
+    }
+  }, { userJid: conn.user.id })
+  await conn.relayMessage(m.chat, msg.message, { messageId: msg.key.id })
+})()
+```
+
 Baca jawaban form yang masuk (reply pesan form-nya dulu, atau jalanin di
 handler): `answers.rating` array ID opsi terpilih (atau teks bebas kalau
 `allowCustomAnswer`), `answers.nama`/`answers.saran` teks field.

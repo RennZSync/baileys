@@ -84,6 +84,15 @@ export declare function a2uiTextField(id: string, label: A2UIDynamicString, opti
 export declare function a2uiCheckBox(id: string, label: A2UIDynamicString, options?: {
     value?: A2UIDynamicBoolean; checks?: A2UICheck[];
 } & Omit<A2UICommonOptions, 'id'>): A2UIComponent;
+export declare function a2uiChoicePicker(id: string, form: {
+    label: string; variant?: 'mutuallyExclusive' | 'multipleSelection';
+    options: Array<{ id: string; title: string }>; allowCustomAnswer?: boolean;
+    default?: string | string[]; button?: string;
+}): {
+    id: string; component: 'ChoicePicker'; variant: 'mutuallyExclusive' | 'multipleSelection';
+    label: string; options: Array<{ id: string; title: string }>;
+    allow_custom_answer: boolean; default_id?: string | string[]; button?: string;
+};
 export declare function a2uiChoicePicker(id: string, label: A2UIDynamicString | Array<{ label: A2UIDynamicString; value: string }>, options?: any, extra?: {
     value?: A2UIDynamicStringList; variant?: string; displayStyle?: string;
     filterable?: boolean; checks?: A2UICheck[]; label?: A2UIDynamicString;
