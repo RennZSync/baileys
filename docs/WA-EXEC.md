@@ -475,7 +475,16 @@ galaxy_message = tombol Flows, definisi form dipublish di Meta dan
 dirujuk flowId; interactive.form = API kirim di library ini; payload
 wire-nya nativeFlow name=form_message dengan messageParamsJson berisi
 a2ui_form (komponen ChoicePicker/InputFields). Jadi interactive.form
-dan a2ui_form itu satu fitur yang sama, bukan dua varian terpisah. Kirim lewat `interactive.form`:
+dan a2ui_form itu satu fitur yang sama, bukan dua varian terpisah.
+Bukti payload yang sama juga ada di contoh teruji zapo
+(jobasfernandes/zapo-interactive-examples, library vinikjkkj/zapo):
+a2ui_form version 2, ChoicePicker mutuallyExclusive/multipleSelection,
+jawaban interactiveResponseMessage per ID komponen. Catatan zapo:
+Android hanya menjalankan parser form bila node stanza menamai flow-nya
+(native_flow name=form_message), WA Web membaca tombol di proto; node
+biz library ini sudah menamai form_message tanpa v. Beda kecil contoh
+zapo: buttonParamsJson kosong dan tanpa messageVersion; bentuk di sini
+mengikuti upstream (display_text + messageVersion 1). Kirim lewat `interactive.form`:
 `{ button, steps }`, 1-3 step. Step `choice`: 1-100 opsi
 (`multiple` dan `allowCustomAnswer` opsional), step `text`: 1-5 field.
 ID pertanyaan/field tidak boleh `response` atau `__proto__` dan tidak
