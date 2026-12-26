@@ -363,3 +363,105 @@ MEX `xwa2_notify_scheduled_message_reveal` membawa kuncinya, pesan
 didecrypt AES-256-GCM dan di-emit ulang `messages.upsert` type `notify`
 dengan key yang sama dan timestamp jadwal. Versi sealed yang pertama
 datang ditandai `msg.scheduledMessage.pending`.
+
+## Galaxy message / WhatsApp Flows form (belum terverifikasi WA asli)
+
+Tombol `galaxy_message` membuka form WhatsApp Flows. Bentuk params-nya
+terbukti dari dokumentasi upstream/fork: `mode`, `flow_message_version`,
+`flow_token`, `flow_id`/`flow_name`, `flow_cta`, `flow_action`
+(`navigate`/`data_exchange`), `flow_action_payload` (`screen` + `data`),
+`flow_metadata`. Form-nya sendiri TIDAK bisa didefinisikan inline di
+payload: definisi form (Flow JSON) harus dibuat dan dipublish dulu di
+WhatsApp Business Manager / Flows API, lalu dirujuk pakai `flowId`.
+`buildGalaxyFlowJson` membuat Flow JSON siap upload ke sana (semua type
+komponen: TextHeading/TextSubheading/TextBody/TextCaption/RichText,
+TextInput, TextArea, Dropdown, RadioButtonsGroup, CheckboxGroup,
+ChipsSelector, DatePicker, CalendarPicker, OptIn, multi-screen,
+navigate antar screen, Footer Submit `complete` di screen terakhir).
+Kirimnya pakai `makeGalaxyFormContent` atau tombol typed
+`{ type: 'galaxy_message', flowId, screen }` di interactive nativeFlow.
+Jawaban submit datang sebagai `interactiveResponseMessage`, parse pakai
+`parseGalaxyFormResponse`. Render form dari nomor bot companion belum
+terverifikasi WA asli; akun bisnis resmi yang paling mungkin diterima.
+
+Flow JSON survei persis contoh (radio, lalu checkbox + teks, Submit):
+
+```js
+=> (async () => {
+ const b = await import('baileys')
+ return b.buildGalaxyFlowJson({
+  title: 'Survei',
+  screens: [
+   {
+    id: 'RATING',
+    title: 'Survei',
+    fields: [
+     {
+      type: 'RadioButtonsGroup',
+      name: 'rating',
+      label: 'How do you like Baileys?',
+      required: true,
+      options: ['Great', 'Good', 'Not so good']
+     }
+    ]
+   },
+   {
+    id: 'IMPROVE',
+    title: 'Survei',
+    fields: [
+     {
+      type: 'CheckboxGroup',
+      name: 'improve',
+      label: 'What should we improve?',
+      options: ['Docs', 'Speed', 'Buttons']
+     },
+     { type: 'TextInput', name: 'other', label: 'Tests' }
+    ]
+   }
+  ]
+ })
+})()
+```
+
+Type lain dalam satu screen (dropdown, tanggal, opt-in, teks panjang):
+
+```js
+=> (async () => {
+ const b = await import('baileys')
+ return b.buildGalaxyFlowJson({
+  title: 'Form',
+  screens: [
+   {
+    id: 'FORM',
+    title: 'Form',
+    fields: [
+     {
+      type: 'Dropdown',
+      name: 'paket',
+      label: 'Pilih paket',
+      options: ['Basic', 'Pro']
+     },
+     { type: 'DatePicker', name: 'tanggal', label: 'Tanggal' },
+     { type: 'TextArea', name: 'catatan', label: 'Catatan' },
+     { type: 'OptIn', name: 'setuju', label: 'Saya setuju' }
+    ]
+   }
+  ]
+ })
+})()
+```
+
+Kirim form yang sudah dipublish (ganti flowId dengan punya kamu):
+
+```js
+=> (async () => {
+ const b = await import('baileys')
+ return conn.sendMessage(m.chat, b.makeGalaxyFormContent({
+  body: 'Survei RennZSync',
+  cta: 'Open form',
+  flowId: 'FLOW_ID_KAMU',
+  screen: 'RATING',
+  flowToken: 'survei-1'
+ }))
+})()
+```
