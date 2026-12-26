@@ -8,6 +8,8 @@ export * from './MessageBuilder/metaai.js';
 export * from './MessageBuilder/apk-typenames.js';
 export * from './Utils/wa-features.js';
 export * from './Features/galaxy-form.js';
+export * from './Features/interactive.js';
+export * from './Utils/addon-crypto.js';
 export * from './Utils/album-motion.js';
 export * from './Utils/a2ui.js';
 export * from './Utils/wa-helpers-rz19.js';

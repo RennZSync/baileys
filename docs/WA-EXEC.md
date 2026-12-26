@@ -4,6 +4,139 @@ Contoh siap coba di bot yang exec-nya memakai awalan `=>` dan menyediakan
 `conn` (socket) + `m` (pesan). Update library dari GitHub lalu restart bot
 dulu supaya export terbaru terbaca.
 
+## Poll vote, RSVP event, katalog, carousel, mode grup (batch zapo)
+
+Poll vote: bot bikin poll dulu, terus vote poll-nya sendiri. Nama opsi
+persis seperti di poll, di-hash SHA256 di library. `messageSecret` diambil
+dari pesan poll yang kekirim, `authorJid` penulis poll-nya. Buat poll
+orang lain, secret-nya harus dari `messageContextInfo.messageSecret`
+pesan poll aslinya (mis. dari store), bukan dikarang.
+
+```js
+=> (async () => {
+ const poll = await conn.sendMessage(m.chat, {
+  poll: { name: 'Makan apa?', values: ['Nasi', 'Mie'], selectableCount: 1 }
+ })
+ return await conn.sendPollVote(m.chat, {
+  poll: {
+   id: poll.key.id,
+   fromMe: true,
+   authorJid: conn.user.id,
+   messageSecret: poll.message.messageContextInfo.messageSecret
+  },
+  selectedOptionNames: ['Nasi']
+ })
+})()
+```
+
+Poll yang boleh nambah opsi / voter disembunyikan otomatis jadi
+`pollCreationMessageV6`:
+
+```js
+=> conn.sendMessage(m.chat, {
+ poll: {
+  name: 'Usul menu?',
+  values: ['Nasi', 'Mie'],
+  selectableCount: 1,
+  allowAddOption: true,
+  hideParticipantName: true
+ }
+})
+```
+
+RSVP event (`going` / `not_going` / `maybe`, `extraGuestCount` opsional).
+Sama kayak poll vote: secret + author dari event aslinya.
+
+```js
+=> (async () => {
+ const ev = await conn.sendMessage(m.chat, {
+  event: {
+   name: 'Mabar',
+   startDate: new Date(Date.now() + 3600000),
+   extraGuestsAllowed: true
+  }
+ })
+ return await conn.sendEventResponse(m.chat, {
+  event: {
+   id: ev.key.id,
+   fromMe: true,
+   authorJid: conn.user.id,
+   messageSecret: ev.message.messageContextInfo.messageSecret
+  },
+  response: 'going',
+  extraGuestCount: 1
+ })
+})()
+```
+
+Katalog bisnis (nomor bisnis digit saja, bukan LID; ganti nomornya):
+
+```js
+=> conn.sendCatalogMessage(m.chat, {
+ businessPhoneNumber: '6281234567890',
+ body: 'Lihat katalog kami',
+ footer: 'RennZSync'
+})
+```
+
+Carousel: tiap kartu wajib header gambar/video. Kartu katalog pasangkan
+`cta_url` + `cta_catalog`, jangan `cta_catalog` sendirian (HP bisa
+drop kartunya):
+
+```js
+=> conn.sendMessage(m.chat, {
+ interactive: {
+  body: 'Produk pilihan',
+  carousel: {
+   cards: [
+    {
+     header: { title: 'Produk 1', image: { url: 'https://placehold.co/600x400/png' } },
+     body: 'Deskripsi produk 1',
+     buttons: [
+      { type: 'cta_url', text: 'Detail', url: 'https://renzsync.my.id' },
+      { type: 'cta_catalog', businessPhoneNumber: '6281234567890' }
+     ]
+    },
+    {
+     header: { title: 'Produk 2', image: { url: 'https://placehold.co/600x400/png' } },
+     body: 'Deskripsi produk 2',
+     buttons: [
+      { type: 'cta_url', text: 'Detail', url: 'https://renzsync.my.id' },
+      { type: 'cta_catalog', businessPhoneNumber: '6281234567890', catalogProductId: 'ID_PRODUK' }
+     ]
+    }
+   ]
+  }
+ }
+})
+```
+
+Tombol link yang buka di webview dalam WhatsApp (HP; Web tetap tab baru):
+
+```js
+=> conn.sendMessage(m.chat, {
+ interactive: {
+  body: 'Buka di dalam WhatsApp',
+  nativeFlow: {
+   buttons: [
+    { type: 'cta_url', text: 'Buka', url: 'https://renzsync.my.id', webviewInteraction: true }
+   ]
+  }
+ }
+})
+```
+
+Mode grup: siapa yang boleh kirim link invite / share history ke member
+baru (bot harus admin):
+
+```js
+=> conn.setMemberLinkMode(m.chat, 'all_member_link')
+```
+
+```js
+=> conn.setMemberShareGroupHistoryMode(m.chat, 'all_member_share')
+```
+
 ## Channel / newsletter
 
 Metadata channel dari kode invite (queryId + decoder argo disamakan baileys

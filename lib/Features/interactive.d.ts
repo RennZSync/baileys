@@ -1,0 +1,11 @@
+export declare function buildInteractiveMessage(options: any, prepareMedia: any, logger?: any): Promise<any>;
+export declare function buildTypedNativeFlowButton(button: any): { name: string; buttonParamsJson: string };
+export declare function catalogPhoneDigits(value: any): string;
+export declare function makeCtaCatalogButton(options?: any): { name: string; buttonParamsJson: string };
+export declare function makeCatalogMessageContent(options?: any): any;
+export declare function getBizNodeForMessage(message: any, options?: any): any;
+export declare function getInteractiveResponse(message: any): any;
+export declare function getNativeFlowName(content: any): string | undefined;
+export declare function getNativeFlowEnvelope(content: any, options?: any): any;
+export declare function getNativeFlowNode(envelope: any): any;
+export declare function isBusinessPlatform(platform: any): boolean;
