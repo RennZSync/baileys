@@ -18,6 +18,11 @@ WAProto/index.js + index.d.ts dan pola pemetaan fitur `song` berasal dari [elain
 
 Sebagian proto dan fitur turunan dalam paket ini berasal dari [elaina-baileys](https://github.com/rexxzyid/elaina-baileys) oleh **RexxHayanasi**, berlisensi MIT. Copyright (c) 2026 rexxhayanasi. Kredit dan lisensi aslinya dipertahankan di `LICENSE`.
 
-- [zapo](https://github.com/vinikjkkj/zapo) oleh vinikjkkj (MIT):
-  referensi audit gap WA, bentuk IQ email akun, pola stanza
-  dan proto gabungan.
+- [zapo](https://github.com/vinikjkkj/zapo) oleh vinikjkkj (MIT,
+  Copyright (c) 2026 vinikjkkj): referensi audit gap WA, bentuk IQ
+  email akun, pola stanza dan proto gabungan, serta bukti node biz
+  native_flow bernama flow untuk form_message di Android.
+- `lib/Features/form-message.js`: diadaptasi dari WhiskeySockets/Baileys
+  PR #3433 (MIT); payload a2ui_form yang sama terbukti di contoh
+  komunitas [zapo-interactive-examples](https://github.com/jobasfernandes/zapo-interactive-examples)
+  oleh jobasfernandes (Unlicense).
