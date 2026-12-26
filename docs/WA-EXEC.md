@@ -466,6 +466,101 @@ Kirim form yang sudah dipublish (ganti flowId dengan punya kamu):
 })()
 ```
 
+## Form message form_message (belum terverifikasi WA asli)
+
+Form yang definisinya ikut di dalam pesan, tanpa flowId dan tanpa publish
+Flow JSON (beda dari galaxy_message di atas). Diadaptasi dari upstream
+WhiskeySockets/Baileys PR #3433. Kirim lewat `interactive.form`:
+`{ button, steps }`, 1-3 step. Step `choice`: 1-100 opsi
+(`multiple` dan `allowCustomAnswer` opsional), step `text`: 1-5 field.
+ID pertanyaan/field tidak boleh `response` atau `__proto__` dan tidak
+boleh dobel; form invalid ditolak Boom 400 sebelum kekirim. Node biz
+otomatis `native_flow name=form_message` tanpa `v`. Jawaban datang
+sebagai `interactiveResponseMessage` native_flow, baca pakai
+`getInteractiveResponse(msg).answers` per ID pertanyaan/field (yang
+kosong tidak ada; `multiple` berupa array). Render dari nomor bot
+companion belum terverifikasi WA asli.
+
+Kirim form choice + text:
+
+```js
+=> conn.sendMessage(m.chat, {
+ interactive: {
+  body: 'Survei singkat RennZSync',
+  footer: 'RennZSync',
+  form: {
+   button: 'Isi form',
+   steps: [
+    {
+     type: 'choice',
+     id: 'rating',
+     label: 'Gimana baileys-nya?',
+     multiple: true,
+     allowCustomAnswer: true,
+     options: [
+      { id: 'bagus', title: 'Bagus' },
+      { id: 'biasa', title: 'Biasa aja' },
+      { id: 'kurang', title: 'Kurang' }
+     ]
+    },
+    {
+     type: 'text',
+     label: 'Tentang kamu',
+     fields: [
+      { id: 'nama', label: 'Nama', required: true },
+      { id: 'saran', label: 'Saran fitur' }
+     ]
+    }
+   ]
+  }
+ }
+})
+```
+
+Baca jawaban form yang masuk (reply pesan form-nya dulu, atau jalanin di
+handler): `answers.rating` array ID opsi terpilih (atau teks bebas kalau
+`allowCustomAnswer`), `answers.nama`/`answers.saran` teks field.
+
+```js
+=> (async () => {
+ const b = await import('baileys')
+ return b.getInteractiveResponse(m.quoted ? { message: m.quoted } : m)?.answers
+})()
+```
+
+## Poll: tambah opsi + keep in chat (belum terverifikasi WA asli)
+
+Tambah opsi ke poll yang sudah ada (poll harus dibuat dengan
+`canAddOption: true`). `pollCreationMessageKey` adalah key pesan poll
+aslinya; exec ini memakai key pesan yang di-reply:
+
+```js
+=> conn.sendMessage(m.chat, {
+ pollAddOption: {
+  pollCreationMessageKey: m.quoted.key,
+  option: 'Opsi baru'
+ }
+})
+```
+
+Keep/unkeep pesan di chat disappearing (reply pesan targetnya):
+
+```js
+=> (async () => {
+ const b = await import('baileys')
+ return b.sendKeepInChat(conn, m.chat, { key: m.quoted.key, keep: true })
+})()
+```
+
+Unkeep-nya sama, `keep: false`:
+
+```js
+=> (async () => {
+ const b = await import('baileys')
+ return b.sendKeepInChat(conn, m.chat, { key: m.quoted.key, keep: false })
+})()
+```
+
 ## Status media, channel status reshared, group status permission
 
 `conn.sendStatus` satu pintu ke `status@broadcast` (text/image/video/
