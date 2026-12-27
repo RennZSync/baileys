@@ -15,4 +15,7 @@ export interface WaMexArgoResponse {
     readonly errors: readonly WaMexArgoError[];
 }
 
-export declare function decodeMexArgoResponse(bytes: Uint8Array, wire: WaArgoWire): WaMexArgoResponse;
+export interface WaMexArgoDecodeOptions {
+    readonly maxDepth?: number;
+}
+export declare function decodeMexArgoResponse(bytes: Uint8Array, wire: WaArgoWire, options?: WaMexArgoDecodeOptions): WaMexArgoResponse;
