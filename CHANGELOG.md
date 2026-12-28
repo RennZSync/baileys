@@ -2,6 +2,58 @@
 
 ## 10.10.5-rz20 — 21 Des 2026
 
+Timbunan rz20 ulik 27-28 Des (versi tetap, GitHub saja):
+WA Web fallback naik 1060740457 ke 1060877666
+(elaina 68bac75 RexxHayanasi). Helper tombol native
+flow Android: nativeFlowButton + 23 helper
+(ctaReminderButton s.d.
+ctwaLightweightConversationFeedbackButton) mapping
+camelCase ke snake_case, fallback tipe di
+buildNativeFlowButton/buildTypedNativeFlowButton, dan
+MessageBuilder.Button.addButton terima objek tombol
+(elaina 8c8aad5 RexxHayanasi, kredit NOTICE.md).
+username key terima 4 digit lama atau 6 karakter
+^([0-9]{4}|[A-HJ-NP-TV-Z0-9]{6})$ (I/O/U tetap ditolak,
+input lowercase dinormalisasi uppercase sebelum kirim),
+USERNAME_KEY_LENGTHS/PATTERN + split/parseUsernameHandle
+(zapo 2ec1f0e), validateUsernameKey wa-beta ikut terima
+4 digit. 23 native flow names Android APK 2.27.2.2
+(elaina de0e90c: cta_reminder, cta_app_link,
+cta_pix_code_copy, review_and_pay_v2, send_payment,
+landline_call, video_call, voice_call, view_product,
+appointment, agent_api_key, psi_nux_opt_in,
+psi_tos_opt_in, psi_opt_outs, request_contact_info, otp,
+payment_key_info, wa_payment_fbpin_reset,
+payments_care_csat, wa_payment_learn_more,
+offsite_card_pay, location_request_message,
+ctwa_lightweight_conversation_feedback) masuk
+NATIVE_FLOW_NAMES, BUTTON_NAME_TO_FLOW, dan
+KNOWN_FLOW_NAMES interactive. Helper sticker reaction
+buildStickerReaction/sendStickerReaction
+(lib/Utils/sticker-reaction.js, pola eagle-baileys MIT):
+stickerMessage terupload + messageAssociation
+STICKER_ANNOTATION (11, terkonfirmasi WAProto),
+stickerMessage masuk protoKeys generateWAMessageContent.
+Mock/syntax lolos, render WA asli belum terverifikasi.
+Tema chat 2027/Harry Potter dikoreksi ke preset asli:
+bukan colorSchemeId tebakan (NewYear-2027/HarryPotter-*
+dihapus), tapi stock wallpaper ID dari elaina
+src/chat/theme.js: wallpaper_happy_new_year_2027_001,
+wallpaper_midnight_2027_001, wallpaper_lion_HP_001
+(gryffindor), wallpaper_badger_HP_001 (hufflepuff),
+wallpaper_bird_HP_001 (ravenclaw), wallpaper_snake_HP_001
+(slytherin). buildChatThemeSetting({theme:'gryffindor'})
+sekarang menghasilkan stockImage, bukan colorSchemeId.
+Beta Android 2.26.49.9/iOS 26.48.10.72 per WABetaInfo,
+render WA asli belum terverifikasi.
+
+Tidak diambil: PQ rollout WA beta (tunggu upstream),
+group status permissions (proto/stanza belum terbukti),
+festive (UI klien), voip accept-ended/retry session
+rebuild/newsletter plaintext zapo (berisiko/besar,
+belum diport); getContextInfo skip sender-key zapo
+sudah ada lewat getContentType.
+
 Timbunan rz20 audit debug (versi tetap, GitHub saja):
 USERNAME_KEY_LENGTH diekspor dobel dari wa-beta dan
 username/index, re-export ambigu bikin nama itu hilang dari
