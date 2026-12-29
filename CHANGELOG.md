@@ -2,6 +2,15 @@
 
 ## 10.10.5-rz20 — 21 Des 2026
 
+Timbunan rz20 ikut elaina 4395fe1 (versi tetap, GitHub saja):
+envelope biz native flow compat mixed v9 (form_message tetap
+nama sendiri tanpa v), sendMessage terima builder aiRich/genAI,
+content botForwardedMessage/richResponseMessage/aiRich/genAI
+langsung, fallback client revision 1061047659. Kredit
+RexxHayanasi/elaina-baileys MIT di NOTICE. spoofAndroid dan
+registrasi mobile primary/attestation tidak diambil. Mock
+lolos, render WA asli belum terverifikasi.
+
 Edit message terdeteksi: protocolMessage MESSAGE_EDIT dan
 secretEncryptedMessage (MESSAGE_EDIT/EVENT_EDIT/POLL_EDIT/
 POLL_ADD_OPTION) di-decrypt pakai messageSecret pesan asli,
