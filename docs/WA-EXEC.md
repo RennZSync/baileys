@@ -828,3 +828,11 @@ Group status permission (admin atur everyone/only admins share status
 grup, WABetaInfo Android beta 2.27.1.9) masih under development dan
 node setting-nya belum ketemu di proto/upstream, jadi belum ada
 fungsinya; tercatat di registry `group-status-permissions`.
+
+## Edit message
+
+```js
+conn.ev.on('messages.upsert', ({ messages }) => {
+  for (const m of messages) if (m.__edited) console.log('edit', m.key.id, m.message)
+})
+```

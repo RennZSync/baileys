@@ -2,6 +2,12 @@
 
 ## 10.10.5-rz20 — 21 Des 2026
 
+Edit message terdeteksi: protocolMessage MESSAGE_EDIT dan
+secretEncryptedMessage (MESSAGE_EDIT/EVENT_EDIT/POLL_EDIT/
+POLL_ADD_OPTION) di-decrypt pakai messageSecret pesan asli,
+unwrap jadi pesan normal key asli, flag __edited, emit
+messages.update + messages.upsert notify, dedup ID+hash
+revisi bounded 1000 (lib/Utils/message-edit.js).
 Timbunan rz20 ulik 27-28 Des (versi tetap, GitHub saja):
 WA Web fallback naik 1060740457 ke 1060877666
 (elaina 68bac75 RexxHayanasi). Helper tombol native
