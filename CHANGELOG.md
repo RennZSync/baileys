@@ -2,6 +2,52 @@
 
 ## 10.10.5-rz20 — 21 Des 2026
 
+Timbunan rz20 MEX/Argo + keamanan ikut elaina 1.5.0
+(versi tetap, GitHub saja): decoder Argo dibatasi varint
+8 byte + overflow, user flags maks 16, take() safe-integer;
+handshake Noise verifikasi static key leaf, frame decode
+serial, WABinary inflate/depth bounded, skema Argo admin
+capabilities newsletter, parser notifikasi MEX argo/JSON
+sudah ada di head dan dipertahankan. Kredit
+RexxHayanasi/elaina-baileys MIT di NOTICE. spoofAndroid
+dan registrasi mobile primary/attestation tidak diambil.
+Mock lolos, server WA asli belum terverifikasi ulang.
+
+Timbunan rz20 VoIP + Signal ikut elaina 1.5.0 (versi
+tetap, GitHub saja): sender-key-memory hanya menandai
+SKDM yang benar-benar terkirim + trim 2048, wiring di
+messages-send, migratedSessionCache bounded 1000,
+deleteSession resolve LID, curve generate/sign native
+Rust WASM fallback JS + getPublicFromPrivateKey,
+voiceChat lightweight + silence vc_init + silenceReason
++ limit grup opt-in autoVoiceChat. Kredit
+RexxHayanasi/elaina-baileys MIT di NOTICE. spoofAndroid
+dan registrasi mobile primary/attestation tidak diambil.
+Mock lolos, WA asli belum terverifikasi ulang.
+
+Timbunan rz20 media/pesan + tema ikut elaina 1.5.0
+(versi tetap, GitHub saja): chat-theme stock/animated/
+custom wallpaper upload bounded 16 MiB, setThemeGroup
+upload/relay multi-pesan, readViewOnce/viewOnceInfo,
+voiceRecognition opt-in bounded, audio sticker reuse
+tanpa re-upload + sendStAudioMessage, richLink, poll
+foto, upload host WA/custom saja + redirect disanitasi,
+newsletter media path, helper native flow snake_case.
+Kredit RexxHayanasi/elaina-baileys MIT di NOTICE.
+spoofAndroid dan registrasi mobile primary/attestation
+tidak diambil. Mock lolos, render WA asli belum
+terverifikasi.
+
+Timbunan rz20 pairing/auth/runtime + sinkron ikut elaina
+1.5.0 (versi tetap, GitHub saja): sanitizeBrowser,
+pairing 409/expiry/cancel, auth file atomik 0600 folder
+0700, Redis SCAN per-batch, TTLCache + ack dedupe
+bounded, cache messages-recv bounded, client revision
+1061047659. Kredit RexxHayanasi/elaina-baileys MIT di
+NOTICE. spoofAndroid dan registrasi mobile
+primary/attestation tidak diambil. Mock lolos, WA asli
+belum terverifikasi ulang.
+
 Timbunan rz20 ikut elaina 4395fe1 (versi tetap, GitHub saja):
 envelope biz native flow compat mixed v9 (form_message tetap
 nama sendiri tanpa v), sendMessage terima builder aiRich/genAI,
