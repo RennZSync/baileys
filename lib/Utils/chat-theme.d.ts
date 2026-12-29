@@ -1,3 +1,16 @@
 export declare const resolveChatColorSchemeId: (name: string, mode?: 'gelap' | 'terang') => string | null;
-export declare const buildChatThemeSetting: (options?: any) => any;
-export declare const buildChatThemeMessage: (options?: any) => any;
+export const CHAT_WALLPAPER_MAX_BYTES: number;
+export const CHAT_STOCK_WALLPAPER_IDS: readonly string[];
+export const CHAT_STOCK_WALLPAPER_PRESETS: Readonly<Record<string, string>>;
+export declare function isChatThemeExample(content: unknown): boolean;
+export declare function getChatThemeExamples(): Record<string, any>;
+export declare function parseChatThemeColor(value: string | number): number;
+export declare function resolveChatThemeScheme(value: unknown): string | null;
+export declare function resolveChatAnimatedWallpaper(value: unknown): string | null;
+export declare function resolveChatStockWallpaper(value: unknown): string | null;
+export declare function buildChatThemeSettings(content: any, options?: Record<string, any>): any[];
+export declare function buildChatThemeSetting(content?: any, options?: Record<string, any>): any;
+export declare function buildChatThemeMessages(content: any, options?: Record<string, any>): any[];
+export declare function buildChatThemeMessage(content?: any, options?: Record<string, any>): any;
+export declare function prepareChatThemeMessages(content: any, options?: Record<string, any>): Promise<any[]>;
+export declare function prepareChatThemeMessage(content: any, options?: Record<string, any>): Promise<any>;
