@@ -23,7 +23,12 @@ export interface GroupCallOptions extends CallMediaOptions {
      */
     group?: string;
     lightweight?: boolean;
+    voiceChat?: boolean;
+    autoVoiceChat?: boolean;
 }
+export declare const GROUP_CALL_DEFAULT_LIMIT: 32;
+export declare const GROUP_CALL_MAX_PARTICIPANTS: 64;
+export declare function resolveGroupCallLimit(sockOrValue?: unknown): number;
 export interface JoinCallLinkOptions extends CallMediaOptions {
     /**
      * The link's media, when `link` is a bare token. A URL says it itself. Defaults to `video` when
@@ -63,6 +68,7 @@ export declare class IncomingCall {
     get participants(): GroupCallParticipant[];
     get lightweight(): boolean;
     get joinable(): boolean;
+    get silenceReason(): string | undefined;
     get isVoiceChat(): boolean;
     /**
      * Answers and resolves with the call, in `Connecting` and then `Active`. With `video` a video

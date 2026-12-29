@@ -4,6 +4,7 @@ export interface RelayCredential { ip: string; port: number; iceUfrag: string; i
 export declare function normalizeRelayTe2<T>(node: T): T;
 export declare function parseRelayCredentials(node: unknown, into?: Map<string, RelayCredential>): Map<string, RelayCredential>;
 export declare function correctRelayEndpoint<T extends { ip: string; port: number; iceUfrag: string; icePwd: string }>(endpoint: T, credentials: Map<string, RelayCredential>): T;
+export declare function applyLightweightOffer<T>(node: T, lightweightGroups?: Set<string>): T;
 export declare function createVoipHost(sock: WASocket, dialRelay: RelayDialer): VoipHost;
 /** Who sends the `<ack>` for a call stanza: Baileys' generic one, or the engine's typed one. */
 export type CallStanzaAck = 'baileys' | 'handled';
