@@ -2,6 +2,62 @@
 
 ## 10.10.5-rz20 — 21 Des 2026
 
+WAM helper (1 Jan 2027, versi tetap rz20, GitHub saja): encoder +
+313 event + 48 global yang sudah ada di lib/WAM sekarang bisa dipakai
+lewat conn.sendWAMEvent(name, props, globals) dan
+conn.flushWAMBuffer() (antrean conn.wamBuffer maksimal 100 event,
+sequence naik tiap flush, kirim iq w:stats), plus export
+createWAMEvent/queueWAMEvent/encodeQueuedWAM/listWAMEvents/
+listWAMGlobals/getWAMEvent dengan validasi nama event/prop/global dan
+enum string/angka. Encoder tidak lagi crash TypeError untuk nama
+tidak dikenal. Opt-in, tidak ada telemetri otomatis dan bukan
+jaminan anti-ban. Mock encode 61 byte terverifikasi manual, server
+nerima belum terverifikasi WA asli.
+
+Timbunan rz20 ikut elaina 59ce22e (1 Jan 2027, versi tetap,
+GitHub saja): WAProto fromObject bytes base64 dipangkas
+trailing zero ($bytesFromBase64, 596 titik di gzip loader +
+fix-imports), ws ^8.23.4, rotateGroupSenderKey +
+resetGroupSenderKey (auto-rotasi saat participant
+remove/modify), websocket close terminate timeout 5 detik,
+katalog bisnis fallback LID ke PN saat 400, history sync
+progress resume per chunk/stage tersimpan di creds
+(historySyncProgress) + chunk terproses tidak diunduh ulang,
+app-state version disimpan sesudah mutasi ter-emit dan
+menunggu buffer flush (lib/Utils/sync-progress.js),
+presenceSubscribe LID diresolve ke PN, offline node dedupe
+bounded + antre di belakang pending, newsletter subscriber
+count dinormalisasi, socket flush buffer sebelum close +
+reconnectDelayMs restartRequired 3000 + keepalive tahan
+lompatan jam/suspend, thumbnail sharp rotate EXIF, video
+faststart remux ffmpeg bila moov sesudah mdat, upload media
+retry antar host + satu refresh media conn + timeout
+default, poll aggregate pakai optionHash. Kredit
+RexxHayanasi/elaina-baileys MIT di NOTICE. Mobile
+primary/attestation/spoofAndroid tidak ada di commit ini.
+Mock lolos, WA asli belum terverifikasi.
+
+Timbunan rz20 ikut elaina akhir 2026 (versi tetap, GitHub
+saja): WA client revision fallback 1061251791 (elaina
+`55304c3`, supersede 1061152258), thumbnail video balik
+32px (elaina `3ddee0e`), fix decrypt secret edit AAD
+kosong + editor JID PN ternormalisasi LID->PN dan key
+edit dari pesan edit (id saja diganti). Kredit
+RexxHayanasi/elaina-baileys MIT di NOTICE. Mock lolos,
+WA asli belum terverifikasi ulang.
+
+Timbunan rz20 cta_copy ikut elaina `9ce8805` (versi tetap,
+GitHub saja): cta_copy tidak lagi dialihkan ke AiRich
+COPY_LINK, `interactive.aiFlow` jadi alias nativeFlow.
+Format `auto` menyesuaikan payload per device di chat 1:1
+(HP offer card limited_time_offer, linked device tetap
+interactive, header media dibungkus documentWithCaption),
+pilihan `copyButtonFormat` offer/wrapped/interactive dan
+`limitedTimeOffer` digabung ke messageParamsJson. Patch
+per penerima di relay 1:1, reporting token, dan retry.
+Kredit RexxHayanasi/elaina-baileys MIT di NOTICE. Mock
+lolos, render WA asli belum terverifikasi.
+
 Timbunan rz20 MEX/Argo + keamanan ikut elaina 1.5.0
 (versi tetap, GitHub saja): decoder Argo dibatasi varint
 8 byte + overflow, user flags maks 16, take() safe-integer;

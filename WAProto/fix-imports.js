@@ -9,6 +9,11 @@ try {
   content = content.replace(/import \* as (\$protobuf) from/g, 'import $1 from')
   content = content.replace(/(['"])protobufjs\/minimal(['"])/g, '$1protobufjs/minimal.js$2')
 
+  content = content.replace(/\$util\.base64\.decode\((d\.[\w$]+(?:\[i\])?), (m\.[\w$]+(?:\[i\])?) = \$util\.newBuffer\(\$util\.base64\.length\(\1\)\), 0\)/g, '$2 = $bytesFromBase64($1)')
+  if (content.includes('$bytesFromBase64(') && !content.includes('function $bytesFromBase64')) {
+    content = content.replace('const $root =', 'function $bytesFromBase64(value) {\n\tconst buffer = $util.newBuffer($util.base64.length(value));\n\tconst written = $util.base64.decode(value, buffer, 0);\n\treturn written === buffer.length ? buffer : buffer.subarray(0, written);\n}\n\nconst $root =')
+  }
+
   const marker = 'const $root = $protobuf.roots["default"] || ($protobuf.roots["default"] = {});\n\n'
   const longToStringHelper =
     'function longToString(value, unsigned) {\n' +

@@ -251,16 +251,24 @@ kecil pakai chain ringan speech. Cek penanda fix kepasang setelah
 => (async () => { const m = await import('baileys/voip-audio'); return [typeof m.probeCallAudio, m.buildCallAudioFilter({ channels: 2, bitrateKbps: 160 }, 2.3)] })()
 ```
 
-## CTA copy aiFlow (pengganti sementara)
+## CTA copy per device (copyButtonFormat)
 
-Server WA lagi membatasi `cta_copy` native flow di private chat untuk WA
-reguler dan bisnis. Jalur opt-in `interactive.aiFlow` mengirim tombol salin
-sebagai AiRich `COPY_LINK` di paling bawah, footer jadi metadata. Jalur
-`interactive.nativeFlow` cta_copy tidak berubah. Render iOS belum
-terkonfirmasi, WA asli belum terverifikasi:
+`cta_copy` tidak lagi dialihkan ke AiRich `COPY_LINK`; `interactive.aiFlow`
+sekarang alias `interactive.nativeFlow`. Format bawaan `auto` menyesuaikan
+payload per device di chat 1:1: HP (device 0) menerima offer card
+`limited_time_offer`, linked device tetap interactive cta_copy, header media
+dibungkus `documentWithCaptionMessage` untuk HP. Pilihan
+`copyButtonFormat: 'offer' | 'wrapped' | 'interactive'` memaksa satu format,
+dan `limitedTimeOffer: { text, url, copyCode, expirationTime }` digabung ke
+`messageParamsJson`. Render iOS belum terkonfirmasi, WA asli belum
+terverifikasi:
 
 ```js
-=> conn.sendMessage(m.chat, { interactive: { body: 'Gunakan kode berikut', footer: 'RennZSync', aiFlow: { buttons: [{ name: 'cta_copy', display_text: 'Salin kode', copy_code: 'SAVE10' }] } } })
+=> conn.sendMessage(m.chat, { interactive: { body: 'Gunakan kode berikut', footer: 'RennZSync', nativeFlow: { buttons: [{ type: 'cta_copy', text: 'Salin kode', code: 'SAVE10' }] } } })
+```
+
+```js
+=> conn.sendMessage(m.chat, { interactive: { body: 'Gunakan kode berikut', footer: 'RennZSync', aiFlow: { copyButtonFormat: 'offer', buttons: [{ name: 'cta_copy', display_text: 'Salin kode', copy_code: 'SAVE10' }] } } })
 ```
 
 ## MessageBuilder latex
@@ -835,4 +843,31 @@ fungsinya; tercatat di registry `group-status-permissions`.
 conn.ev.on('messages.upsert', ({ messages }) => {
   for (const m of messages) if (m.__edited) console.log('edit', m.key.id, m.message)
 })
+```
+
+## WAM (telemetri WhatsApp Analytics)
+
+Encoder + 313 event + 48 global sudah ada di `lib/WAM`, sekarang ada
+helper-nya: `conn.sendWAMEvent(nama, props, globals)` langsung encode
+dan kirim lewat iq `w:stats`, `queueWAMEvent` + `conn.flushWAMBuffer()`
+buat ngumpulin dulu (antrean maksimal 100 event, sequence naik sendiri
+tiap flush). Nama event/prop/global divalidasi dari konstanta, enum
+boleh string atau angka. Ini opt-in: tidak ada event yang dikirim
+otomatis, isi props/globals tanggung jawab pemanggil, dan ini bukan
+jaminan anti-ban. Server nerima atau tidak belum terverifikasi WA asli.
+
+```js
+=> conn.sendWAMEvent(
+'WebcSocketConnect',
+{
+webcSocketConnectReason: 'RECONNECT',
+webcSocketHostname: 'web.whatsapp.com',
+webcSocketConnectDuration: 123
+},
+{ appVersion: '2.3000.0', appIsBetaRelease: false }
+)
+```
+
+```js
+=> (await import('baileys')).listWAMEvents()
 ```
