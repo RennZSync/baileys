@@ -4,6 +4,21 @@ Contoh siap coba di bot yang exec-nya memakai awalan `=>` dan menyediakan
 `conn` (socket) + `m` (pesan). Update library dari GitHub lalu restart bot
 dulu supaya export terbaru terbaca.
 
+## Socket Android (experimental)
+
+Browser Android dikenali dari tuple gaya elaina maupun upstream.
+Sesi lama wajib re-pair fresh pakai QR, jangan ganti browser di sesi
+yang sudah pairing. Akun Business dan pairing code jalur Android
+bisa ditolak server.
+
+```js
+const { Browsers, isAndroidBrowser } = await import('baileys')
+Browsers.android()
+isAndroidBrowser(Browsers.android())
+```
+
+Di config socket: `browser: Browsers.android()`.
+
 ## Poll vote, RSVP event, katalog, carousel, mode grup (batch zapo)
 
 Poll vote: bot bikin poll dulu, terus vote poll-nya sendiri. Nama opsi

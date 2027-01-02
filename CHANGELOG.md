@@ -2,6 +2,20 @@
 
 ## 10.10.5-rz20 — 21 Des 2026
 
+Fix socket Android handshake (2 Jan 2027, versi tetap rz20, GitHub
+saja): Browsers.android() tanpa argumen tidak lagi jatuh ke tuple
+host (Ubuntu/Chrome), tuple Android gaya elaina ['Android','Chrome']
+dan gaya upstream ['13','Android',''] sama-sama dikenali lewat
+isAndroidBrowser (cek indeks 0 dan 1, ikut elaina 70b8eae), payload
+registrasi/login jadi platform ANDROID tanpa webInfo dengan
+DeviceProps ANDROID_PHONE, warning experimental dan display pairing
+code ikut jalur Android, dan browser hasil sanitizeBrowser yang
+dipakai payload handshake (bukan config mentah). Jalur Android tetap
+experimental: sesi lama wajib re-pair fresh pakai QR, akun Business
+dan pairing code bisa ditolak server (401/516/bad-request), itu
+batas server bukan jaminan konek. Mock payload 6 kasus PASS, WA asli
+belum terverifikasi. Kredit RexxHayanasi/elaina-baileys.
+
 Bump WA client revision fallback 1061251791 -> 1061324854 ikut
 elaina 1353fb0 (2 Jan 2027, versi tetap rz20, GitHub saja).
 fetchLatestWaWebVersion tetap jalur utama, revision ini cadangan
