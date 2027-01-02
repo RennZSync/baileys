@@ -6,7 +6,7 @@ dulu supaya export terbaru terbaca.
 
 ## Socket Android (experimental)
 
-Browser Android dikenali dari tuple gaya elaina maupun upstream.
+Browser Android dikenali dari folder sendiri lib/Browser, tuple Android maupun tuple lama sama-sama dinormalisasi.
 Sesi lama wajib re-pair fresh pakai QR, jangan ganti browser di sesi
 yang sudah pairing. Akun Business dan pairing code jalur Android
 bisa ditolak server.

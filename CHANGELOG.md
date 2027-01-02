@@ -2,6 +2,15 @@
 
 ## 10.10.5-rz20 — 21 Des 2026
 
+Browser tuple pindah folder sendiri (2 Jan 2027, versi tetap rz20,
+GitHub saja): implementasi Browsers/isAndroidBrowser/sanitizeBrowser/
+getPlatformId sekarang lokal di lib/Browser/ (browser.js + index.js +
+README.md + LICENSE), semua import internal diarahkan ke folder itu,
+lib/Utils/browser-utils.js tinggal re-export supaya import lama tetap
+jalan. Tidak ada import package elaina/library lain untuk jalur ini.
+Perilaku tuple sama seperti fix Android sebelumnya, WA asli belum
+terverifikasi ulang sesudah pindah folder.
+
 Fix socket Android handshake (2 Jan 2027, versi tetap rz20, GitHub
 saja): Browsers.android() tanpa argumen tidak lagi jatuh ke tuple
 host (Ubuntu/Chrome), tuple Android gaya elaina ['Android','Chrome']
