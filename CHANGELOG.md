@@ -2,6 +2,12 @@
 
 ## 10.10.5-rz20 — 21 Des 2026
 
+Bump WA client revision fallback 1061251791 -> 1061324854 ikut
+elaina 1353fb0 (2 Jan 2027, versi tetap rz20, GitHub saja).
+fetchLatestWaWebVersion tetap jalur utama, revision ini cadangan
+kalau fetch gagal. Kredit RexxHayanasi/elaina-baileys. Belum
+terverifikasi di WA asli.
+
 WAM helper (1 Jan 2027, versi tetap rz20, GitHub saja): encoder +
 313 event + 48 global yang sudah ada di lib/WAM sekarang bisa dipakai
 lewat conn.sendWAMEvent(name, props, globals) dan
